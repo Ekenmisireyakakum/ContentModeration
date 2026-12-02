@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integration History | ContentModeration Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">Platform</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="platform-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organizations</a></li>
+          <li><a href="applications.html" class="sidebar-nav-link"><i data-lucide="app-window"></i> Applications</a></li>
+          <li><a href="api-management.html" class="sidebar-nav-link"><i data-lucide="key"></i> API Management</a></li>
+          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
+          <li><a href="moderation-lookup.html" class="sidebar-nav-link"><i data-lucide="search"></i> Moderation Lookup</a></li>
+          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart"></i> API Usage</a></li>
+          <li><a href="integration-history.html" class="sidebar-nav-link active"><i data-lucide="clock"></i> Integration History</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="platform-dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Integration History</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">1</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">API key expiring soon</div>
+                  <div class="notif-item-body">Your primary API key expires in 7 days.</div>
+                  <div class="notif-item-time">Today</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="#">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">NG</div><!-- DEMO DATA -->
+              <span class="user-menu-name">NewsGuard Pro</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organization</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">Integration History</h1>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
+            <select class="form-input" style="width:auto;">
+              <option value="">All Event Types</option>
+              <option>Lookup</option>
+              <option>Report Submitted</option>
+              <option>Key Generated</option>
+              <option>Key Revoked</option>
+            </select>
+            <select class="form-input" style="width:auto;">
+              <option value="">All Statuses</option>
+              <option>200 OK</option>
+              <option>201 Created</option>
+              <option>400 Bad Request</option>
+              <option>401 Unauthorized</option>
+              <option>501 Not Implemented</option>
+            </select>
+            <select class="form-input" style="width:auto;">
+              <option value="">All Time</option>
+              <option>Today</option>
+              <option>This Week</option>
+              <option>This Month</option>
+            </select>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-body">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Endpoint</th>
+                    <th>Status Code</th>
+                    <th>Response Time</th>
+                    <th>App</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- DEMO DATA -->
+                  <tr>
+                    <td>2024-01-15 11:04:22<!-- DEMO DATA --></td>
+                    <td><code>GET /api/decisions/{url}</code></td>
+                    <td><span class="badge badge-success">200 OK</span></td>
+                    <td>121ms<!-- DEMO DATA --></td>
+                    <td>NG Browser Extension<!-- DEMO DATA --></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-15 10:52:08<!-- DEMO DATA --></td>
+                    <td><code>GET /api/reports/{id}</code></td>
+                    <td><span class="badge badge-success">200 OK</span></td>
+                    <td>98ms<!-- DEMO DATA --></td>
+                    <td>NG Backend Service<!-- DEMO DATA --></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-15 10:31:44<!-- DEMO DATA --></td>
+                    <td><code>POST /api/reports</code></td>
+                    <td><span class="badge badge-warning">501 Not Implemented</span></td>
+                    <td>44ms<!-- DEMO DATA --></td>
+                    <td>NG Backend Service<!-- DEMO DATA --></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-15 09:17:55<!-- DEMO DATA --></td>
+                    <td><code>GET /api/decisions/{url}</code></td>
+                    <td><span class="badge badge-success">200 OK</span></td>
+                    <td>135ms<!-- DEMO DATA --></td>
+                    <td>NG Mobile App<!-- DEMO DATA --></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-15 08:44:12<!-- DEMO DATA --></td>
+                    <td><code>GET /api/decisions/{url}</code></td>
+                    <td><span class="badge badge-danger">401 Unauthorized</span></td>
+                    <td>22ms<!-- DEMO DATA --></td>
+                    <td>NG Staging<!-- DEMO DATA --></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pagination Placeholder -->
+          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+            <button class="btn btn-outline" disabled>Previous</button>
+            <span style="padding:var(--spacing-sm) var(--spacing-md); background:var(--color-accent); color:#fff; border-radius:var(--radius-sm);">1</span><!-- DEMO DATA -->
+            <button class="btn btn-outline">2</button>
+            <button class="btn btn-outline">3</button>
+            <button class="btn btn-outline">Next</button>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

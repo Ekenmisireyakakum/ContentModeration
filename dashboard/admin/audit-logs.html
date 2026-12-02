@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Logs | ContentModeration Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">Admin</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="admin-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="users.html" class="sidebar-nav-link"><i data-lucide="users"></i> Users</a></li>
+          <li><a href="reviewers.html" class="sidebar-nav-link"><i data-lucide="user-check"></i> Reviewers</a></li>
+          <li><a href="moderators.html" class="sidebar-nav-link"><i data-lucide="shield"></i> Moderators</a></li>
+          <li><a href="reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> Reports</a></li>
+          <li><a href="platforms.html" class="sidebar-nav-link"><i data-lucide="globe"></i> Platforms</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
+          <li><a href="audit-logs.html" class="sidebar-nav-link active"><i data-lucide="activity"></i> Audit Logs</a></li>
+          <li><a href="system-settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> System Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="admin-dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Audit Logs</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">5</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">New reviewer application</div>
+                  <div class="notif-item-body">User #U-1104 applied to become a reviewer.</div>
+                  <div class="notif-item-time">1 hour ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="#">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">SA</div><!-- DEMO DATA -->
+              <span class="user-menu-name">System Admin</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- DEMO: Real logs from Supabase in Phase 2 -->
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">Audit Logs</h1>
+          </div>
+
+          <!-- Search & Date Filter -->
+          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
+            <input type="text" class="form-input" placeholder="Search by actor, action, or target..." style="flex:1; min-width:200px;">
+            <select class="form-input" style="width:auto;">
+              <option value="">All Time</option>
+              <option>Last Hour</option>
+              <option>Today</option>
+              <option>This Week</option>
+              <option>This Month</option>
+            </select>
+            <select class="form-input" style="width:auto;">
+              <option value="">All Actions</option>
+              <option>User suspended</option>
+              <option>User reinstated</option>
+              <option>Reviewer approved</option>
+              <option>Platform added</option>
+              <option>Decision made</option>
+              <option>Settings changed</option>
+            </select>
+          </div>
+
+          <div class="table-card">
+            <div class="table-card-body">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Actor</th>
+                    <th>Action</th>
+                    <th>Target</th>
+                    <th>IP</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- DEMO DATA -->
+                  <tr>
+                    <td>2024-01-15 11:04:22<!-- DEMO DATA --></td>
+                    <td>Admin SA<!-- DEMO DATA --></td>
+                    <td>User suspended</td>
+                    <td>User #U-0821<!-- DEMO DATA --></td>
+                    <td><code>192.168.1.1<!-- DEMO DATA --></code></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-15 10:47:08<!-- DEMO DATA --></td>
+                    <td>System<!-- DEMO DATA --></td>
+                    <td>Reviewer approved</td>
+                    <td>User #U-1051<!-- DEMO DATA --></td>
+                    <td><code>—</code></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-15 09:30:55<!-- DEMO DATA --></td>
+                    <td>Admin SA<!-- DEMO DATA --></td>
+                    <td>Platform added</td>
+                    <td>NewsGuard Pro<!-- DEMO DATA --></td>
+                    <td><code>192.168.1.1<!-- DEMO DATA --></code></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-14 16:22:14<!-- DEMO DATA --></td>
+                    <td>Moderator MJ<!-- DEMO DATA --></td>
+                    <td>Decision made</td>
+                    <td>Report #RPT-040<!-- DEMO DATA --></td>
+                    <td><code>10.0.0.5<!-- DEMO DATA --></code></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-14 14:11:33<!-- DEMO DATA --></td>
+                    <td>Admin SA<!-- DEMO DATA --></td>
+                    <td>Settings changed</td>
+                    <td>System Settings<!-- DEMO DATA --></td>
+                    <td><code>192.168.1.1<!-- DEMO DATA --></code></td>
+                  </tr>
+                  <tr>
+                    <td>2024-01-13 09:05:47<!-- DEMO DATA --></td>
+                    <td>Admin SA<!-- DEMO DATA --></td>
+                    <td>User reinstated</td>
+                    <td>User #U-0441<!-- DEMO DATA --></td>
+                    <td><code>192.168.1.1<!-- DEMO DATA --></code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
