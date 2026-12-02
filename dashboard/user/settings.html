@@ -24,12 +24,12 @@
   </style>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid user session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('user');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -197,14 +197,13 @@
             <h2><i data-lucide="user-cog" style="width:18px;height:18px; vertical-align:middle; margin-right:6px;"></i> Account</h2>
             <div style="display:flex; flex-direction:column; gap:var(--spacing-md);">
               <div>
-                <button class="btn btn-outline" onclick="alert('Change Password — Phase 2 feature')">
+                <a class="btn btn-outline" href="../../public/login.html#forgot">
                   <i data-lucide="key"></i> Change Password
-                </button>
+                </a>
                 <p class="demo-label" style="margin-top:4px;">Password management requires Phase 2.</p>
               </div>
               <div>
-                <button class="btn btn-outline" style="color:var(--color-danger); border-color:var(--color-danger);"
-                  onclick="alert('Delete Account — Phase 2 feature')">
+                <button type="button" class="btn btn-outline" style="color:var(--color-danger); border-color:var(--color-danger);">
                   <i data-lucide="trash-2"></i> Delete Account
                 </button>
                 <p class="demo-label" style="margin-top:4px;">Account deletion requires Phase 2.</p>
@@ -227,6 +226,45 @@
     });
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script type="module">
+    import { getCurrentUser, logout } from '../../public/js/auth.js';
+    import { apiFetch } from '../../public/js/config.js';
+
+    const user = getCurrentUser();
+    if (user) {
+      (async () => {
+        let fullName = user.email || 'User';
+        try {
+          const res = await apiFetch('/api/v1/profile/' + user.id);
+          const body = await res.json();
+          if (res.ok && body.success && body.data.profile) {
+            fullName = body.data.profile.full_name || fullName;
+          }
+        } catch (e) { /* fall back to email */ }
+
+        const initials = fullName.split(/\s+/)
+          .map(w => w[0] || '')
+          .join('')
+          .slice(0, 2)
+          .toUpperCase();
+
+        const avatar = document.querySelector('.user-avatar');
+        if (avatar) avatar.textContent = initials;
+        const menuName = document.querySelector('.user-menu-name');
+        if (menuName) menuName.textContent = fullName;
+      })();
+    }
+
+    // Wire logout links
+    document.querySelectorAll('a[href$="login.html"], a[href$="login.html#forgot"]').forEach((a) => {
+      if (/logout|log-out/i.test(a.textContent) || a.querySelector('[data-lucide="log-out"]')) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          logout();
+        });
+      }
     });
   </script>
   <script>lucide.createIcons();</script>

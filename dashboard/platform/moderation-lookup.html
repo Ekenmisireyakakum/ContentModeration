@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid platform session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('platform');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -142,7 +142,7 @@
             <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Lookup Result</h2>
             <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">
               <i data-lucide="search" style="vertical-align:middle; margin-right:4px;"></i>
-              Enter a URL to check moderation status — Phase 2 feature
+              Enter a URL to check moderation status Ã¢â‚¬â€ Phase 2 feature
             </div>
             <!-- DEMO DATA: This card will show actual result data in Phase 2 -->
             <div id="result-data" style="display:none; margin-top:var(--spacing-md);">

@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid user session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('user');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -119,7 +119,7 @@
               <div class="form-group">
                 <label class="form-label" for="platform">Platform</label>
                 <select class="form-input" id="platform" name="platform" required>
-                  <option value="">Select a platform…</option>
+                  <option value="">Select a platformÃ¢â‚¬Â¦</option>
                   <option value="twitter">Twitter/X</option>
                   <option value="facebook">Facebook</option>
                   <option value="youtube">YouTube</option>
@@ -137,7 +137,7 @@
               <div class="form-group">
                 <label class="form-label" for="content-type">Content Type</label>
                 <select class="form-input" id="content-type" name="content_type" required>
-                  <option value="">Select content type…</option>
+                  <option value="">Select content typeÃ¢â‚¬Â¦</option>
                   <option value="post">Post</option>
                   <option value="comment">Comment</option>
                   <option value="video">Video</option>
@@ -149,7 +149,7 @@
               <div class="form-group">
                 <label class="form-label" for="category">Report Category</label>
                 <select class="form-input" id="category" name="category" required>
-                  <option value="">Select a category…</option>
+                  <option value="">Select a categoryÃ¢â‚¬Â¦</option>
                   <option value="hate_speech">Hate Speech</option>
                   <option value="misinformation">Misinformation</option>
                   <option value="harassment">Harassment</option>
@@ -163,7 +163,7 @@
               <div class="form-group">
                 <label class="form-label" for="description">Description</label>
                 <textarea class="form-input" id="description" name="description" rows="5"
-                  placeholder="Describe the content and why you believe it violates guidelines…" required></textarea>
+                  placeholder="Describe the content and why you believe it violates guidelinesÃ¢â‚¬Â¦" required></textarea>
               </div>
 
               <div class="form-group">

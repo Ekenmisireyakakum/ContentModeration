@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid user session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('user');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -140,25 +140,25 @@
                 <label class="form-label" for="email">Email Address</label>
                 <input class="form-input" type="email" id="email" name="email"
                   value="jane.doe@example.com" disabled readonly><!-- DEMO DATA -->
-                <p class="demo-label">Email changes require verification — Phase 2.</p>
+                <p class="demo-label">Email changes require verification ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Phase 2.</p>
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="bio">Bio</label>
                 <textarea class="form-input" id="bio" name="bio" rows="4" disabled
-                  placeholder="Tell the community about yourself…">Passionate about online safety and transparent moderation.</textarea><!-- DEMO DATA -->
+                  placeholder="Tell the community about yourselfÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦">Passionate about online safety and transparent moderation.</textarea><!-- DEMO DATA -->
               </div>
 
               <div class="form-group" style="display:none;" id="avatar-upload-group">
                 <label class="form-label">Avatar</label>
                 <div style="border:2px dashed var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-lg); text-align:center; color:var(--color-text-muted);">
                   <i data-lucide="upload-cloud" style="width:32px;height:32px; margin-bottom:8px;"></i>
-                  <p>Avatar upload — Phase 2 feature</p>
+                  <p>Avatar upload ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Phase 2 feature</p>
                 </div>
               </div>
 
               <div class="form-group" id="save-btn-group" style="display:none;">
-                <button type="button" class="btn btn-accent" onclick="alert('Save Profile — Phase 2 feature')">
+                <button type="button" class="btn btn-accent" id="save-profile-btn">
                   <i data-lucide="save"></i> Save Changes
                 </button>
                 <button type="button" class="btn btn-outline" id="cancel-edit-btn" style="margin-left:var(--spacing-sm);">Cancel</button>
@@ -199,6 +199,89 @@
       document.getElementById('avatar-upload-group').style.display = 'none';
       document.getElementById('save-btn-group').style.display = 'none';
       document.getElementById('edit-profile-btn').style.display = '';
+    });
+  </script>
+  <script type="module">
+    import { getCurrentUser, logout } from '../../public/js/auth.js';
+    import { apiFetch } from '../../public/js/config.js';
+    import { showToast } from '../../public/js/main.js';
+
+    const user = getCurrentUser();
+    let currentProfile = null;
+
+    if (user) {
+      (async () => {
+        try {
+          const res = await apiFetch('/api/v1/profile/' + user.id);
+          const body = await res.json();
+          if (res.ok && body.success) {
+            currentProfile = body.data.profile;
+
+            // Form fields
+            document.getElementById('full-name').value = currentProfile.full_name || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('bio').value = currentProfile.bio || '';
+
+            // Avatar + name block (first letter of up to 2 words)
+            const initials = (currentProfile.full_name || user.email || 'U')
+              .split(/\s+/)
+              .map(w => w[0] || '')
+              .join('')
+              .slice(0, 2)
+              .toUpperCase();
+            const avatarBlock = document.querySelector('main .card .dashboard-section, main .card div[style*="width:80px"]');
+            const bigAvatar = document.querySelector('main .card div[style*="width:80px"]');
+            if (bigAvatar) bigAvatar.textContent = initials;
+            const nameBlock = document.querySelector('main .card div[style*="font-weight:700"]');
+            if (nameBlock) nameBlock.textContent = currentProfile.full_name || '';
+
+            // Header identity
+            const headerAvatar = document.querySelector('.user-avatar');
+            if (headerAvatar) headerAvatar.textContent = initials;
+            const menuName = document.querySelector('.user-menu-name');
+            if (menuName) menuName.textContent = currentProfile.full_name || user.email;
+          }
+        } catch (e) { /* leave placeholders */ }
+      })();
+    }
+
+    // Save Changes — PATCH the profile and toast on success
+    const saveBtn = document.getElementById('save-profile-btn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', async () => {
+        const fullNameInput = document.getElementById('full-name');
+        const bioInput = document.getElementById('bio');
+        try {
+          const res = await apiFetch('/api/v1/profile', {
+            method: 'PATCH',
+            body: JSON.stringify({
+              fullName: fullNameInput.value.trim(),
+              bio: bioInput.value
+            })
+          });
+          const body = await res.json();
+          if (res.ok && body.success) {
+            currentProfile = body.data.profile;
+            showToast('Profile saved successfully', 'success');
+            // Return to view mode
+            document.getElementById('cancel-edit-btn').click();
+          } else {
+            showToast((body && body.message) || 'Failed to save profile', 'error');
+          }
+        } catch (e) {
+          showToast('Failed to save profile', 'error');
+        }
+      });
+    }
+
+    // Wire logout links
+    document.querySelectorAll('a[href$="login.html"]').forEach((a) => {
+      if (/logout|log-out/i.test(a.textContent) || a.querySelector('[data-lucide="log-out"]')) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          logout();
+        });
+      }
     });
   </script>
   <script>lucide.createIcons();</script>

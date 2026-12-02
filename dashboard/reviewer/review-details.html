@@ -12,12 +12,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid reviewer session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('reviewer');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -149,11 +149,11 @@
                     <div style="display:flex; flex-direction:column; gap:var(--spacing-sm);">
                       <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
                         <input type="radio" name="verdict" value="violation" required>
-                        <span style="color:var(--color-danger);">Violation — Content should be removed</span>
+                        <span style="color:var(--color-danger);">Violation Ã¢â‚¬â€ Content should be removed</span>
                       </label>
                       <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
                         <input type="radio" name="verdict" value="no_violation">
-                        <span style="color:var(--color-success);">Not a Violation — No action needed</span>
+                        <span style="color:var(--color-success);">Not a Violation Ã¢â‚¬â€ No action needed</span>
                       </label>
                       <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
                         <input type="radio" name="verdict" value="needs_more_info">
@@ -165,17 +165,17 @@
                   <div class="form-group">
                     <label class="form-label" for="confidence">Confidence Level</label>
                     <select class="form-input" id="confidence" name="confidence" required>
-                      <option value="">Select confidence…</option>
-                      <option value="high">High — Very certain</option>
-                      <option value="medium">Medium — Fairly confident</option>
-                      <option value="low">Low — Uncertain, may need escalation</option>
+                      <option value="">Select confidenceÃ¢â‚¬Â¦</option>
+                      <option value="high">High Ã¢â‚¬â€ Very certain</option>
+                      <option value="medium">Medium Ã¢â‚¬â€ Fairly confident</option>
+                      <option value="low">Low Ã¢â‚¬â€ Uncertain, may need escalation</option>
                     </select>
                   </div>
 
                   <div class="form-group">
                     <label class="form-label" for="review-notes">Reasoning / Notes</label>
                     <textarea class="form-input" id="review-notes" name="notes" rows="5"
-                      placeholder="Explain your verdict and any relevant context…"></textarea>
+                      placeholder="Explain your verdict and any relevant contextÃ¢â‚¬Â¦"></textarea>
                   </div>
 
                   <div class="form-group">

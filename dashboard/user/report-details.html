@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid user session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('user');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -174,10 +174,6 @@
           <div class="card" style="margin-bottom:var(--spacing-xl);">
             <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Reviewer Notes</h2>
             <!-- DEMO DATA -->
-            <div class="phase-banner">
-              <i data-lucide="info"></i>
-              Reviewer notes will be visible here once a decision is reached — Phase 2.
-            </div>
           </div>
 
           <!-- Appeal Option -->

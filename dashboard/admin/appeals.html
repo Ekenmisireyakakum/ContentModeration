@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid admin session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('admin');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -112,8 +112,8 @@
               <option value="">All Statuses</option>
               <option>Pending Review</option>
               <option>Under Review</option>
-              <option>Resolved — Upheld</option>
-              <option>Resolved — Overturned</option>
+              <option>Resolved Ã¢â‚¬â€ Upheld</option>
+              <option>Resolved Ã¢â‚¬â€ Overturned</option>
             </select>
             <select class="form-input" style="width:auto;">
               <option value="">All Moderators</option>
@@ -167,7 +167,7 @@
                     <td><a href="reports.html" style="color:var(--color-accent);">#RPT-021</a></td>
                     <td>User #U-0117<!-- DEMO DATA --></td>
                     <td>Avery Song<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Resolved — Upheld</span></td>
+                    <td><span class="badge badge-success">Resolved Ã¢â‚¬â€ Upheld</span></td>
                     <td>2024-01-08<!-- DEMO DATA --></td>
                   </tr>
                   <tr>
@@ -175,7 +175,7 @@
                     <td><a href="reports.html" style="color:var(--color-accent);">#RPT-018</a></td>
                     <td>User #U-0290<!-- DEMO DATA --></td>
                     <td>Blake Wilson<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-info">Resolved — Overturned</span></td>
+                    <td><span class="badge badge-info">Resolved Ã¢â‚¬â€ Overturned</span></td>
                     <td>2024-01-05<!-- DEMO DATA --></td>
                   </tr>
                 </tbody>

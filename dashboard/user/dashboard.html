@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid user session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('user');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -115,7 +115,7 @@
 
         <div class="dashboard-section">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Welcome back, Jane 👋</h1><!-- DEMO DATA -->
+            <h1 class="dashboard-section-title">Welcome back, Jane Ã°Å¸â€˜â€¹</h1><!-- DEMO DATA -->
           </div>
 
           <!-- Stat Cards -->
@@ -211,6 +211,62 @@
     });
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script type="module">
+    import { getCurrentUser, logout } from '../../public/js/auth.js';
+    import { apiFetch } from '../../public/js/config.js';
+
+    const user = getCurrentUser();
+    if (user) {
+      (async () => {
+        let profile = null;
+        try {
+          const res = await apiFetch('/api/v1/profile/' + user.id);
+          const body = await res.json();
+          if (res.ok && body.success) profile = body.data.profile;
+        } catch (e) { /* leave placeholders */ }
+
+        const fullName = (profile && profile.full_name) || user.email || 'User';
+
+        // Welcome heading + header identity
+        const title = document.querySelector('.dashboard-section-title');
+        if (title) title.textContent = 'Welcome back, ' + fullName.split(' ')[0] + ' \uD83D\uDC4B';
+
+        const avatar = document.querySelector('.user-avatar');
+        if (avatar) {
+          avatar.textContent = fullName.split(/\s+/)
+            .map(w => w[0] || '')
+            .join('')
+            .slice(0, 2)
+            .toUpperCase();
+        }
+
+        const menuName = document.querySelector('.user-menu-name');
+        if (menuName) menuName.textContent = fullName;
+
+        // Stat cards — reports/contributions need Phase 3 endpoints
+        const statValues = document.querySelectorAll('.stat-cards-grid .stat-value');
+        if (statValues.length >= 4) {
+          statValues[0].textContent = '—';
+          statValues[0].setAttribute('data-phase', '3');
+          statValues[1].textContent = '—';
+          statValues[1].setAttribute('data-phase', '3');
+          statValues[2].textContent = profile ? String(profile.reputation_score) : '—';
+          statValues[3].textContent = '—';
+          statValues[3].setAttribute('data-phase', '3');
+        }
+      })();
+    }
+
+    // Wire every logout link to call logout()
+    document.querySelectorAll('a[href$="login.html"]').forEach((a) => {
+      if (/logout|log-out/i.test(a.textContent) || a.querySelector('[data-lucide="log-out"]')) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          logout();
+        });
+      }
     });
   </script>
   <script>lucide.createIcons();</script>

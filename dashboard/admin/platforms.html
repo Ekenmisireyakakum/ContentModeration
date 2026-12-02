@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid admin session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('admin');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -124,7 +124,7 @@
                   <!-- DEMO DATA -->
                   <tr>
                     <td>NewsGuard Pro<!-- DEMO DATA --></td>
-                    <td><code>cm_live_••••••••••••7f3a</code><!-- DEMO DATA --></td>
+                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢7f3a</code><!-- DEMO DATA --></td>
                     <td><span class="badge badge-success">Active</span></td>
                     <td>1,204<!-- DEMO DATA --></td>
                     <td>2023-11-01<!-- DEMO DATA --></td>
@@ -135,7 +135,7 @@
                   </tr>
                   <tr>
                     <td>SafeStream<!-- DEMO DATA --></td>
-                    <td><code>cm_live_••••••••••••2b9c</code><!-- DEMO DATA --></td>
+                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢2b9c</code><!-- DEMO DATA --></td>
                     <td><span class="badge badge-success">Active</span></td>
                     <td>876<!-- DEMO DATA --></td>
                     <td>2023-12-15<!-- DEMO DATA --></td>
@@ -146,7 +146,7 @@
                   </tr>
                   <tr>
                     <td>TrustCheck API<!-- DEMO DATA --></td>
-                    <td><code>cm_live_••••••••••••d41e</code><!-- DEMO DATA --></td>
+                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢d41e</code><!-- DEMO DATA --></td>
                     <td><span class="badge badge-warning">Suspended</span></td>
                     <td>342<!-- DEMO DATA --></td>
                     <td>2024-01-03<!-- DEMO DATA --></td>
@@ -157,7 +157,7 @@
                   </tr>
                   <tr>
                     <td>VerifyNet<!-- DEMO DATA --></td>
-                    <td><code>cm_live_••••••••••••88ab</code><!-- DEMO DATA --></td>
+                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢88ab</code><!-- DEMO DATA --></td>
                     <td><span class="badge badge-info">Pending</span></td>
                     <td>0<!-- DEMO DATA --></td>
                     <td>2024-01-14<!-- DEMO DATA --></td>

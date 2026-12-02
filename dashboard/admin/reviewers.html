@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid admin session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('admin');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -132,7 +132,7 @@
                   </tr>
                   <tr>
                     <td>Sam Patel (#U-1051)<!-- DEMO DATA --></td>
-                    <td>—<!-- DEMO DATA --></td>
+                    <td>Ã¢â‚¬â€<!-- DEMO DATA --></td>
                     <td>0<!-- DEMO DATA --></td>
                     <td><span class="badge badge-info">Pending Approval</span></td>
                     <td style="display:flex; gap:var(--spacing-xs);">

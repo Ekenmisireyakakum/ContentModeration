@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid platform session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('platform');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -133,10 +133,10 @@
 
           <!-- Usage Chart Placeholder -->
           <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <div style="font-weight:600; margin-bottom:var(--spacing-md);">Call Volume by Day — This Month</div>
+            <div style="font-weight:600; margin-bottom:var(--spacing-md);">Call Volume by Day Ã¢â‚¬â€ This Month</div>
             <div style="height:200px; background:var(--color-bg-alt); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; color:var(--color-text-muted);">
               <!-- DEMO DATA: Usage chart will be implemented in Phase 3 -->
-              <i data-lucide="bar-chart" style="margin-right:var(--spacing-sm);"></i> Usage chart — Phase 3
+              <i data-lucide="bar-chart" style="margin-right:var(--spacing-sm);"></i> Usage chart Ã¢â‚¬â€ Phase 3
             </div>
           </div>
 
@@ -177,7 +177,7 @@
                     <td><span class="badge badge-primary">POST</span></td>
                     <td>45<!-- DEMO DATA --></td>
                     <td>44ms<!-- DEMO DATA --></td>
-                    <td>100%<!-- DEMO DATA — 501 Not Implemented --></td>
+                    <td>100%<!-- DEMO DATA Ã¢â‚¬â€ 501 Not Implemented --></td>
                   </tr>
                 </tbody>
               </table>

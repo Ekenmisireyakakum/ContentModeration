@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid platform session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('platform');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -150,21 +150,21 @@
                 <!-- DEMO DATA -->
                 <tr>
                   <td>Primary Key<!-- DEMO DATA --></td>
-                  <td><code>cm_live_••••7f3a<!-- DEMO DATA --></code></td>
+                  <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢7f3a<!-- DEMO DATA --></code></td>
                   <td>2023-11-01<!-- DEMO DATA --></td>
                   <td>2024-01-15<!-- DEMO DATA --></td>
                   <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" onclick="alert('Phase 2: Key revocation will be available when the backend is connected.')">Revoke</button></td>
                 </tr>
                 <tr>
                   <td>Staging Key<!-- DEMO DATA --></td>
-                  <td><code>cm_test_••••d41e<!-- DEMO DATA --></code></td>
+                  <td><code>cm_test_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢d41e<!-- DEMO DATA --></code></td>
                   <td>2023-12-01<!-- DEMO DATA --></td>
                   <td>2024-01-10<!-- DEMO DATA --></td>
                   <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" onclick="alert('Phase 2: Key revocation will be available when the backend is connected.')">Revoke</button></td>
                 </tr>
                 <tr>
                   <td>Mobile App Key<!-- DEMO DATA --></td>
-                  <td><code>cm_live_••••88ab<!-- DEMO DATA --></code></td>
+                  <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢88ab<!-- DEMO DATA --></code></td>
                   <td>2024-01-08<!-- DEMO DATA --></td>
                   <td>2024-01-14<!-- DEMO DATA --></td>
                   <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" onclick="alert('Phase 2: Key revocation will be available when the backend is connected.')">Revoke</button></td>

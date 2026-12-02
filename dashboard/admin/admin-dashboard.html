@@ -11,12 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
+  <!-- Route protection: requires a valid admin session -->
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('admin');
+  </script>
 
-  <!-- Phase 1 Banner -->
-  <div class="phase-banner">
-    <i data-lucide="info"></i>
-    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
-  </div>
 
   <div class="dashboard-layout">
 
@@ -146,10 +146,10 @@
 
           <!-- Activity Chart Placeholder -->
           <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <div style="font-weight:600; margin-bottom:var(--spacing-md);">Activity Overview — Last 30 Days</div>
+            <div style="font-weight:600; margin-bottom:var(--spacing-md);">Activity Overview Ã¢â‚¬â€ Last 30 Days</div>
             <div style="height:200px; background:var(--color-bg-alt); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; color:var(--color-text-muted);">
               <!-- DEMO DATA: Chart will be implemented in Phase 3 -->
-              <i data-lucide="bar-chart-2" style="margin-right:var(--spacing-sm);"></i> Chart placeholder — Phase 3
+              <i data-lucide="bar-chart-2" style="margin-right:var(--spacing-sm);"></i> Chart placeholder Ã¢â‚¬â€ Phase 3
             </div>
           </div>
 
