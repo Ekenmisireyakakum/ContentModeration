@@ -11,6 +11,7 @@ require('./config/supabase');
 const authRouter = require('./routes/auth');
 const profileRouter = require('./routes/profile');
 const usersRouter = require('./routes/users');
+const reportsRouter = require('./routes/reports');
 const { error } = require('./utils/response');
 
 const app = express();
@@ -18,9 +19,20 @@ const PORT = process.env.PORT || 3000;
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5500';
 const RENDER_URL = process.env.RENDER_URL || 'https://contentmoderation-api.onrender.com';
 
+// Allow the production frontend, plus any localhost/127.0.0.1 origin
+// in development (Live Server, VS Code preview, etc. use varying ports).
+function corsOrigin(origin, callback) {
+  if (!origin) return callback(null, true); // same-origin / non-browser clients
+  const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+  if (isLocal || origin === FRONTEND_URL || origin === RENDER_URL) {
+    return callback(null, true);
+  }
+  callback(new Error('Not allowed by CORS'));
+}
+
 app.use(helmet());
 app.use(cors({
-  origin: [FRONTEND_URL, RENDER_URL],
+  origin: corsOrigin,
   credentials: true
 }));
 app.use(express.json());
@@ -35,9 +47,10 @@ app.use(limiter);
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/users', usersRouter);
+app.use('/api/v1/reports', reportsRouter);
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', phase: 2 });
+  res.json({ status: 'ok', phase: 3 });
 });
 
 // Global error handler
@@ -47,5 +60,5 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`ContentModeration API running on port ${PORT}`);
-  console.log('Phase 2 — auth, profile and notification routes active');
+  console.log('Phase 3 — reporting API active');
 });

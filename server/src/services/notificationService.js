@@ -63,4 +63,19 @@ const markAllRead = async (userId) => {
   return { updated: (data || []).length };
 };
 
-module.exports = { getNotifications, markRead, markAllRead };
+// Fire-and-forget: a notification failure must never fail the
+// API call that triggered it.
+const createNotification = async (userId, title, body, type = 'info') => {
+  try {
+    const { error } = await supabaseAdmin
+      .from('notifications')
+      .insert({ user_id: userId, title, body, type });
+    if (error) {
+      console.warn('Failed to create notification:', error.message);
+    }
+  } catch (err) {
+    console.warn('Failed to create notification:', err.message);
+  }
+};
+
+module.exports = { getNotifications, markRead, markAllRead, createNotification };

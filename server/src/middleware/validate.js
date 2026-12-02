@@ -1,7 +1,9 @@
 const { badRequest } = require('../utils/errors');
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const VALID_ROLES = ['user', 'reviewer', 'platform'];
+const VALID_CONTENT_TYPES = ['url', 'account', 'post', 'other'];
 
 const collect = (details) => {
   const err = badRequest('Validation failed');
@@ -49,4 +51,27 @@ const validateLogin = (req, res, next) => {
   next();
 };
 
-module.exports = { validateRegister, validateLogin };
+const validateSubmitReport = (req, res, next) => {
+  const { content_type, content_url, category_id, description } = req.body || {};
+  const details = [];
+
+  if (!VALID_CONTENT_TYPES.includes(content_type)) {
+    details.push('content_type must be one of: url, account, post, other');
+  }
+  if (typeof content_url !== 'string' || content_url.trim() === '') {
+    details.push('content_url is required and must be a non-empty string');
+  }
+  if (typeof category_id !== 'string' || !UUID_REGEX.test(category_id)) {
+    details.push('category_id must be a valid UUID');
+  }
+  if (typeof description !== 'string' || description.length < 10 || description.length > 2000) {
+    details.push('description is required and must be 10-2000 characters');
+  }
+
+  if (details.length > 0) {
+    return next(collect(details));
+  }
+  next();
+};
+
+module.exports = { validateRegister, validateLogin, validateSubmitReport };
