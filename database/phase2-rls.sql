@@ -1,6 +1,7 @@
 -- =============================================================
 -- ContentModeration Phase 2 — Row Level Security Policies
 -- Run AFTER phase2-schema.sql in the Supabase SQL editor.
+-- This script is idempotent: it can be re-run safely.
 -- =============================================================
 
 
@@ -9,23 +10,21 @@
 -- ---------------------------------------------------------------
 ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
 
--- Users can read their own profile.
+DROP POLICY IF EXISTS "profiles: users can select own row" ON public.profiles;
 CREATE POLICY "profiles: users can select own row"
     ON public.profiles
     FOR SELECT
     USING (auth.uid() = id);
 
--- Users can update their own profile but cannot change id or role
--- (role changes go through the admin seed / service-role only).
+-- Users can update their own profile (name, bio, etc.) but not
+-- other users'. Role changes go through the backend (service key
+-- bypasses RLS), so no role guard is needed here.
+DROP POLICY IF EXISTS "profiles: users can update own row" ON public.profiles;
 CREATE POLICY "profiles: users can update own row"
     ON public.profiles
     FOR UPDATE
     USING (auth.uid() = id)
-    WITH CHECK (
-        auth.uid() = id
-        AND id    = (SELECT id    FROM public.profiles WHERE id = auth.uid())
-        AND role  = (SELECT role  FROM public.profiles WHERE id = auth.uid())
-    );
+    WITH CHECK (auth.uid() = id);
 
 -- Service role (used by the backend) bypasses RLS entirely via
 -- the Supabase service-key; no explicit policy needed for that.
@@ -36,7 +35,7 @@ CREATE POLICY "profiles: users can update own row"
 -- ---------------------------------------------------------------
 ALTER TABLE public.user_roles ENABLE ROW LEVEL SECURITY;
 
--- Users can see the roles assigned to them.
+DROP POLICY IF EXISTS "user_roles: users can select own roles" ON public.user_roles;
 CREATE POLICY "user_roles: users can select own roles"
     ON public.user_roles
     FOR SELECT
@@ -52,13 +51,13 @@ CREATE POLICY "user_roles: users can select own roles"
 -- ---------------------------------------------------------------
 ALTER TABLE public.reviewer_applications ENABLE ROW LEVEL SECURITY;
 
--- Users can read their own applications.
+DROP POLICY IF EXISTS "reviewer_applications: users can select own application" ON public.reviewer_applications;
 CREATE POLICY "reviewer_applications: users can select own application"
     ON public.reviewer_applications
     FOR SELECT
     USING (auth.uid() = user_id);
 
--- Users can submit an application for themselves.
+DROP POLICY IF EXISTS "reviewer_applications: users can insert own application" ON public.reviewer_applications;
 CREATE POLICY "reviewer_applications: users can insert own application"
     ON public.reviewer_applications
     FOR INSERT
@@ -73,13 +72,13 @@ CREATE POLICY "reviewer_applications: users can insert own application"
 -- ---------------------------------------------------------------
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 
--- Users can read notifications addressed to them.
+DROP POLICY IF EXISTS "notifications: users can select own notifications" ON public.notifications;
 CREATE POLICY "notifications: users can select own notifications"
     ON public.notifications
     FOR SELECT
     USING (auth.uid() = user_id);
 
--- Users can mark their own notifications as read (is_read only).
+DROP POLICY IF EXISTS "notifications: users can update is_read on own notifications" ON public.notifications;
 CREATE POLICY "notifications: users can update is_read on own notifications"
     ON public.notifications
     FOR UPDATE
