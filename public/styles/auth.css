@@ -225,3 +225,206 @@
     gap: var(--spacing-sm);
   }
 }
+
+
+/* ============================================================
+   Register Card — landscape container with navy logo panel
+   ============================================================ */
+
+/* ── Outer card ── */
+.reg-card {
+  display: flex;
+  width: 100%;
+  max-width: 920px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+/* ── Left: navy logo strip ── */
+.reg-card__left {
+  flex: 0 0 200px;
+  background: var(--color-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-2xl) var(--spacing-lg);
+  gap: var(--spacing-lg);
+}
+
+.reg-card__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.reg-card__divider {
+  width: 40px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.reg-card__tagline {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.8;
+  text-align: center;
+  margin: 0;
+}
+
+.reg-card__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.reg-card__back:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Right: form area ── */
+.reg-card__right {
+  flex: 1;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  overflow-y: auto;
+}
+
+.reg-card__title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.reg-card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+}
+
+.reg-card__subtitle a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ── Two-column input rows ── */
+.reg-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--spacing-md);
+}
+
+/* ── Role cards ── */
+.reg-roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+}
+
+.reg-role {
+  cursor: pointer;
+}
+
+.reg-role input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reg-role__box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: var(--spacing-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), background var(--transition);
+  height: 100%;
+}
+
+.reg-role__box i {
+  color: var(--color-text-muted);
+  transition: color var(--transition);
+}
+
+.reg-role__name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.3;
+}
+
+.reg-role__desc {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.reg-role:hover .reg-role__box {
+  border-color: var(--color-accent-light);
+  background: #f0fdfa;
+}
+
+.reg-role input[type="radio"]:checked + .reg-role__box {
+  border-color: var(--color-accent);
+  background: #f0fdfa;
+}
+
+.reg-role input[type="radio"]:checked + .reg-role__box i {
+  color: var(--color-accent);
+}
+
+/* ── Submit button ── */
+.reg-submit {
+  width: 100%;
+  justify-content: center;
+  padding: 12px;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-top: var(--spacing-sm);
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .reg-card {
+    flex-direction: column;
+    max-width: 540px;
+  }
+
+  .reg-card__left {
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: var(--spacing-md) var(--spacing-lg);
+    gap: var(--spacing-md);
+  }
+
+  .reg-card__divider,
+  .reg-card__tagline,
+  .reg-card__back {
+    display: none;
+  }
+
+  .reg-row {
+    grid-template-columns: 1fr;
+  }
+
+  .reg-roles {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .reg-card__right {
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+}

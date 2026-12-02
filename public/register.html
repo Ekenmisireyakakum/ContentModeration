@@ -9,149 +9,163 @@
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/auth.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .btn .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin-right: 8px;
+      vertical-align: -2px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .auth-message.error {
+      border: 1px solid #dc2626;
+      border-left: 4px solid #dc2626;
+      background: #fef2f2;
+      padding: 12px 16px;
+      border-radius: 6px;
+      color: #991b1b;
+    }
+    .reg-success {
+      text-align: center;
+      padding: var(--spacing-xl) var(--spacing-lg);
+    }
+    .reg-success__icon {
+      width: 64px; height: 64px;
+      margin: 0 auto var(--spacing-md);
+      border-radius: 50%;
+      background: var(--color-accent, #0d9488);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .reg-success h2 {
+      margin-bottom: var(--spacing-sm);
+    }
+    .reg-success p {
+      color: var(--color-text-muted, #64748b);
+      margin-bottom: var(--spacing-lg);
+    }
+  </style>
 </head>
 <body class="auth-page">
 
-  <div class="auth-card" style="max-width: 520px;">
+  <div class="reg-card">
 
-    <!-- LOGO -->
-    <div class="auth-header">
-      <div class="logo">
-        <a href="index.html">
-          <img src="assets/logo.svg" alt="ContentModeration" height="40">
-        </a>
-      </div>
-      <h1>Create your account</h1>
-      <p>Join ContentModeration and help keep the web transparent.</p>
+    <!-- ── LEFT: Navy panel with logo only ── -->
+    <div class="reg-card__left">
+      <a href="index.html" class="reg-card__logo">
+        <img src="assets/logo.svg" alt="ContentModeration" height="44">
+      </a>
+      <div class="reg-card__divider"></div>
+      <p class="reg-card__tagline">Transparent moderation.<br>Open process.<br>Real accountability.</p>
+      <a href="index.html" class="reg-card__back">
+        <i data-lucide="arrow-left" width="13" height="13"></i> Back to home
+      </a>
     </div>
 
-    <!-- FORM -->
-    <form class="auth-form" id="register-form" novalidate>
+    <!-- ── RIGHT: Form ── -->
+    <div class="reg-card__right">
+      <h1 class="reg-card__title">Create your account</h1>
+      <p class="reg-card__subtitle">Already have an account? <a href="login.html">Sign in</a></p>
 
-      <div class="form-group">
-        <label class="form-label" for="full-name">Full name</label>
-        <input
-          type="text"
-          id="full-name"
-          name="fullName"
-          class="form-input"
-          placeholder="Jane Smith"
-          autocomplete="name"
-          required
-        >
-      </div>
+      <form id="register-form" class="auth-form" novalidate>
 
-      <div class="form-group">
-        <label class="form-label" for="reg-email">Email address</label>
-        <input
-          type="email"
-          id="reg-email"
-          name="email"
-          class="form-input"
-          placeholder="you@example.com"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="reg-password">Password</label>
-        <input
-          type="password"
-          id="reg-password"
-          name="password"
-          class="form-input"
-          placeholder="At least 8 characters"
-          autocomplete="new-password"
-          required
-          minlength="8"
-        >
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="confirm-password">Confirm password</label>
-        <input
-          type="password"
-          id="confirm-password"
-          name="confirmPassword"
-          class="form-input"
-          placeholder="Re-enter your password"
-          autocomplete="new-password"
-          required
-        >
-        <span class="form-error" id="password-error" style="display: none;">
-          Passwords do not match.
-        </span>
-      </div>
-
-      <!-- ROLE SELECTOR -->
-      <div class="form-group">
-        <label class="form-label">Account type</label>
-        <div class="role-selector">
-
-          <label class="role-option">
-            <input type="radio" name="role" value="user" checked>
-            <div class="role-option-content">
-              <div class="role-option-title">
-                <i data-lucide="user" width="14" height="14" style="display:inline; vertical-align: middle; margin-right: 4px;"></i>
-                Registered User
-              </div>
-              <div class="role-option-desc">Submit content reports, track cases, write community notes, and file appeals.</div>
-            </div>
-          </label>
-
-          <label class="role-option">
-            <input type="radio" name="role" value="reviewer">
-            <div class="role-option-content">
-              <div class="role-option-title">
-                <i data-lucide="users" width="14" height="14" style="display:inline; vertical-align: middle; margin-right: 4px;"></i>
-                Community Reviewer Applicant
-              </div>
-              <div class="role-option-desc">Apply to join the reviewer pool. Applications are reviewed by admins — approval is not automatic.</div>
-            </div>
-          </label>
-
-          <label class="role-option">
-            <input type="radio" name="role" value="platform">
-            <div class="role-option-content">
-              <div class="role-option-title">
-                <i data-lucide="building" width="14" height="14" style="display:inline; vertical-align: middle; margin-right: 4px;"></i>
-                Platform Partner
-              </div>
-              <div class="role-option-desc">Integrate ContentModeration into your platform via API. Requires agreement to integration terms.</div>
-            </div>
-          </label>
-
+        <!-- Row 1: Name + Email -->
+        <div class="reg-row">
+          <div class="form-group">
+            <label class="form-label" for="full-name">Full name</label>
+            <input type="text" id="full-name" name="fullName" class="form-input"
+              placeholder="Jane Smith" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email address</label>
+            <input type="email" id="reg-email" name="email" class="form-input"
+              placeholder="you@example.com" autocomplete="email" required>
+          </div>
         </div>
+
+        <!-- Row 2: Password + Confirm -->
+        <div class="reg-row">
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password</label>
+            <input type="password" id="reg-password" name="password" class="form-input"
+              placeholder="At least 8 characters" autocomplete="new-password" required minlength="8">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="confirm-password">Confirm password</label>
+            <input type="password" id="confirm-password" name="confirmPassword" class="form-input"
+              placeholder="Repeat your password" autocomplete="new-password" required>
+            <span class="form-error" id="password-error" style="display:none;">Passwords do not match.</span>
+          </div>
+        </div>
+
+        <!-- Account type -->
+        <div class="form-group">
+          <label class="form-label">Account type</label>
+          <div class="reg-roles">
+
+            <label class="reg-role">
+              <input type="radio" name="role" value="user" checked>
+              <div class="reg-role__box">
+                <i data-lucide="user" width="18" height="18"></i>
+                <span class="reg-role__name">Registered User</span>
+                <span class="reg-role__desc">Submit reports, track cases and file appeals.</span>
+              </div>
+            </label>
+
+            <label class="reg-role">
+              <input type="radio" name="role" value="reviewer">
+              <div class="reg-role__box">
+                <i data-lucide="users" width="18" height="18"></i>
+                <span class="reg-role__name">Community Reviewer</span>
+                <span class="reg-role__desc">Apply to review reports. Admin approval required.</span>
+              </div>
+            </label>
+
+            <label class="reg-role">
+              <input type="radio" name="role" value="platform">
+              <div class="reg-role__box">
+                <i data-lucide="building-2" width="18" height="18"></i>
+                <span class="reg-role__name">Platform Partner</span>
+                <span class="reg-role__desc">Integrate ContentModeration via API.</span>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="terms" name="terms" required>
+            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span>
+          </label>
+          <span class="form-error" id="terms-error" style="display:none;">You must accept the terms to continue.</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary reg-submit" id="register-submit">
+          Create Account
+        </button>
+
+        <!-- Register errors render here -->
+        <div class="auth-message" id="register-message" style="display:none;"></div>
+
+      </form>
+
+      <!-- Success panel (shown after a successful registration) -->
+      <div class="reg-success" id="reg-success" style="display:none;">
+        <div class="reg-success__icon">
+          <i data-lucide="check-circle" width="32" height="32"></i>
+        </div>
+        <h2>Account created!</h2>
+        <p>Please check your email to confirm your account before signing in.</p>
+        <a href="login.html" class="btn btn-accent">Go to sign in</a>
       </div>
-
-      <!-- TERMS CHECKBOX -->
-      <div class="form-group">
-        <label class="checkbox-row">
-          <input type="checkbox" id="terms" name="terms" required>
-          I agree to the <a href="#" style="color: var(--color-accent); margin: 0 3px;">Terms of Service</a> and <a href="#" style="color: var(--color-accent); margin: 0 3px;">Privacy Policy</a>.
-        </label>
-        <span class="form-error" id="terms-error" style="display: none;">
-          You must accept the terms to continue.
-        </span>
-      </div>
-
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-        Create Account
-      </button>
-
-      <!-- Phase 2 placeholder message — hidden until form submit -->
-      <div class="auth-message" id="register-message" style="display: none;">
-        <strong>Registration coming in Phase 2</strong>
-        This form is a placeholder. Backend integration will be added when Phase 2 is complete.
-      </div>
-
-    </form>
-
-    <div class="auth-divider">or</div>
-
-    <div class="auth-footer-link">
-      Already have an account? <a href="login.html">Sign in</a>
     </div>
 
   </div>
@@ -161,46 +175,66 @@
     import { register } from './js/auth.js';
 
     const form = document.getElementById('register-form');
+    const submitBtn = document.getElementById('register-submit');
     const passwordError = document.getElementById('password-error');
     const termsError = document.getElementById('terms-error');
     const message = document.getElementById('register-message');
+    const successPanel = document.getElementById('reg-success');
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
+    function setSubmitting(submitting) {
+      submitBtn.disabled = submitting;
+      if (submitting) {
+        submitBtn.innerHTML = '<span class="spinner"></span>Creating account…';
+      } else {
+        submitBtn.textContent = 'Create Account';
+      }
+    }
 
-      // Reset inline errors
+    function showError(text) {
+      message.textContent = text;
+      message.className = 'auth-message error';
+      message.style.display = 'block';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
       passwordError.style.display = 'none';
       termsError.style.display = 'none';
-
-      const password = form.password.value;
-      const confirmPassword = form.confirmPassword.value;
-      const termsChecked = form.terms.checked;
+      message.style.display = 'none';
 
       let valid = true;
-
-      if (password !== confirmPassword) {
-        passwordError.style.display = 'block';
-        valid = false;
+      if (form.password.value !== form.confirmPassword.value) {
+        passwordError.style.display = 'block'; valid = false;
       }
-
-      if (!termsChecked) {
-        termsError.style.display = 'block';
-        valid = false;
+      if (form.password.value.length < 8) {
+        passwordError.textContent = 'Password must be at least 8 characters.';
+        passwordError.style.display = 'block'; valid = false;
+      } else {
+        passwordError.textContent = 'Passwords do not match.';
       }
-
+      if (!form.terms.checked) {
+        termsError.style.display = 'block'; valid = false;
+      }
       if (!valid) return;
 
-      const data = {
-        fullName: form.fullName.value,
-        email: form.email.value,
-        password,
-        role: form.role.value,
-      };
+      setSubmitting(true);
+      try {
+        await register({
+          fullName: form.fullName.value.trim(),
+          email: form.email.value.trim(),
+          password: form.password.value,
+          role: form.role.value
+        });
 
-      console.log('[register] Submitting registration:', data.email, '| role:', data.role);
-      await register(data);
-
-      message.style.display = 'block';
+        // Registration succeeded — show the confirmation panel
+        form.style.display = 'none';
+        document.querySelector('.reg-card__subtitle').style.display = 'none';
+        successPanel.style.display = 'block';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      } catch (err) {
+        showError(err.message || 'Registration failed. Please try again.');
+        setSubmitting(false);
+      }
     });
   </script>
   <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>

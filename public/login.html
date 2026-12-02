@@ -9,6 +9,34 @@
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/auth.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .btn .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid rgba(255,255,255,.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin-right: 8px;
+      vertical-align: -2px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .auth-message.error {
+      border-left: 4px solid var(--color-danger, #dc2626);
+      background: #fef2f2;
+      padding: 12px 16px;
+      border-radius: 6px;
+    }
+    .auth-message.success {
+      border-left: 4px solid #0d9488;
+      background: #f0fdfa;
+      padding: 12px 16px;
+      border-radius: 6px;
+    }
+    #forgot-form { display: none; margin-top: 16px; }
+    #forgot-form.open { display: block; }
+    #forgot-form .form-group { margin-bottom: 12px; }
+  </style>
 </head>
 <body class="auth-page">
 
@@ -56,17 +84,26 @@
 
       <div class="auth-links">
         <span></span>
-        <a href="#">Forgot password?</a>
+        <a href="#" id="forgot-link">Forgot password?</a>
       </div>
 
-      <button type="submit" class="btn btn-accent" style="width: 100%; justify-content: center; margin-top: var(--spacing-lg);">
+      <button type="submit" class="btn btn-accent" id="login-submit" style="width: 100%; justify-content: center; margin-top: var(--spacing-lg);">
         Sign In
       </button>
 
-      <!-- Phase 2 placeholder message — hidden until form submit -->
-      <div class="auth-message" id="login-message" style="display: none;">
-        <strong>Authentication coming in Phase 2</strong>
-        This form is a placeholder. Backend integration will be added when Phase 2 is complete.
+      <!-- Login errors render here -->
+      <div class="auth-message" id="login-message" style="display: none;"></div>
+
+      <!-- Forgot password mini-form (hidden until the link is clicked) -->
+      <div id="forgot-form">
+        <div class="form-group">
+          <label class="form-label" for="forgot-email">Reset email</label>
+          <input type="email" id="forgot-email" name="forgotEmail" class="form-input"
+            placeholder="you@example.com" autocomplete="email">
+        </div>
+        <button type="button" class="btn btn-primary" id="forgot-submit"
+          style="width: 100%; justify-content: center;">Send Reset Email</button>
+        <div class="auth-message" id="forgot-message" style="display: none; margin-top: 12px;"></div>
       </div>
 
     </form>
@@ -82,19 +119,101 @@
   <script type="module" src="js/main.js"></script>
   <script type="module">
     import { login } from './js/auth.js';
+    import { apiFetch } from './js/config.js';
 
     const form = document.getElementById('login-form');
+    const submitBtn = document.getElementById('login-submit');
     const message = document.getElementById('login-message');
+    const forgotLink = document.getElementById('forgot-link');
+    const forgotForm = document.getElementById('forgot-form');
+    const forgotSubmit = document.getElementById('forgot-submit');
+    const forgotMessage = document.getElementById('forgot-message');
+
+    const DASHBOARDS = {
+      admin: '../dashboard/admin/admin-dashboard.html',
+      moderator: '../dashboard/moderator/moderator-dashboard.html',
+      reviewer: '../dashboard/reviewer/reviewer-dashboard.html',
+      platform: '../dashboard/platform/platform-dashboard.html'
+    };
+    const DEFAULT_DASHBOARD = '../dashboard/user/dashboard.html';
+
+    function setSubmitting(submitting) {
+      submitBtn.disabled = submitting;
+      if (submitting) {
+        submitBtn.innerHTML = '<span class="spinner"></span>Signing in…';
+      } else {
+        submitBtn.textContent = 'Sign In';
+      }
+    }
+
+    function showError(text) {
+      message.textContent = text;
+      message.className = 'auth-message error';
+      message.style.display = 'block';
+    }
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      const email = form.email.value;
+      message.style.display = 'none';
+
+      const email = form.email.value.trim();
       const password = form.password.value;
 
-      console.log('[login] Attempting sign-in for:', email);
-      await login(email, password);
+      if (!email || !password) {
+        showError('Please enter your email and password.');
+        return;
+      }
 
-      message.style.display = 'block';
+      setSubmitting(true);
+      try {
+        const data = await login(email, password);
+        const role = (data.data && data.data.user && data.data.user.role) || 'user';
+        window.location.href = DASHBOARDS[role] || DEFAULT_DASHBOARD;
+      } catch (err) {
+        showError(err.message || 'Login failed. Please try again.');
+        setSubmitting(false);
+      }
+    });
+
+    // Forgot password flow
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      forgotForm.classList.toggle('open');
+    });
+
+    // Deep link: login.html#forgot opens the reset form directly
+    if (window.location.hash === '#forgot') {
+      forgotForm.classList.add('open');
+    }
+
+    forgotSubmit.addEventListener('click', async () => {
+      const email = document.getElementById('forgot-email').value.trim();
+      if (!email) {
+        forgotMessage.textContent = 'Please enter your email address.';
+        forgotMessage.className = 'auth-message error';
+        forgotMessage.style.display = 'block';
+        return;
+      }
+
+      forgotSubmit.disabled = true;
+      forgotSubmit.textContent = 'Sending…';
+
+      try {
+        const res = await apiFetch('/api/v1/auth/forgot-password', {
+          method: 'POST',
+          body: JSON.stringify({ email })
+        });
+        const body = await res.json();
+        forgotMessage.textContent = (body && body.message) || 'If that email exists, a reset link has been sent';
+        forgotMessage.className = 'auth-message success';
+      } catch (err) {
+        forgotMessage.textContent = 'If that email exists, a reset link has been sent';
+        forgotMessage.className = 'auth-message success';
+      }
+
+      forgotMessage.style.display = 'block';
+      forgotSubmit.disabled = false;
+      forgotSubmit.textContent = 'Send Reset Email';
     });
   </script>
   <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
