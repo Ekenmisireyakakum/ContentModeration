@@ -1,0 +1,34 @@
+-- =============================================================
+-- ContentModeration Phase 2 — Admin Seed Script
+-- =============================================================
+--
+-- PURPOSE: Promote an existing Supabase user to the 'admin' role.
+--
+-- BEFORE RUNNING:
+--   1. Go to Supabase Dashboard → Authentication → Users.
+--   2. Find the user you want to make admin.
+--   3. Copy their UUID (looks like: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx).
+--   4. Replace EVERY occurrence of 'YOUR_USER_UUID' below with
+--      that UUID (keep the single quotes).
+--   5. Run this script in the Supabase SQL editor.
+--
+-- =============================================================
+
+
+-- Step 1: Set the role column in profiles to 'admin'.
+UPDATE public.profiles
+SET    role = 'admin'
+WHERE  id = 'YOUR_USER_UUID';
+
+
+-- Step 2: Insert an explicit entry in user_roles.
+--         ON CONFLICT DO NOTHING is safe to re-run.
+INSERT INTO public.user_roles (user_id, role)
+VALUES ('YOUR_USER_UUID', 'admin')
+ON CONFLICT DO NOTHING;
+
+
+-- Step 3: Verify — you should see the user with role = 'admin'.
+SELECT id, full_name, role
+FROM   public.profiles
+WHERE  id = 'YOUR_USER_UUID';
