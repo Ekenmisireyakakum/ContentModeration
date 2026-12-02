@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Guidelines | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/public.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .guideline-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-lg);
+    }
+    .guideline-list li {
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: flex-start;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md) var(--spacing-lg);
+    }
+    .guideline-list li .icon-wrap {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .guideline-list li .item-body strong {
+      display: block;
+      font-size: var(--font-size-base);
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+    .guideline-list li .item-body p {
+      font-size: var(--font-size-sm);
+      margin: 0;
+    }
+    .conduct-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-lg);
+    }
+    .escalation-table {
+      width: 100%;
+      margin-top: var(--spacing-lg);
+      border-collapse: collapse;
+      font-size: var(--font-size-sm);
+    }
+    .escalation-table th {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      padding: var(--spacing-sm) var(--spacing-md);
+      text-align: left;
+      font-weight: 600;
+    }
+    .escalation-table td {
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-bottom: 1px solid var(--color-border);
+      vertical-align: top;
+    }
+    .escalation-table tr:last-child td {
+      border-bottom: none;
+    }
+    .escalation-table tr:nth-child(even) td {
+      background-color: var(--color-background);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="public-nav" id="main-nav">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="guidelines.html" class="nav-link active">Guidelines</a></li>
+      <li><a href="public-reports.html" class="nav-link">Public Reports</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline" style="color: var(--color-text-secondary); border-color: var(--color-border);">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Community Guidelines</h1>
+      <p class="hero-subtitle">These guidelines define what content qualifies for a moderation report, how reviewers must conduct themselves, and the consequences for misusing the system.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <p>ContentModeration is a shared infrastructure platform. Its value depends entirely on reports being made in good faith and reviewers applying these guidelines consistently. These guidelines are versioned — decisions always reference the version that was current at the time the decision was made.</p>
+      <p>These guidelines apply to all participants: users who submit reports, community reviewers who evaluate them, and moderators who make final decisions. All participants agree to these guidelines when they create an account.</p>
+      <div class="alert alert-warning">
+        <strong>Guideline version:</strong> v1.0 — effective 1 January 2025. Changes to guidelines are announced at least 14 days before taking effect.
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT TO REPORT -->
+  <section class="section-alt">
+    <div class="container" style="max-width: 860px;">
+      <h2 class="section-title">What to Report</h2>
+      <p class="section-subtitle">Report content that falls into one of these categories. Each category has a specific definition — read the description before submitting.</p>
+      <ul class="guideline-list">
+        <li>
+          <div class="icon-wrap"><i data-lucide="alert-triangle" width="20" height="20" style="color: var(--color-danger);"></i></div>
+          <div class="item-body">
+            <strong>Hate Speech</strong>
+            <p>Content that promotes, glorifies, or incites hatred or violence against a person or group based on protected characteristics including race, ethnicity, religion, gender, sexual orientation, disability, or national origin.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="x-circle" width="20" height="20" style="color: var(--color-danger);"></i></div>
+          <div class="item-body">
+            <strong>Misinformation</strong>
+            <p>Demonstrably false factual claims that have been or are likely to cause real-world harm, including medical misinformation, election-related falsehoods, and fabricated quotes attributed to real people.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="user-x" width="20" height="20" style="color: var(--color-danger);"></i></div>
+          <div class="item-body">
+            <strong>Harassment and Targeted Abuse</strong>
+            <p>Content that repeatedly targets a specific individual with threats, insults, or coordinated campaigns designed to intimidate or cause distress.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="mail" width="20" height="20" style="color: var(--color-warning);"></i></div>
+          <div class="item-body">
+            <strong>Spam and Coordinated Inauthentic Behaviour</strong>
+            <p>Bulk unsolicited content, artificially amplified posts, bot-generated activity, or coordinated campaigns designed to manipulate platform engagement metrics.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="shield-off" width="20" height="20" style="color: var(--color-danger);"></i></div>
+          <div class="item-body">
+            <strong>Child Safety Violations</strong>
+            <p>Any content that sexualises minors, facilitates the exploitation of children, or grooming behaviour. These reports are escalated to the highest priority queue immediately upon submission.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="eye-off" width="20" height="20" style="color: var(--color-warning);"></i></div>
+          <div class="item-body">
+            <strong>Non-Consensual Intimate Imagery</strong>
+            <p>Intimate or sexual images of a person shared without their consent, including deepfakes and synthetic media where the depicted person has not consented to the portrayal.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHAT NOT TO REPORT -->
+  <section class="section">
+    <div class="container" style="max-width: 860px;">
+      <h2 class="section-title">What Not to Report</h2>
+      <p class="section-subtitle">Submitting reports that do not fall within reportable categories — especially as a tactic to suppress speech you disagree with — is a violation of these guidelines.</p>
+      <ul class="guideline-list">
+        <li>
+          <div class="icon-wrap"><i data-lucide="message-circle" width="20" height="20" style="color: var(--color-text-muted);"></i></div>
+          <div class="item-body">
+            <strong>Opinions and Disagreements</strong>
+            <p>Content you personally disagree with, find offensive, or consider wrong is not automatically reportable. Disagreement is not a violation. Report based on guidelines, not personal preference.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="comedy" width="20" height="20" style="color: var(--color-text-muted);"></i></div>
+          <div class="item-body">
+            <strong>Satire and Parody</strong>
+            <p>Clearly labelled satire or parody content, including exaggerated criticism of public figures on matters of public interest, does not qualify for removal even if the subject finds it objectionable.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="book-open" width="20" height="20" style="color: var(--color-text-muted);"></i></div>
+          <div class="item-body">
+            <strong>Educational and Research Context</strong>
+            <p>Content that quotes, analyses, or documents violating material for educational, journalistic, or research purposes, where the original content is clearly framed as evidence or subject of study.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="globe" width="20" height="20" style="color: var(--color-text-muted);"></i></div>
+          <div class="item-body">
+            <strong>Out-of-Jurisdiction Content</strong>
+            <p>ContentModeration is not a legal enforcement body. Reports about content that is legal in the content's jurisdiction but that you believe should be illegal are outside our scope.</p>
+          </div>
+        </li>
+        <li>
+          <div class="icon-wrap"><i data-lucide="repeat" width="20" height="20" style="color: var(--color-text-muted);"></i></div>
+          <div class="item-body">
+            <strong>Duplicate Reports Already Under Review</strong>
+            <p>If a report for specific content is already open and in review, submitting additional reports for the same content is unnecessary. Use the existing case to add evidence instead.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW TO WRITE A GOOD REPORT -->
+  <section class="section-alt">
+    <div class="container" style="max-width: 800px;">
+      <h2 class="section-title">How to Write a Good Report</h2>
+      <p>A well-written report makes the reviewer's job easier and leads to faster, more accurate decisions.</p>
+      <div style="display: flex; flex-direction: column; gap: var(--spacing-md); margin-top: var(--spacing-lg);">
+        <div class="card" style="display: flex; gap: var(--spacing-md);">
+          <span style="font-size: 1.5rem; line-height: 1;">1.</span>
+          <div>
+            <strong>Be specific about the violation.</strong>
+            <p class="card-body" style="margin-top: 4px;">Identify exactly which part of the content violates which guideline. "This post contains misinformation" is weaker than "The third paragraph claims that [specific claim], which is contradicted by [source]."</p>
+          </div>
+        </div>
+        <div class="card" style="display: flex; gap: var(--spacing-md);">
+          <span style="font-size: 1.5rem; line-height: 1;">2.</span>
+          <div>
+            <strong>Provide the exact URL.</strong>
+            <p class="card-body" style="margin-top: 4px;">Link directly to the specific content, not to a user profile or search result. If the content may be removed before review, include a screenshot as supplemental evidence.</p>
+          </div>
+        </div>
+        <div class="card" style="display: flex; gap: var(--spacing-md);">
+          <span style="font-size: 1.5rem; line-height: 1;">3.</span>
+          <div>
+            <strong>Select the most accurate category.</strong>
+            <p class="card-body" style="margin-top: 4px;">Choose the category that best fits the primary violation. Reports with mismatched categories are routed to reviewers with the wrong specialisation, slowing the process.</p>
+          </div>
+        </div>
+        <div class="card" style="display: flex; gap: var(--spacing-md);">
+          <span style="font-size: 1.5rem; line-height: 1;">4.</span>
+          <div>
+            <strong>Include context, not conclusions.</strong>
+            <p class="card-body" style="margin-top: 4px;">Describe what you observed and why it concerns you. Let the reviewer apply the guidelines. Avoid writing "this is clearly illegal" or demanding a specific outcome.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWER CONDUCT -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Reviewer Conduct</h2>
+      <p class="section-subtitle">Community reviewers must meet these standards to maintain their active status.</p>
+      <div class="conduct-cards">
+        <div class="card">
+          <i data-lucide="eye" width="22" height="22" style="color: var(--color-primary); margin-bottom: var(--spacing-sm);"></i>
+          <h4 class="card-title">Independent Assessment</h4>
+          <p class="card-body">Review each case independently. Do not discuss cases outside the platform or coordinate votes with other reviewers before submitting your assessment.</p>
+        </div>
+        <div class="card">
+          <i data-lucide="book" width="22" height="22" style="color: var(--color-primary); margin-bottom: var(--spacing-sm);"></i>
+          <h4 class="card-title">Apply the Guidelines</h4>
+          <p class="card-body">Your assessment must be based on the published guidelines, not personal opinion. If you are unsure, choose "Needs More Information" rather than guessing.</p>
+        </div>
+        <div class="card">
+          <i data-lucide="clock" width="22" height="22" style="color: var(--color-primary); margin-bottom: var(--spacing-sm);"></i>
+          <h4 class="card-title">Respond Within 48 Hours</h4>
+          <p class="card-body">Cases assigned to you should be reviewed within 48 hours. If you cannot meet this commitment, return the case to the queue promptly so it can be reassigned.</p>
+        </div>
+        <div class="card">
+          <i data-lucide="lock" width="22" height="22" style="color: var(--color-primary); margin-bottom: var(--spacing-sm);"></i>
+          <h4 class="card-title">Maintain Confidentiality</h4>
+          <p class="card-body">Do not share the contents of non-public reports, evidence submitted by reporters, or personal details about the parties involved in a case.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSEQUENCES -->
+  <section class="section-alt">
+    <div class="container" style="max-width: 860px;">
+      <h2 class="section-title">Consequences for Abuse</h2>
+      <p>Misuse of the reporting system — including submitting false reports, harassing other users through repeated frivolous reports, or attempting to manipulate reviewer outcomes — is taken seriously. The following escalation applies:</p>
+      <table class="escalation-table">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Trigger</th>
+            <th>Consequence</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-warning">Warning</span></td>
+            <td>First verified instance of a bad-faith report or minor guideline violation</td>
+            <td>Written warning sent to account; incident recorded on account history</td>
+            <td>No restriction; warning expires after 12 months with no further incidents</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-warning">Restricted</span></td>
+            <td>Second verified instance within 12 months, or a moderate abuse violation</td>
+            <td>Report submission limited to 2 per week; reviewer access suspended if applicable</td>
+            <td>30 days, then reviewed; can be extended</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-danger">Suspended</span></td>
+            <td>Third verified instance, serious abuse, or any attempt to manipulate the review process</td>
+            <td>Full account suspension; pending reports closed; reviewer status revoked</td>
+            <td>90 days minimum; account may be reactivated upon appeal</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-danger">Permanent Ban</span></td>
+            <td>Extreme abuse, CSAM-related false reports, sustained bad-faith activity after prior suspension</td>
+            <td>Permanent account termination; email address blocked from re-registration</td>
+            <td>Permanent; no appeal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.svg" alt="ContentModeration" height="32">
+          <p>A shared, transparent content moderation system for the open web.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="guidelines.html">Guidelines</a></li>
+            <li><a href="public-reports.html">Public Reports</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
+</body>
+</html>

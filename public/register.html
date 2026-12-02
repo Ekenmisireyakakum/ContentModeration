@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/auth.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="auth-page">
+
+  <div class="auth-card" style="max-width: 520px;">
+
+    <!-- LOGO -->
+    <div class="auth-header">
+      <div class="logo">
+        <a href="index.html">
+          <img src="assets/logo.svg" alt="ContentModeration" height="40">
+        </a>
+      </div>
+      <h1>Create your account</h1>
+      <p>Join ContentModeration and help keep the web transparent.</p>
+    </div>
+
+    <!-- FORM -->
+    <form class="auth-form" id="register-form" novalidate>
+
+      <div class="form-group">
+        <label class="form-label" for="full-name">Full name</label>
+        <input
+          type="text"
+          id="full-name"
+          name="fullName"
+          class="form-input"
+          placeholder="Jane Smith"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-email">Email address</label>
+        <input
+          type="email"
+          id="reg-email"
+          name="email"
+          class="form-input"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reg-password">Password</label>
+        <input
+          type="password"
+          id="reg-password"
+          name="password"
+          class="form-input"
+          placeholder="At least 8 characters"
+          autocomplete="new-password"
+          required
+          minlength="8"
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirm-password">Confirm password</label>
+        <input
+          type="password"
+          id="confirm-password"
+          name="confirmPassword"
+          class="form-input"
+          placeholder="Re-enter your password"
+          autocomplete="new-password"
+          required
+        >
+        <span class="form-error" id="password-error" style="display: none;">
+          Passwords do not match.
+        </span>
+      </div>
+
+      <!-- ROLE SELECTOR -->
+      <div class="form-group">
+        <label class="form-label">Account type</label>
+        <div class="role-selector">
+
+          <label class="role-option">
+            <input type="radio" name="role" value="user" checked>
+            <div class="role-option-content">
+              <div class="role-option-title">
+                <i data-lucide="user" width="14" height="14" style="display:inline; vertical-align: middle; margin-right: 4px;"></i>
+                Registered User
+              </div>
+              <div class="role-option-desc">Submit content reports, track cases, write community notes, and file appeals.</div>
+            </div>
+          </label>
+
+          <label class="role-option">
+            <input type="radio" name="role" value="reviewer">
+            <div class="role-option-content">
+              <div class="role-option-title">
+                <i data-lucide="users" width="14" height="14" style="display:inline; vertical-align: middle; margin-right: 4px;"></i>
+                Community Reviewer Applicant
+              </div>
+              <div class="role-option-desc">Apply to join the reviewer pool. Applications are reviewed by admins — approval is not automatic.</div>
+            </div>
+          </label>
+
+          <label class="role-option">
+            <input type="radio" name="role" value="platform">
+            <div class="role-option-content">
+              <div class="role-option-title">
+                <i data-lucide="building" width="14" height="14" style="display:inline; vertical-align: middle; margin-right: 4px;"></i>
+                Platform Partner
+              </div>
+              <div class="role-option-desc">Integrate ContentModeration into your platform via API. Requires agreement to integration terms.</div>
+            </div>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- TERMS CHECKBOX -->
+      <div class="form-group">
+        <label class="checkbox-row">
+          <input type="checkbox" id="terms" name="terms" required>
+          I agree to the <a href="#" style="color: var(--color-accent); margin: 0 3px;">Terms of Service</a> and <a href="#" style="color: var(--color-accent); margin: 0 3px;">Privacy Policy</a>.
+        </label>
+        <span class="form-error" id="terms-error" style="display: none;">
+          You must accept the terms to continue.
+        </span>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+        Create Account
+      </button>
+
+      <!-- Phase 2 placeholder message — hidden until form submit -->
+      <div class="auth-message" id="register-message" style="display: none;">
+        <strong>Registration coming in Phase 2</strong>
+        This form is a placeholder. Backend integration will be added when Phase 2 is complete.
+      </div>
+
+    </form>
+
+    <div class="auth-divider">or</div>
+
+    <div class="auth-footer-link">
+      Already have an account? <a href="login.html">Sign in</a>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module">
+    import { register } from './js/auth.js';
+
+    const form = document.getElementById('register-form');
+    const passwordError = document.getElementById('password-error');
+    const termsError = document.getElementById('terms-error');
+    const message = document.getElementById('register-message');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      // Reset inline errors
+      passwordError.style.display = 'none';
+      termsError.style.display = 'none';
+
+      const password = form.password.value;
+      const confirmPassword = form.confirmPassword.value;
+      const termsChecked = form.terms.checked;
+
+      let valid = true;
+
+      if (password !== confirmPassword) {
+        passwordError.style.display = 'block';
+        valid = false;
+      }
+
+      if (!termsChecked) {
+        termsError.style.display = 'block';
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const data = {
+        fullName: form.fullName.value,
+        email: form.email.value,
+        password,
+        role: form.role.value,
+      };
+
+      console.log('[register] Submitting registration:', data.email, '| role:', data.role);
+      await register(data);
+
+      message.style.display = 'block';
+    });
+  </script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
+</body>
+</html>

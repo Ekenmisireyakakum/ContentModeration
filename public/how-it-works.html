@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/public.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* Timeline styles for this page */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: var(--spacing-xl);
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--color-border);
+    }
+    .timeline-step {
+      display: flex;
+      gap: var(--spacing-xl);
+      position: relative;
+      padding-bottom: var(--spacing-xl);
+    }
+    .timeline-step:last-child {
+      padding-bottom: 0;
+    }
+    .timeline-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: #ffffff;
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      border: 3px solid var(--color-surface);
+      box-shadow: 0 0 0 3px var(--color-primary);
+    }
+    .timeline-content {
+      flex: 1;
+      padding-top: 10px;
+    }
+    .timeline-content h3 {
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      margin-bottom: var(--spacing-sm);
+      color: var(--color-text-primary);
+    }
+    .timeline-content p {
+      margin-bottom: var(--spacing-sm);
+    }
+    .timeline-content p:last-child {
+      margin-bottom: 0;
+    }
+    .role-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-lg);
+      margin-top: var(--spacing-xl);
+    }
+    .role-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+    .role-card .role-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin: 0 auto var(--spacing-md);
+      background-color: var(--color-background);
+      color: var(--color-primary);
+    }
+    .role-card h4 {
+      margin-bottom: var(--spacing-sm);
+    }
+    .role-card p {
+      font-size: var(--font-size-sm);
+    }
+    @media (max-width: 768px) {
+      .timeline::before {
+        display: none;
+      }
+      .timeline-badge {
+        width: 44px;
+        height: 44px;
+        font-size: var(--font-size-base);
+      }
+      .timeline-step {
+        gap: var(--spacing-md);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="public-nav" id="main-nav">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="how-it-works.html" class="nav-link active">How It Works</a></li>
+      <li><a href="guidelines.html" class="nav-link">Guidelines</a></li>
+      <li><a href="public-reports.html" class="nav-link">Public Reports</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline" style="color: var(--color-text-secondary); border-color: var(--color-border);">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>How It Works</h1>
+      <p class="hero-subtitle">A structured, transparent process from the moment a report is submitted to the moment a decision is published.</p>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="container" style="max-width: 800px;">
+      <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); text-align: center;">ContentModeration handles content reports through a multi-stage pipeline. Each stage involves different participants, produces a verifiable record, and can be audited at any time. Here is what happens at each step.</p>
+    </div>
+  </section>
+
+  <!-- DETAILED TIMELINE -->
+  <section class="section-alt">
+    <div class="container" style="max-width: 860px;">
+      <h2 class="section-title">The Four-Step Process</h2>
+
+      <div class="timeline">
+
+        <!-- STEP 1 -->
+        <div class="timeline-step">
+          <div class="timeline-badge">1</div>
+          <div class="timeline-content">
+            <h3><i data-lucide="file-plus" width="20" height="20" style="display:inline; vertical-align: middle; margin-right: 6px;"></i>Report Submission</h3>
+            <p>Any registered user can submit a content report. The report must include the URL of the content, the platform it appears on, a category (such as hate speech, misinformation, or harassment), and a description explaining the alleged violation.</p>
+            <p>Submitters may optionally include supporting evidence such as screenshots or links to related content. Reports that lack sufficient information are flagged for clarification rather than immediately rejected. All submissions are timestamped and assigned a unique report ID.</p>
+            <p>After submission, the report enters a triage queue where it is checked for completeness. Duplicate reports referencing the same content are linked together so reviewers can see the full picture.</p>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="timeline-step">
+          <div class="timeline-badge">2</div>
+          <div class="timeline-content">
+            <h3><i data-lucide="users" width="20" height="20" style="display:inline; vertical-align: middle; margin-right: 6px;"></i>Community Review</h3>
+            <p>Once a report passes triage, it is assigned to multiple community reviewers. Reviewers are selected based on their category specializations and current workload. Each reviewer evaluates the report independently — they do not see other reviewers' assessments until after they submit their own.</p>
+            <p>Reviewers assess the content against the current published guidelines and choose one of three positions: Violation, Not a Violation, or Needs More Information. They must provide a brief written rationale for their position.</p>
+            <p>When a minimum quorum of reviewers have submitted assessments, the aggregated result — including the distribution of votes and all written rationales — is passed to a moderator for the final decision.</p>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="timeline-step">
+          <div class="timeline-badge">3</div>
+          <div class="timeline-content">
+            <h3><i data-lucide="scale" width="20" height="20" style="display:inline; vertical-align: middle; margin-right: 6px;"></i>Moderator Decision</h3>
+            <p>A trained moderator reviews the content, the original report, and the full set of reviewer assessments. They consider the reviewer consensus but are not bound by it — they can reach a different conclusion, but must document their reasoning for any divergence.</p>
+            <p>The moderator issues one of three decision types: <strong>Remove</strong> (content violates guidelines and should be taken down), <strong>Keep</strong> (content does not violate guidelines), or <strong>Label</strong> (content is permissible but warrants a contextual label or warning). Each decision type triggers a notification to the reporter and, where applicable, the content author.</p>
+            <p>The moderator's written reasoning is attached to the case record and will appear in the public report. Appeals can reference any part of the decision reasoning.</p>
+          </div>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="timeline-step">
+          <div class="timeline-badge">4</div>
+          <div class="timeline-content">
+            <h3><i data-lucide="database" width="20" height="20" style="display:inline; vertical-align: middle; margin-right: 6px;"></i>Public Record</h3>
+            <p>Within 24 hours of a final decision, the full case — including the report summary, reviewer vote distribution, moderator decision, and reasoning — is published to the <a href="public-reports.html">public moderation record</a>. Personally identifying information about submitters is redacted before publication.</p>
+            <p>The record includes a machine-readable audit trail that platform partners can query via API. Each decision is linked to the version of the guidelines that was in effect when it was made.</p>
+            <p>Affected parties have a 30-day window to file an appeal from the date the decision is published. The appeal process routes the case to a different moderator, and the appeal outcome is also added to the public record.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES SECTION -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Who Participates</h2>
+      <p class="section-subtitle">Five types of participants each play a distinct role in the process.</p>
+      <div class="role-cards">
+        <div class="role-card">
+          <div class="role-icon">
+            <i data-lucide="user" width="22" height="22"></i>
+          </div>
+          <h4>Registered User</h4>
+          <p>Submits reports, writes community notes, tracks case status, and files appeals. Any person can register for free.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">
+            <i data-lucide="users" width="22" height="22"></i>
+          </div>
+          <h4>Community Reviewer</h4>
+          <p>Applies to review reports in specific categories. Builds a reputation score based on accuracy and consistency over time.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">
+            <i data-lucide="shield-check" width="22" height="22"></i>
+          </div>
+          <h4>Moderator</h4>
+          <p>Makes final decisions on cases after community review. All decisions are attributed and published. Appeals route to a different moderator.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">
+            <i data-lucide="settings" width="22" height="22"></i>
+          </div>
+          <h4>Admin</h4>
+          <p>Manages platform configuration, user roles, and system settings. Admins do not make moderation decisions.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">
+            <i data-lucide="building" width="22" height="22"></i>
+          </div>
+          <h4>Platform Partner</h4>
+          <p>Integrates the ContentModeration API to submit reports and receive decisions. Partners agree to respect appeal outcomes and maintain integration records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPEALS SECTION -->
+  <section class="section-alt">
+    <div class="container" style="max-width: 800px;">
+      <h2 class="section-title">Appeals</h2>
+      <p>Any party affected by a final decision — the original reporter or the content author — may file an appeal within 30 days of the decision being published to the public record.</p>
+      <p>An appeal must specify the grounds: factual error (the moderator assessed the wrong content), procedural error (the correct process was not followed), or guideline misapplication (the guidelines were applied incorrectly to the facts). Appeals that simply disagree with a correct decision without identifying a specific error will not be upheld.</p>
+      <p>Appeals are assigned to a different moderator who was not involved in the original case. The appeals moderator reviews the full case record and the appeal grounds, and issues a final decision: <strong>Uphold</strong> (the original decision stands) or <strong>Overturn</strong> (the original decision is reversed). The appeals decision is published to the public record alongside the original.</p>
+      <div class="text-center mt-lg">
+        <a href="login.html" class="btn btn-primary">File an Appeal</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.svg" alt="ContentModeration" height="32">
+          <p>A shared, transparent content moderation system for the open web.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="guidelines.html">Guidelines</a></li>
+            <li><a href="public-reports.html">Public Reports</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
+</body>
+</html>

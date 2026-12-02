@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Reports | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/public.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .results-summary {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-md);
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background-color: var(--color-surface);
+    }
+    .data-table th:first-child,
+    .data-table td:first-child {
+      padding-left: var(--spacing-lg);
+    }
+    .data-table th:last-child,
+    .data-table td:last-child {
+      padding-right: var(--spacing-lg);
+    }
+    .filter-panel {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-lg);
+    }
+    .filter-panel .filter-bar {
+      margin-bottom: 0;
+    }
+    .pagination {
+      justify-content: flex-start;
+    }
+    .pagination .btn {
+      padding: 6px 14px;
+      font-size: var(--font-size-sm);
+    }
+    .pagination .page-info {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      padding: 6px var(--spacing-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="public-nav" id="main-nav">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="guidelines.html" class="nav-link">Guidelines</a></li>
+      <li><a href="public-reports.html" class="nav-link active">Public Reports</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline" style="color: var(--color-text-secondary); border-color: var(--color-border);">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Public Moderation Records</h1>
+      <p class="hero-subtitle">Every final moderation decision is published here within 24 hours. The full record is open to anyone — no account required.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="container">
+      <p style="max-width: 720px; margin: 0 auto var(--spacing-xl); text-align: center; font-size: var(--font-size-lg); color: var(--color-text-secondary);">This transparency log contains all published moderation decisions. Personally identifying information about submitters is redacted before publication. Each record links to the version of the community guidelines that was current when the decision was made.</p>
+
+      <!-- DEMO DATA: replace ALL data below with API call in Phase 3 -->
+
+      <!-- FILTER BAR -->
+      <div class="filter-panel">
+        <div class="filter-bar">
+          <input type="text" class="form-input" placeholder="Search by ID, platform, or category…" aria-label="Search records" style="flex: 1; min-width: 200px;">
+          <select class="form-select" aria-label="Filter by platform">
+            <option value="">All Platforms</option>
+            <option value="twitter">Twitter / X</option>
+            <option value="facebook">Facebook</option>
+            <option value="youtube">YouTube</option>
+            <option value="tiktok">TikTok</option>
+            <option value="reddit">Reddit</option>
+            <option value="other">Other</option>
+          </select>
+          <select class="form-select" aria-label="Filter by status">
+            <option value="">All Statuses</option>
+            <option value="removed">Removed</option>
+            <option value="kept">Kept</option>
+            <option value="labelled">Labelled</option>
+            <option value="appealed">Decision Appealed</option>
+            <option value="overturned">Decision Overturned</option>
+          </select>
+          <select class="form-select" aria-label="Filter by date range">
+            <option value="">All Time</option>
+            <option value="7d">Last 7 Days</option>
+            <option value="30d">Last 30 Days</option>
+            <option value="90d">Last 90 Days</option>
+            <option value="1y">Last Year</option>
+          </select>
+          <button class="btn btn-primary btn-sm">
+            <i data-lucide="search" width="14" height="14"></i>
+            Search
+          </button>
+        </div>
+      </div>
+
+      <!-- RESULTS SUMMARY -->
+      <!-- DEMO DATA: replace with API call in Phase 3 -->
+      <p class="results-summary">Showing 8 of 10,247 records &mdash; <span class="demo-label">demo data only</span></p>
+
+      <!-- RESULTS TABLE -->
+      <!-- DEMO DATA: replace with API call in Phase 3 -->
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Report ID</th>
+              <th>Platform</th>
+              <th>Category</th>
+              <th>Submitted</th>
+              <th>Status</th>
+              <th>Decision</th>
+            </tr>
+          </thead>
+          <tbody id="reports-body">
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00841</code></td>
+              <td>Twitter / X</td>
+              <td><span class="badge badge-danger">Hate Speech</span></td>
+              <td>12 Jan 2025</td>
+              <td><span class="badge badge-danger">Removed</span></td>
+              <td>Content violated hate speech guidelines — targeted racial slurs directed at a named individual.</td>
+            </tr>
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00839</code></td>
+              <td>Facebook</td>
+              <td><span class="badge badge-warning">Misinformation</span></td>
+              <td>11 Jan 2025</td>
+              <td><span class="badge badge-info">Labelled</span></td>
+              <td>Post contains unverified health claims. Content labelled with a context warning; not removed.</td>
+            </tr>
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00835</code></td>
+              <td>YouTube</td>
+              <td><span class="badge badge-warning">Misinformation</span></td>
+              <td>10 Jan 2025</td>
+              <td><span class="badge badge-success">Kept</span></td>
+              <td>Claim assessed against available sources — reviewers reached consensus that content does not meet misinformation threshold.</td>
+            </tr>
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00831</code></td>
+              <td>TikTok</td>
+              <td><span class="badge badge-danger">Harassment</span></td>
+              <td>9 Jan 2025</td>
+              <td><span class="badge badge-danger">Removed</span></td>
+              <td>Series of videos constituting targeted harassment campaign against a private individual. All removed.</td>
+            </tr>
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00828</code></td>
+              <td>Reddit</td>
+              <td><span class="badge badge-neutral">Spam</span></td>
+              <td>8 Jan 2025</td>
+              <td><span class="badge badge-danger">Removed</span></td>
+              <td>Coordinated cross-posting campaign from automated accounts promoting a commercial service.</td>
+            </tr>
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00822</code></td>
+              <td>Twitter / X</td>
+              <td><span class="badge badge-danger">Hate Speech</span></td>
+              <td>7 Jan 2025</td>
+              <td><span class="badge badge-warning">Appealed</span></td>
+              <td>Original decision: Removed. Appeal filed 10 Jan 2025 — appeal outcome pending.</td>
+            </tr>
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00817</code></td>
+              <td>Facebook</td>
+              <td><span class="badge badge-warning">Misinformation</span></td>
+              <td>6 Jan 2025</td>
+              <td><span class="badge badge-success">Kept</span></td>
+              <td>Satirical article clearly labelled as parody. Does not meet misinformation criteria under guideline v1.0.</td>
+            </tr>
+            <!-- DEMO DATA: replace with API call in Phase 3 -->
+            <tr>
+              <td><code>RPT-00810</code></td>
+              <td>YouTube</td>
+              <td><span class="badge badge-danger">Harassment</span></td>
+              <td>5 Jan 2025</td>
+              <td><span class="badge badge-info">Overturned</span></td>
+              <td>Original decision overturned on appeal. Content assessed as legitimate criticism of a public figure, not targeted harassment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PAGINATION -->
+      <!-- DEMO DATA: replace with API call in Phase 3 -->
+      <div class="pagination" style="margin-top: var(--spacing-lg);">
+        <button class="btn btn-outline btn-sm" disabled style="color: var(--color-text-muted); border-color: var(--color-border);">
+          <i data-lucide="chevron-left" width="14" height="14"></i> Previous
+        </button>
+        <span class="page-info">Page 1 of 1,281</span>
+        <button class="btn btn-outline btn-sm" style="color: var(--color-primary); border-color: var(--color-border);">
+          Next <i data-lucide="chevron-right" width="14" height="14"></i>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.svg" alt="ContentModeration" height="32">
+          <p>A shared, transparent content moderation system for the open web.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="guidelines.html">Guidelines</a></li>
+            <li><a href="public-reports.html">Public Reports</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
+</body>
+</html>
