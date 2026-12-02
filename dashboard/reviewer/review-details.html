@@ -1,0 +1,230 @@
+<!-- DEMO: In Phase 2 this page will receive ?reportId= query param -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Details | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">Reviewer</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="reviewer-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="review-queue.html" class="sidebar-nav-link"><i data-lucide="list"></i> Review Queue</a></li>
+          <li><a href="review-details.html" class="sidebar-nav-link active"><i data-lucide="file-search"></i> Review Details</a></li>
+          <li><a href="review-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Review History</a></li>
+          <li><a href="reviewer-profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> My Profile</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="reviewer-dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item"><a href="review-queue.html">Queue</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">#RPT-031<!-- DEMO DATA --></span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">2</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">New items in queue</div>
+                  <div class="notif-item-body">5 new reports are awaiting your review.</div>
+                  <div class="notif-item-time">1 hour ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="#">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">AR</div><!-- DEMO DATA -->
+              <span class="user-menu-name">Alex Rivera</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="reviewer-profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">Review Report #RPT-031<!-- DEMO DATA --></h1>
+            <span class="badge badge-danger">High Priority</span><!-- DEMO DATA -->
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--spacing-xl);">
+
+            <!-- Left Panel: Report Info -->
+            <div>
+              <div class="card" style="margin-bottom:var(--spacing-lg);">
+                <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Reported Content</h2>
+                <!-- DEMO DATA -->
+                <dl style="display:grid; grid-template-columns:120px 1fr; gap:var(--spacing-sm) var(--spacing-md);">
+                  <dt style="font-weight:600; color:var(--color-text-secondary);">Platform</dt>
+                  <dd>Twitter/X</dd>
+                  <dt style="font-weight:600; color:var(--color-text-secondary);">Category</dt>
+                  <dd>Hate Speech</dd>
+                  <dt style="font-weight:600; color:var(--color-text-secondary);">Content Type</dt>
+                  <dd>Post</dd>
+                  <dt style="font-weight:600; color:var(--color-text-secondary);">Content URL</dt>
+                  <dd><a href="#" style="color:var(--color-accent); word-break:break-all;">https://twitter.com/example/status/999001</a></dd>
+                  <dt style="font-weight:600; color:var(--color-text-secondary);">Submitted</dt>
+                  <dd>June 10, 2024</dd>
+                </dl>
+              </div>
+
+              <div class="card">
+                <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Description</h2>
+                <!-- DEMO DATA -->
+                <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); line-height:1.6;">
+                  The post uses a slur targeting a protected group and calls for discrimination against them.
+                  It has accumulated significant engagement and may be spreading to other platforms.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Panel: Review Form -->
+            <div>
+              <div class="card">
+                <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Your Review</h2>
+
+                <form id="review-form">
+                  <div class="form-group">
+                    <label class="form-label">Verdict</label>
+                    <div style="display:flex; flex-direction:column; gap:var(--spacing-sm);">
+                      <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                        <input type="radio" name="verdict" value="violation" required>
+                        <span style="color:var(--color-danger);">Violation — Content should be removed</span>
+                      </label>
+                      <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                        <input type="radio" name="verdict" value="no_violation">
+                        <span style="color:var(--color-success);">Not a Violation — No action needed</span>
+                      </label>
+                      <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                        <input type="radio" name="verdict" value="needs_more_info">
+                        <span style="color:var(--color-warning);">Needs More Information</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="confidence">Confidence Level</label>
+                    <select class="form-input" id="confidence" name="confidence" required>
+                      <option value="">Select confidence…</option>
+                      <option value="high">High — Very certain</option>
+                      <option value="medium">Medium — Fairly confident</option>
+                      <option value="low">Low — Uncertain, may need escalation</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="review-notes">Reasoning / Notes</label>
+                    <textarea class="form-input" id="review-notes" name="notes" rows="5"
+                      placeholder="Explain your verdict and any relevant context…"></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <button type="submit" class="btn btn-accent">
+                      <i data-lucide="send"></i> Submit Decision
+                    </button>
+                    <a href="review-queue.html" class="btn btn-outline" style="margin-left:var(--spacing-sm);">
+                      Skip for Now
+                    </a>
+                  </div>
+                </form>
+
+                <div id="review-phase-banner" class="phase-banner" style="display:none; margin-top:var(--spacing-md);">
+                  <i data-lucide="info"></i>
+                  <strong>Phase 2 Feature:</strong> Decision submission will be enabled in Phase 2.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('review-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var data = {
+        verdict: document.querySelector('[name="verdict"]:checked')?.value,
+        confidence: document.getElementById('confidence').value,
+        notes: document.getElementById('review-notes').value
+      };
+      console.log('[Phase 1] Review decision form data:', data);
+      document.getElementById('review-phase-banner').style.display = '';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

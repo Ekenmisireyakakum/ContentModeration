@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Details | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">User</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="submit-report.html" class="sidebar-nav-link"><i data-lucide="file-plus"></i> Submit Report</a></li>
+          <li><a href="my-reports.html" class="sidebar-nav-link active"><i data-lucide="file-text"></i> My Reports</a></li>
+          <li><a href="community-notes.html" class="sidebar-nav-link"><i data-lucide="message-square"></i> Community Notes</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
+          <li><a href="my-contributions.html" class="sidebar-nav-link"><i data-lucide="award"></i> My Contributions</a></li>
+          <li><a href="reputation.html" class="sidebar-nav-link"><i data-lucide="star"></i> Reputation</a></li>
+          <li><a href="profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> Profile</a></li>
+          <li><a href="settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item"><a href="my-reports.html">My Reports</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">#RPT-024</span><!-- DEMO DATA -->
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">Report #RPT-001 updated</div>
+                  <div class="notif-item-body">Your report has moved to Under Review.</div>
+                  <div class="notif-item-time">2 hours ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="notifications.html">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">JD</div><!-- DEMO DATA -->
+              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="settings.html" class="user-dropdown-item"><i data-lucide="settings"></i> Settings</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">Report #RPT-024<!-- DEMO DATA --></h1>
+            <span class="badge badge-warning">Under Review</span><!-- DEMO DATA -->
+          </div>
+
+          <!-- Report Info Card -->
+          <div class="card" style="margin-bottom:var(--spacing-xl);">
+            <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Report Details</h2>
+            <!-- DEMO DATA -->
+            <dl style="display:grid; grid-template-columns:160px 1fr; gap:var(--spacing-sm) var(--spacing-lg);">
+              <dt style="font-weight:600; color:var(--color-text-secondary);">Report ID</dt>
+              <dd>#RPT-024</dd>
+              <dt style="font-weight:600; color:var(--color-text-secondary);">Platform</dt>
+              <dd>Twitter/X</dd>
+              <dt style="font-weight:600; color:var(--color-text-secondary);">Content Type</dt>
+              <dd>Post</dd>
+              <dt style="font-weight:600; color:var(--color-text-secondary);">Category</dt>
+              <dd>Hate Speech</dd>
+              <dt style="font-weight:600; color:var(--color-text-secondary);">Submitted</dt>
+              <dd>June 10, 2024</dd>
+              <dt style="font-weight:600; color:var(--color-text-secondary);">Content URL</dt>
+              <dd><a href="#" style="color:var(--color-accent);">https://twitter.com/example/status/123456789</a></dd>
+              <dt style="font-weight:600; color:var(--color-text-secondary);">Description</dt>
+              <dd>The post contains language that targets a protected group and violates platform community guidelines regarding hate speech.</dd>
+            </dl>
+          </div>
+
+          <!-- Timeline -->
+          <div class="card" style="margin-bottom:var(--spacing-xl);">
+            <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Timeline of Events</h2>
+            <!-- DEMO DATA -->
+            <div style="display:flex; flex-direction:column; gap:var(--spacing-md);">
+              <div style="display:flex; gap:var(--spacing-md); align-items:flex-start;">
+                <div style="width:36px; height:36px; border-radius:50%; background:var(--color-success); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i data-lucide="check"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600;">Report Submitted</div>
+                  <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">June 10, 2024 at 14:32 UTC</div>
+                  <div style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-top:4px;">Your report was received and queued for review.</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:var(--spacing-md); align-items:flex-start;">
+                <div style="width:36px; height:36px; border-radius:50%; background:var(--color-warning); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i data-lucide="clock"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600;">Under Review</div>
+                  <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">June 11, 2024 at 09:15 UTC</div>
+                  <div style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-top:4px;">A community reviewer has picked up this report.</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:var(--spacing-md); align-items:flex-start; opacity:0.4;">
+                <div style="width:36px; height:36px; border-radius:50%; background:var(--color-border); color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                  <i data-lucide="gavel"></i>
+                </div>
+                <div>
+                  <div style="font-weight:600;">Decision</div>
+                  <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Pending</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reviewer Notes -->
+          <div class="card" style="margin-bottom:var(--spacing-xl);">
+            <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Reviewer Notes</h2>
+            <!-- DEMO DATA -->
+            <div class="phase-banner">
+              <i data-lucide="info"></i>
+              Reviewer notes will be visible here once a decision is reached — Phase 2.
+            </div>
+          </div>
+
+          <!-- Appeal Option -->
+          <div style="display:flex; gap:var(--spacing-md);">
+            <a href="appeals.html" class="btn btn-outline">
+              <i data-lucide="alert-circle"></i> File an Appeal
+            </a>
+            <a href="my-reports.html" class="btn btn-outline">
+              <i data-lucide="arrow-left"></i> Back to My Reports
+            </a>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

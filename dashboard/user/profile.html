@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">User</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="submit-report.html" class="sidebar-nav-link"><i data-lucide="file-plus"></i> Submit Report</a></li>
+          <li><a href="my-reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> My Reports</a></li>
+          <li><a href="community-notes.html" class="sidebar-nav-link"><i data-lucide="message-square"></i> Community Notes</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
+          <li><a href="my-contributions.html" class="sidebar-nav-link"><i data-lucide="award"></i> My Contributions</a></li>
+          <li><a href="reputation.html" class="sidebar-nav-link"><i data-lucide="star"></i> Reputation</a></li>
+          <li><a href="profile.html" class="sidebar-nav-link active"><i data-lucide="user"></i> Profile</a></li>
+          <li><a href="settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Profile</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">Report #RPT-001 updated</div>
+                  <div class="notif-item-body">Your report has moved to Under Review.</div>
+                  <div class="notif-item-time">2 hours ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="notifications.html">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">JD</div><!-- DEMO DATA -->
+              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="settings.html" class="user-dropdown-item"><i data-lucide="settings"></i> Settings</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">My Profile</h1>
+            <button class="btn btn-outline" id="edit-profile-btn">
+              <i data-lucide="edit-2"></i> Edit Profile
+            </button>
+          </div>
+
+          <div class="card" style="max-width:640px;">
+
+            <!-- Avatar + Name Block -->
+            <div style="display:flex; align-items:center; gap:var(--spacing-xl); margin-bottom:var(--spacing-xl); padding-bottom:var(--spacing-xl); border-bottom:1px solid var(--color-border);">
+              <!-- Avatar Placeholder -->
+              <div style="width:80px; height:80px; border-radius:50%; background:var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; flex-shrink:0;">
+                JD<!-- DEMO DATA -->
+              </div>
+              <div>
+                <div style="font-size:var(--font-size-xl); font-weight:700;">Jane Doe</div><!-- DEMO DATA -->
+                <div style="color:var(--color-text-muted); font-size:var(--font-size-sm); margin-top:4px;">Member since January 2024</div><!-- DEMO DATA -->
+                <div style="margin-top:var(--spacing-sm);">
+                  <span class="badge badge-info">Registered User</span><!-- DEMO DATA -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Form -->
+            <form id="profile-form">
+              <div class="form-group">
+                <label class="form-label" for="full-name">Full Name</label>
+                <input class="form-input" type="text" id="full-name" name="full_name"
+                  value="Jane Doe" disabled><!-- DEMO DATA -->
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input class="form-input" type="email" id="email" name="email"
+                  value="jane.doe@example.com" disabled readonly><!-- DEMO DATA -->
+                <p class="demo-label">Email changes require verification — Phase 2.</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="bio">Bio</label>
+                <textarea class="form-input" id="bio" name="bio" rows="4" disabled
+                  placeholder="Tell the community about yourself…">Passionate about online safety and transparent moderation.</textarea><!-- DEMO DATA -->
+              </div>
+
+              <div class="form-group" style="display:none;" id="avatar-upload-group">
+                <label class="form-label">Avatar</label>
+                <div style="border:2px dashed var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-lg); text-align:center; color:var(--color-text-muted);">
+                  <i data-lucide="upload-cloud" style="width:32px;height:32px; margin-bottom:8px;"></i>
+                  <p>Avatar upload — Phase 2 feature</p>
+                </div>
+              </div>
+
+              <div class="form-group" id="save-btn-group" style="display:none;">
+                <button type="button" class="btn btn-accent" onclick="alert('Save Profile — Phase 2 feature')">
+                  <i data-lucide="save"></i> Save Changes
+                </button>
+                <button type="button" class="btn btn-outline" id="cancel-edit-btn" style="margin-left:var(--spacing-sm);">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+
+    var editing = false;
+    document.getElementById('edit-profile-btn').addEventListener('click', function() {
+      editing = true;
+      document.getElementById('full-name').disabled = false;
+      document.getElementById('bio').disabled = false;
+      document.getElementById('avatar-upload-group').style.display = '';
+      document.getElementById('save-btn-group').style.display = '';
+      document.getElementById('edit-profile-btn').style.display = 'none';
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+    document.getElementById('cancel-edit-btn').addEventListener('click', function() {
+      editing = false;
+      document.getElementById('full-name').disabled = true;
+      document.getElementById('bio').disabled = true;
+      document.getElementById('avatar-upload-group').style.display = 'none';
+      document.getElementById('save-btn-group').style.display = 'none';
+      document.getElementById('edit-profile-btn').style.display = '';
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

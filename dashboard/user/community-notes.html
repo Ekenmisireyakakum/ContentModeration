@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Notes | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">User</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="submit-report.html" class="sidebar-nav-link"><i data-lucide="file-plus"></i> Submit Report</a></li>
+          <li><a href="my-reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> My Reports</a></li>
+          <li><a href="community-notes.html" class="sidebar-nav-link active"><i data-lucide="message-square"></i> Community Notes</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
+          <li><a href="my-contributions.html" class="sidebar-nav-link"><i data-lucide="award"></i> My Contributions</a></li>
+          <li><a href="reputation.html" class="sidebar-nav-link"><i data-lucide="star"></i> Reputation</a></li>
+          <li><a href="profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> Profile</a></li>
+          <li><a href="settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Community Notes</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">Report #RPT-001 updated</div>
+                  <div class="notif-item-body">Your report has moved to Under Review.</div>
+                  <div class="notif-item-time">2 hours ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="notifications.html">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">JD</div><!-- DEMO DATA -->
+              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="settings.html" class="user-dropdown-item"><i data-lucide="settings"></i> Settings</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">Community Notes</h1>
+            <button class="btn btn-accent" onclick="alert('Add Note — Phase 2 feature')">
+              <i data-lucide="plus"></i> Add Note
+            </button>
+          </div>
+
+          <p style="color:var(--color-text-secondary); margin-bottom:var(--spacing-xl);">
+            Community notes are collaboratively written context labels attached to reported content.
+            They help reviewers and moderators understand the broader context around a piece of content.
+          </p>
+
+          <!-- Note Cards -->
+          <div style="display:grid; gap:var(--spacing-lg);">
+
+            <!-- DEMO DATA -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--spacing-sm);">
+                <div>
+                  <span class="badge badge-info" style="margin-bottom:var(--spacing-xs);">Misinformation</span>
+                  <h3 style="font-size:var(--font-size-base); font-weight:600;">Context Note on Health Claim</h3>
+                </div>
+                <span style="font-size:var(--font-size-sm); color:var(--color-text-muted);">June 10, 2024</span>
+              </div>
+              <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md);">
+                This post claims that a particular supplement cures a specific disease. According to peer-reviewed research published in the Journal of Medicine, no such cure exists. Source links below.
+              </p>
+              <div style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
+                Sources: <a href="#" style="color:var(--color-accent);">WHO.int</a>, <a href="#" style="color:var(--color-accent);">PubMed #12345</a>
+              </div>
+              <div style="display:flex; gap:var(--spacing-md); align-items:center; font-size:var(--font-size-sm);">
+                <span style="color:var(--color-success);"><i data-lucide="thumbs-up" style="width:14px;height:14px;"></i> <strong>42</strong> helpful</span><!-- DEMO DATA -->
+                <span style="color:var(--color-danger);"><i data-lucide="thumbs-down" style="width:14px;height:14px;"></i> <strong>3</strong> not helpful</span><!-- DEMO DATA -->
+              </div>
+            </div>
+
+            <!-- DEMO DATA -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--spacing-sm);">
+                <div>
+                  <span class="badge badge-warning" style="margin-bottom:var(--spacing-xs);">Hate Speech</span>
+                  <h3 style="font-size:var(--font-size-base); font-weight:600;">Historical Context Note</h3>
+                </div>
+                <span style="font-size:var(--font-size-sm); color:var(--color-text-muted);">June 7, 2024</span>
+              </div>
+              <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md);">
+                The phrase used in this post has been documented as a slur targeting a specific ethnic group, as catalogued in the Anti-Defamation League's Hate Symbol database.
+              </p>
+              <div style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
+                Sources: <a href="#" style="color:var(--color-accent);">ADL Database</a>
+              </div>
+              <div style="display:flex; gap:var(--spacing-md); align-items:center; font-size:var(--font-size-sm);">
+                <span style="color:var(--color-success);"><i data-lucide="thumbs-up" style="width:14px;height:14px;"></i> <strong>28</strong> helpful</span><!-- DEMO DATA -->
+                <span style="color:var(--color-danger);"><i data-lucide="thumbs-down" style="width:14px;height:14px;"></i> <strong>7</strong> not helpful</span><!-- DEMO DATA -->
+              </div>
+            </div>
+
+            <!-- DEMO DATA -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--spacing-sm);">
+                <div>
+                  <span class="badge badge-danger" style="margin-bottom:var(--spacing-xs);">Violence</span>
+                  <h3 style="font-size:var(--font-size-base); font-weight:600;">News Context Note</h3>
+                </div>
+                <span style="font-size:var(--font-size-sm); color:var(--color-text-muted);">June 2, 2024</span>
+              </div>
+              <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md);">
+                This video depicts a scene from a 2023 conflict. While it appears to be news footage, it shows graphic content without content warnings.
+              </p>
+              <div style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
+                Sources: <a href="#" style="color:var(--color-accent);">Reuters Archive</a>
+              </div>
+              <div style="display:flex; gap:var(--spacing-md); align-items:center; font-size:var(--font-size-sm);">
+                <span style="color:var(--color-success);"><i data-lucide="thumbs-up" style="width:14px;height:14px;"></i> <strong>15</strong> helpful</span><!-- DEMO DATA -->
+                <span style="color:var(--color-danger);"><i data-lucide="thumbs-down" style="width:14px;height:14px;"></i> <strong>2</strong> not helpful</span><!-- DEMO DATA -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

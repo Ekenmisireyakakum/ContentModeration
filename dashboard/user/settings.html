@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .settings-section { margin-bottom: var(--spacing-2xl); }
+    .settings-section h2 { font-size: var(--font-size-lg); font-weight: 600; margin-bottom: var(--spacing-lg); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-border); }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-sm) 0; }
+    .setting-row label { font-weight: 500; color: var(--color-text-primary); }
+    .setting-row p { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-top: 2px; }
+    .toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--color-border); border-radius: 24px; transition: 0.3s; }
+    .toggle-slider::before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: #fff; border-radius: 50%; transition: 0.3s; }
+    .toggle input:checked + .toggle-slider { background-color: var(--color-accent); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">User</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="submit-report.html" class="sidebar-nav-link"><i data-lucide="file-plus"></i> Submit Report</a></li>
+          <li><a href="my-reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> My Reports</a></li>
+          <li><a href="community-notes.html" class="sidebar-nav-link"><i data-lucide="message-square"></i> Community Notes</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
+          <li><a href="my-contributions.html" class="sidebar-nav-link"><i data-lucide="award"></i> My Contributions</a></li>
+          <li><a href="reputation.html" class="sidebar-nav-link"><i data-lucide="star"></i> Reputation</a></li>
+          <li><a href="profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> Profile</a></li>
+          <li><a href="settings.html" class="sidebar-nav-link active"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Settings</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">Report #RPT-001 updated</div>
+                  <div class="notif-item-body">Your report has moved to Under Review.</div>
+                  <div class="notif-item-time">2 hours ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="notifications.html">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">JD</div><!-- DEMO DATA -->
+              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="settings.html" class="user-dropdown-item"><i data-lucide="settings"></i> Settings</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+
+        <div class="dashboard-section" style="max-width:640px;">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">Settings</h1>
+          </div>
+
+          <!-- Notification Preferences -->
+          <div class="card settings-section">
+            <h2><i data-lucide="bell" style="width:18px;height:18px; vertical-align:middle; margin-right:6px;"></i> Notification Preferences</h2>
+            <div class="setting-row">
+              <div>
+                <label for="notif-report-updates">Report status updates</label>
+                <p>Get notified when your report status changes.</p>
+              </div>
+              <input type="checkbox" id="notif-report-updates" checked>
+            </div>
+            <div class="setting-row">
+              <div>
+                <label for="notif-decisions">Decision notifications</label>
+                <p>Be alerted when a final decision is made on your report.</p>
+              </div>
+              <input type="checkbox" id="notif-decisions" checked>
+            </div>
+            <div class="setting-row">
+              <div>
+                <label for="notif-community">Community note activity</label>
+                <p>Notify me when someone votes on my community notes.</p>
+              </div>
+              <input type="checkbox" id="notif-community">
+            </div>
+            <div class="setting-row">
+              <div>
+                <label for="notif-email">Email notifications</label>
+                <p>Send notification summaries to your email address.</p>
+              </div>
+              <input type="checkbox" id="notif-email" checked>
+            </div>
+            <p class="demo-label" style="margin-top:var(--spacing-sm);">Preference saving requires Phase 2.</p>
+          </div>
+
+          <!-- Privacy Settings -->
+          <div class="card settings-section">
+            <h2><i data-lucide="shield" style="width:18px;height:18px; vertical-align:middle; margin-right:6px;"></i> Privacy Settings</h2>
+            <div class="setting-row">
+              <div>
+                <label>Profile visibility</label>
+                <p>Control who can view your profile.</p>
+              </div>
+              <div>
+                <label><input type="radio" name="profile-visibility" value="public" checked> Public</label>
+                &nbsp;&nbsp;
+                <label><input type="radio" name="profile-visibility" value="private"> Private</label>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <label>Show contribution history</label>
+                <p>Display your contributions on your public profile.</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
+                <label>Show reputation score</label>
+                <p>Allow others to see your reputation score.</p>
+              </div>
+              <label class="toggle">
+                <input type="checkbox" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <p class="demo-label" style="margin-top:var(--spacing-sm);">Privacy settings require Phase 2.</p>
+          </div>
+
+          <!-- Account Actions -->
+          <div class="card settings-section">
+            <h2><i data-lucide="user-cog" style="width:18px;height:18px; vertical-align:middle; margin-right:6px;"></i> Account</h2>
+            <div style="display:flex; flex-direction:column; gap:var(--spacing-md);">
+              <div>
+                <button class="btn btn-outline" onclick="alert('Change Password — Phase 2 feature')">
+                  <i data-lucide="key"></i> Change Password
+                </button>
+                <p class="demo-label" style="margin-top:4px;">Password management requires Phase 2.</p>
+              </div>
+              <div>
+                <button class="btn btn-outline" style="color:var(--color-danger); border-color:var(--color-danger);"
+                  onclick="alert('Delete Account — Phase 2 feature')">
+                  <i data-lucide="trash-2"></i> Delete Account
+                </button>
+                <p class="demo-label" style="margin-top:4px;">Account deletion requires Phase 2.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

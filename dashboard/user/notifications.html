@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">User</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="submit-report.html" class="sidebar-nav-link"><i data-lucide="file-plus"></i> Submit Report</a></li>
+          <li><a href="my-reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> My Reports</a></li>
+          <li><a href="community-notes.html" class="sidebar-nav-link"><i data-lucide="message-square"></i> Community Notes</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
+          <li><a href="my-contributions.html" class="sidebar-nav-link"><i data-lucide="award"></i> My Contributions</a></li>
+          <li><a href="reputation.html" class="sidebar-nav-link"><i data-lucide="star"></i> Reputation</a></li>
+          <li><a href="profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> Profile</a></li>
+          <li><a href="settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">Notifications</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">Report #RPT-001 updated</div>
+                  <div class="notif-item-body">Your report has moved to Under Review.</div>
+                  <div class="notif-item-time">2 hours ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="notifications.html">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">JD</div><!-- DEMO DATA -->
+              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="settings.html" class="user-dropdown-item"><i data-lucide="settings"></i> Settings</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">All Notifications</h1>
+            <button class="btn btn-outline" id="mark-all-read-page-btn">
+              <i data-lucide="check-check"></i> Mark All Read
+            </button>
+          </div>
+
+          <div class="table-card" style="max-width:720px;">
+            <!-- DEMO DATA -->
+            <div class="notif-item" data-notif-id="p1" style="padding:var(--spacing-md) var(--spacing-lg);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <div class="notif-item-title">Report #RPT-024 updated</div>
+                  <div class="notif-item-body">Your report has moved to Under Review status.</div>
+                </div>
+                <span class="notif-item-time" style="white-space:nowrap; margin-left:var(--spacing-md);">2 hours ago</span>
+              </div>
+            </div>
+            <!-- DEMO DATA -->
+            <div class="notif-item" data-notif-id="p2" style="padding:var(--spacing-md) var(--spacing-lg);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <div class="notif-item-title">Decision on #RPT-023</div>
+                  <div class="notif-item-body">A moderator has issued a final decision: Content Removed.</div>
+                </div>
+                <span class="notif-item-time" style="white-space:nowrap; margin-left:var(--spacing-md);">Yesterday</span>
+              </div>
+            </div>
+            <!-- DEMO DATA -->
+            <div class="notif-item read" data-notif-id="p3" style="padding:var(--spacing-md) var(--spacing-lg);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <div class="notif-item-title">Reputation increased</div>
+                  <div class="notif-item-body">Your reputation score went up by 10 points for a helpful community note.</div>
+                </div>
+                <span class="notif-item-time" style="white-space:nowrap; margin-left:var(--spacing-md);">3 days ago</span>
+              </div>
+            </div>
+            <!-- DEMO DATA -->
+            <div class="notif-item read" data-notif-id="p4" style="padding:var(--spacing-md) var(--spacing-lg);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <div class="notif-item-title">Appeal #APL-003 received</div>
+                  <div class="notif-item-body">Your appeal has been received and is awaiting review.</div>
+                </div>
+                <span class="notif-item-time" style="white-space:nowrap; margin-left:var(--spacing-md);">5 days ago</span>
+              </div>
+            </div>
+            <!-- DEMO DATA -->
+            <div class="notif-item read" data-notif-id="p5" style="padding:var(--spacing-md) var(--spacing-lg);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <div class="notif-item-title">Welcome to ContentModeration</div>
+                  <div class="notif-item-body">Your account was created successfully. Start by submitting a report.</div>
+                </div>
+                <span class="notif-item-time" style="white-space:nowrap; margin-left:var(--spacing-md);">Jan 2024</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pagination Placeholder -->
+          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+            <button class="btn btn-outline" disabled>Previous</button>
+            <button class="btn btn-outline" style="background:var(--color-primary);color:#fff;">1</button>
+            <button class="btn btn-outline">2</button>
+            <button class="btn btn-outline">Next</button>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+
+    document.getElementById('mark-all-read-page-btn').addEventListener('click', function() {
+      document.querySelectorAll('.notif-item').forEach(function(item) {
+        item.classList.add('read');
+      });
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

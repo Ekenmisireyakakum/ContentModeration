@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviewer Profile | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--color-border); border-radius: 24px; transition: 0.3s; }
+    .toggle-slider::before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: #fff; border-radius: 50%; transition: 0.3s; }
+    .toggle input:checked + .toggle-slider { background-color: var(--color-accent); }
+    .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+  </style>
+</head>
+<body class="dashboard-body">
+
+  <!-- Phase 1 Banner -->
+  <div class="phase-banner">
+    <i data-lucide="info"></i>
+    <strong>Phase 1 — Structure Only:</strong> Live data and authentication require Phase 2 backend integration.
+  </div>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">Reviewer</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="reviewer-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="review-queue.html" class="sidebar-nav-link"><i data-lucide="list"></i> Review Queue</a></li>
+          <li><a href="review-details.html" class="sidebar-nav-link"><i data-lucide="file-search"></i> Review Details</a></li>
+          <li><a href="review-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Review History</a></li>
+          <li><a href="reviewer-profile.html" class="sidebar-nav-link active"><i data-lucide="user"></i> My Profile</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="reviewer-dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">My Profile</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">2</span><!-- DEMO DATA -->
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list">
+                <!-- DEMO DATA -->
+                <div class="notif-item" data-notif-id="1">
+                  <div class="notif-item-title">New items in queue</div>
+                  <div class="notif-item-body">5 new reports are awaiting your review.</div>
+                  <div class="notif-item-time">1 hour ago</div>
+                </div>
+              </div>
+              <div class="notif-dropdown-footer">
+                <a href="#">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">AR</div><!-- DEMO DATA -->
+              <span class="user-menu-name">Alex Rivera</span><!-- DEMO DATA -->
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="reviewer-profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h1 class="dashboard-section-title">My Reviewer Profile</h1>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--spacing-xl); align-items:start;">
+
+            <!-- Left: Identity + Stats -->
+            <div>
+              <!-- Identity Card -->
+              <div class="card" style="margin-bottom:var(--spacing-lg);">
+                <div style="display:flex; align-items:center; gap:var(--spacing-lg); margin-bottom:var(--spacing-lg); padding-bottom:var(--spacing-lg); border-bottom:1px solid var(--color-border);">
+                  <div style="width:72px; height:72px; border-radius:50%; background:var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; flex-shrink:0;">
+                    AR<!-- DEMO DATA -->
+                  </div>
+                  <div>
+                    <div style="font-size:var(--font-size-xl); font-weight:700;">Alex Rivera</div><!-- DEMO DATA -->
+                    <div style="color:var(--color-text-muted); font-size:var(--font-size-sm); margin-top:4px;">Community Reviewer since March 2024<!-- DEMO DATA --></div>
+                    <div style="margin-top:var(--spacing-sm);">
+                      <span class="badge badge-accent">Reviewer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Reviewer Stats -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--spacing-md);">
+                  <!-- DEMO DATA -->
+                  <div style="text-align:center; padding:var(--spacing-md); background:var(--color-background); border-radius:var(--radius-sm);">
+                    <div style="font-size:var(--font-size-2xl); font-weight:700; color:var(--color-primary);">312</div><!-- DEMO DATA -->
+                    <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">Total Reviews</div>
+                  </div>
+                  <div style="text-align:center; padding:var(--spacing-md); background:var(--color-background); border-radius:var(--radius-sm);">
+                    <div style="font-size:var(--font-size-2xl); font-weight:700; color:var(--color-success);">94%</div><!-- DEMO DATA -->
+                    <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">Accuracy Rate</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Availability Toggle -->
+              <div class="card">
+                <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Availability</h2>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <div>
+                    <div style="font-weight:500;">Available for reviews</div>
+                    <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">Toggle off to pause your queue assignment.</div>
+                  </div>
+                  <label class="toggle">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+                <p class="demo-label" style="margin-top:var(--spacing-sm);">Availability settings require Phase 2.</p>
+              </div>
+            </div>
+
+            <!-- Right: Specializations + History Chart -->
+            <div>
+              <!-- Specializations -->
+              <div class="card" style="margin-bottom:var(--spacing-lg);">
+                <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Specializations</h2>
+                <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
+                  Select the content categories you are qualified to review.
+                </p>
+                <div style="display:flex; flex-direction:column; gap:var(--spacing-sm);">
+                  <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                    <input type="checkbox" checked> Hate Speech
+                  </label>
+                  <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                    <input type="checkbox" checked> Misinformation
+                  </label>
+                  <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                    <input type="checkbox"> Spam
+                  </label>
+                  <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                    <input type="checkbox"> Harassment
+                  </label>
+                  <label style="display:flex; align-items:center; gap:var(--spacing-sm); font-weight:500; cursor:pointer;">
+                    <input type="checkbox"> Violence
+                  </label>
+                </div>
+                <p class="demo-label" style="margin-top:var(--spacing-sm);">Specialization changes require Phase 2.</p>
+              </div>
+
+              <!-- Review History Chart Placeholder -->
+              <div class="card">
+                <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Review Activity</h2>
+                <div style="height:160px; background:var(--color-background); border:1px dashed var(--color-border); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; color:var(--color-text-muted);">
+                  Review history chart — Phase 2
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
