@@ -11,12 +11,10 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid reviewer session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('reviewer');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -61,25 +59,15 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">2</span><!-- DEMO DATA -->
+              <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New items in queue</div>
-                  <div class="notif-item-body">5 new reports are awaiting your review.</div>
-                  <div class="notif-item-time">1 hour ago</div>
-                </div>
-                <div class="notif-item" data-notif-id="2">
-                  <div class="notif-item-title">Accuracy update</div>
-                  <div class="notif-item-body">Your accuracy score has been updated.</div>
-                  <div class="notif-item-time">2 days ago</div>
-                </div>
+              <div class="notif-list" id="notif-list">
+                <div style="padding:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
               </div>
               <div class="notif-dropdown-footer">
                 <a href="#">View all notifications</a>
@@ -88,8 +76,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">AR</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Alex Rivera</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -102,7 +90,6 @@
       </header>
 
       <main class="dashboard-content">
-
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Reviewer Dashboard</h1>
@@ -110,34 +97,33 @@
 
           <!-- Stat Cards -->
           <div class="stat-cards-grid">
-            <!-- DEMO DATA -->
             <div class="stat-card">
               <div class="stat-card-header">
                 <div class="stat-card-icon warning"><i data-lucide="list"></i></div>
               </div>
-              <div class="stat-value">18</div><!-- DEMO DATA -->
+              <div class="stat-value" id="stat-queue">—</div>
               <div class="stat-label">Items in Queue</div>
             </div>
             <div class="stat-card">
               <div class="stat-card-header">
                 <div class="stat-card-icon success"><i data-lucide="check-circle"></i></div>
               </div>
-              <div class="stat-value">7</div><!-- DEMO DATA -->
-              <div class="stat-label">Completed Today</div>
+              <div class="stat-value" id="stat-total">—</div>
+              <div class="stat-label">Total Reviews</div>
             </div>
             <div class="stat-card">
               <div class="stat-card-header">
                 <div class="stat-card-icon accent"><i data-lucide="target"></i></div>
               </div>
-              <div class="stat-value">94%</div><!-- DEMO DATA -->
+              <div class="stat-value" id="stat-accuracy">—</div>
               <div class="stat-label">Accuracy Score</div>
             </div>
             <div class="stat-card">
               <div class="stat-card-header">
                 <div class="stat-card-icon"><i data-lucide="bar-chart-2"></i></div>
               </div>
-              <div class="stat-value">312</div><!-- DEMO DATA -->
-              <div class="stat-label">Total Reviews</div>
+              <div class="stat-value" id="stat-escalated">—</div>
+              <div class="stat-label">Escalated</div>
             </div>
           </div>
 
@@ -148,7 +134,8 @@
               <a href="review-queue.html" class="btn btn-outline" style="font-size:var(--font-size-sm);">View Queue</a>
             </div>
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="queue-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="queue-table" style="display:none;">
                 <thead>
                   <tr>
                     <th>Report ID</th>
@@ -159,45 +146,99 @@
                     <th>Action</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>#RPT-031</td>
-                    <td>Hate Speech</td>
-                    <td>Twitter/X</td>
-                    <td><span class="badge badge-danger">High</span></td>
-                    <td>2h</td>
-                    <td><a href="review-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 10px;">Review</a></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-030</td>
-                    <td>Misinformation</td>
-                    <td>Facebook</td>
-                    <td><span class="badge badge-warning">Medium</span></td>
-                    <td>5h</td>
-                    <td><a href="review-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 10px;">Review</a></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-028</td>
-                    <td>Spam</td>
-                    <td>YouTube</td>
-                    <td><span class="badge badge-info">Low</span></td>
-                    <td>1d</td>
-                    <td><a href="review-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 10px;">Review</a></td>
-                  </tr>
-                </tbody>
+                <tbody id="queue-tbody"></tbody>
               </table>
+              <div id="queue-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No items in the review queue.</div>
+              <div id="queue-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);">Failed to load queue data.</div>
             </div>
           </div>
-
         </div>
-
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
+  <script type="module">
+    import { fetchReviewerStats, fetchReviewQueue } from '../../public/js/reviews.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    function relativeTime(dateStr) {
+      const diff = Date.now() - new Date(dateStr).getTime();
+      const mins = Math.floor(diff / 60000);
+      if (mins < 60) return `${mins}m`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h`;
+      return `${Math.floor(hrs / 24)}d`;
+    }
+
+    function priorityBadge(priority) {
+      if (!priority) return '<span class="badge badge-neutral">—</span>';
+      const map = { high: 'badge-danger', medium: 'badge-warning', low: 'badge-info', critical: 'badge-danger' };
+      const cls = map[priority.toLowerCase()] || 'badge-neutral';
+      return `<span class="badge ${cls}">${priority}</span>`;
+    }
+
+    // Set user display name from session
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Reviewer';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    // Load stats
+    try {
+      const stats = await fetchReviewerStats();
+      const s = stats.stats || stats;
+      document.getElementById('stat-total').textContent = s.total_reviews ?? 0;
+      const acc = s.accuracy_score;
+      document.getElementById('stat-accuracy').textContent = acc != null ? `${Number(acc).toFixed(0)}%` : '0%';
+      document.getElementById('stat-escalated').textContent = s.escalate_count ?? 0;
+    } catch (e) {
+      document.getElementById('stat-total').textContent = '0';
+      document.getElementById('stat-accuracy').textContent = '0%';
+      document.getElementById('stat-escalated').textContent = '0';
+    }
+
+    // Load queue
+    try {
+      const data = await fetchReviewQueue({ limit: 5, page: 1 });
+      const reviews = data.reviews || data.queue || [];
+
+      document.getElementById('stat-queue').textContent = data.total ?? reviews.length;
+      document.getElementById('queue-loading').style.display = 'none';
+
+      if (reviews.length === 0) {
+        document.getElementById('queue-empty').style.display = '';
+      } else {
+        const tbody = document.getElementById('queue-tbody');
+        tbody.innerHTML = reviews.map(r => {
+          const report = r.report || r;
+          const refNum = report.reference_number || r.report_id || '—';
+          const category = (report.category && report.category.name) || report.category_name || '—';
+          const platform = report.platform || '—';
+          const priority = report.priority || r.priority || '—';
+          const age = report.created_at ? relativeTime(report.created_at) : '—';
+          const id = report.id || r.report_id || '';
+          return `<tr>
+            <td>${refNum}</td>
+            <td>${category}</td>
+            <td>${platform}</td>
+            <td>${priorityBadge(priority)}</td>
+            <td>${age}</td>
+            <td><a href="review-details.html?id=${encodeURIComponent(id)}" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 10px;">Review</a></td>
+          </tr>`;
+        }).join('');
+        document.getElementById('queue-table').style.display = '';
+      }
+    } catch (e) {
+      document.getElementById('queue-loading').style.display = 'none';
+      document.getElementById('queue-error').style.display = '';
+      document.getElementById('stat-queue').textContent = '0';
+    }
+  </script>
   <script>
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();

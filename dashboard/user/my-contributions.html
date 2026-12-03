@@ -11,12 +11,10 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid user session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('user');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -65,20 +63,15 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+              <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Report #RPT-001 updated</div>
-                  <div class="notif-item-body">Your report has moved to Under Review.</div>
-                  <div class="notif-item-time">2 hours ago</div>
-                </div>
+              <div class="notif-list" id="notif-list">
+                <div style="padding:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
               </div>
               <div class="notif-dropdown-footer">
                 <a href="notifications.html">View all notifications</a>
@@ -87,8 +80,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -102,92 +95,128 @@
       </header>
 
       <main class="dashboard-content">
-
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">My Contributions</h1>
           </div>
 
           <!-- Stat Cards -->
-          <div class="stat-cards-grid" style="grid-template-columns:repeat(3,1fr);">
-            <!-- DEMO DATA -->
+          <div class="stat-cards-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-card-icon success"><i data-lucide="file-text"></i></div>
+              </div>
+              <div class="stat-value" id="stat-reports">—</div>
+              <div class="stat-label">Reports Submitted</div>
+            </div>
             <div class="stat-card">
               <div class="stat-card-header">
                 <div class="stat-card-icon accent"><i data-lucide="message-square"></i></div>
               </div>
-              <div class="stat-value">8</div><!-- DEMO DATA -->
-              <div class="stat-label">Notes Submitted</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon warning"><i data-lucide="thumbs-up"></i></div>
-              </div>
-              <div class="stat-value">47</div><!-- DEMO DATA -->
-              <div class="stat-label">Votes Cast</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon success"><i data-lucide="eye"></i></div>
-              </div>
-              <div class="stat-value">19</div><!-- DEMO DATA -->
-              <div class="stat-label">Reports Reviewed</div>
+              <div class="stat-value" id="stat-notes">—</div>
+              <div class="stat-label">Community Notes</div>
             </div>
           </div>
 
-          <!-- Contribution History -->
-          <div class="table-card">
+          <!-- My Reports -->
+          <div class="table-card" style="margin-top:var(--spacing-xl);">
             <div class="table-card-header">
-              <span class="table-card-title">Contribution History</span>
+              <span class="table-card-title">My Reports</span>
+              <a href="my-reports.html" class="btn btn-outline" style="font-size:var(--font-size-sm);">View All</a>
             </div>
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="reports-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="reports-table" style="display:none;">
                 <thead>
                   <tr>
-                    <th>Date</th>
-                    <th>Type</th>
-                    <th>Description</th>
-                    <th>Points Earned</th>
+                    <th>Report ID</th>
+                    <th>Category</th>
+                    <th>Platform</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>2024-06-10</td>
-                    <td><span class="badge badge-info">Note</span></td>
-                    <td>Added context note to report #RPT-024</td>
-                    <td>+5</td>
-                  </tr>
-                  <tr>
-                    <td>2024-06-08</td>
-                    <td><span class="badge badge-warning">Vote</span></td>
-                    <td>Voted on 12 community notes</td>
-                    <td>+12</td>
-                  </tr>
-                  <tr>
-                    <td>2024-06-05</td>
-                    <td><span class="badge badge-success">Report</span></td>
-                    <td>Submitted report #RPT-023 (resolved)</td>
-                    <td>+15</td>
-                  </tr>
-                  <tr>
-                    <td>2024-06-01</td>
-                    <td><span class="badge badge-info">Note</span></td>
-                    <td>Added context note to report #RPT-021</td>
-                    <td>+5</td>
-                  </tr>
-                </tbody>
+                <tbody id="reports-tbody"></tbody>
               </table>
+              <div id="reports-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">You have not submitted any reports yet.</div>
+              <div id="reports-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);">Failed to load reports.</div>
             </div>
           </div>
 
+          <!-- Community Notes Section -->
+          <div class="table-card" style="margin-top:var(--spacing-xl);">
+            <div class="table-card-header">
+              <span class="table-card-title">Community Notes</span>
+              <a href="community-notes.html" class="btn btn-outline" style="font-size:var(--font-size-sm);">View All Notes</a>
+            </div>
+            <div class="table-card-body">
+              <div style="padding:var(--spacing-lg); color:var(--color-text-muted); font-size:var(--font-size-sm);">
+                Browse and contribute to community notes from the <a href="community-notes.html" style="color:var(--color-accent);">Community Notes</a> page.
+              </div>
+            </div>
+          </div>
         </div>
-
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
+  <script type="module">
+    import { fetchMyReports } from '../../public/js/reports.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    // Set user display
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'User';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function statusBadgeClass(status) {
+      const map = { pending: 'badge-warning', under_review: 'badge-info', resolved: 'badge-success', rejected: 'badge-danger', escalated: 'badge-warning' };
+      return map[status] || 'badge-neutral';
+    }
+
+    try {
+      const data = await fetchMyReports({ limit: 5, page: 1 });
+      const reports = data.reports || data || [];
+      const total = data.total ?? reports.length;
+
+      document.getElementById('stat-reports').textContent = total;
+      document.getElementById('stat-notes').textContent = '—';
+
+      document.getElementById('reports-loading').style.display = 'none';
+
+      if (reports.length === 0) {
+        document.getElementById('reports-empty').style.display = '';
+      } else {
+        const tbody = document.getElementById('reports-tbody');
+        tbody.innerHTML = reports.map(r => {
+          const refNum = r.reference_number || r.id || '—';
+          const category = (r.category && r.category.name) || r.category_name || '—';
+          const platform = r.platform || '—';
+          const status = r.status || '—';
+          const submitted = r.created_at ? new Date(r.created_at).toLocaleDateString() : '—';
+          return `<tr>
+            <td>${refNum}</td>
+            <td>${category}</td>
+            <td>${platform}</td>
+            <td><span class="badge ${statusBadgeClass(status)}">${status}</span></td>
+            <td>${submitted}</td>
+          </tr>`;
+        }).join('');
+        document.getElementById('reports-table').style.display = '';
+      }
+    } catch (e) {
+      document.getElementById('reports-loading').style.display = 'none';
+      document.getElementById('reports-error').style.display = '';
+      document.getElementById('stat-reports').textContent = '0';
+      document.getElementById('stat-notes').textContent = '0';
+    }
+  </script>
   <script>
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();

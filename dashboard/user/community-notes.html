@@ -11,12 +11,10 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid user session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('user');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -65,20 +63,15 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+              <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Report #RPT-001 updated</div>
-                  <div class="notif-item-body">Your report has moved to Under Review.</div>
-                  <div class="notif-item-time">2 hours ago</div>
-                </div>
+              <div class="notif-list" id="notif-list">
+                <div style="padding:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
               </div>
               <div class="notif-dropdown-footer">
                 <a href="notifications.html">View all notifications</a>
@@ -87,8 +80,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -102,11 +95,10 @@
       </header>
 
       <main class="dashboard-content">
-
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Community Notes</h1>
-            <button class="btn btn-accent" onclick="alert('Add Note Ã¢â‚¬â€ Phase 2 feature')">
+            <button class="btn btn-accent" id="add-note-btn">
               <i data-lucide="plus"></i> Add Note
             </button>
           </div>
@@ -116,81 +108,220 @@
             They help reviewers and moderators understand the broader context around a piece of content.
           </p>
 
-          <!-- Note Cards -->
-          <div style="display:grid; gap:var(--spacing-lg);">
-
-            <!-- DEMO DATA -->
+          <!-- Add Note Form (hidden by default) -->
+          <div id="add-note-form-container" style="display:none; margin-bottom:var(--spacing-xl);">
             <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--spacing-sm);">
-                <div>
-                  <span class="badge badge-info" style="margin-bottom:var(--spacing-xs);">Misinformation</span>
-                  <h3 style="font-size:var(--font-size-base); font-weight:600;">Context Note on Health Claim</h3>
+              <h3 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Add a New Note</h3>
+              <form id="add-note-form">
+                <div class="form-group">
+                  <label class="form-label" for="note-content">Note Content</label>
+                  <textarea class="form-input" id="note-content" rows="4" required placeholder="Provide factual context for this content..."></textarea>
                 </div>
-                <span style="font-size:var(--font-size-sm); color:var(--color-text-muted);">June 10, 2024</span>
-              </div>
-              <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md);">
-                This post claims that a particular supplement cures a specific disease. According to peer-reviewed research published in the Journal of Medicine, no such cure exists. Source links below.
-              </p>
-              <div style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
-                Sources: <a href="#" style="color:var(--color-accent);">WHO.int</a>, <a href="#" style="color:var(--color-accent);">PubMed #12345</a>
-              </div>
-              <div style="display:flex; gap:var(--spacing-md); align-items:center; font-size:var(--font-size-sm);">
-                <span style="color:var(--color-success);"><i data-lucide="thumbs-up" style="width:14px;height:14px;"></i> <strong>42</strong> helpful</span><!-- DEMO DATA -->
-                <span style="color:var(--color-danger);"><i data-lucide="thumbs-down" style="width:14px;height:14px;"></i> <strong>3</strong> not helpful</span><!-- DEMO DATA -->
-              </div>
-            </div>
-
-            <!-- DEMO DATA -->
-            <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--spacing-sm);">
-                <div>
-                  <span class="badge badge-warning" style="margin-bottom:var(--spacing-xs);">Hate Speech</span>
-                  <h3 style="font-size:var(--font-size-base); font-weight:600;">Historical Context Note</h3>
+                <div class="form-group">
+                  <label class="form-label" for="note-sources">Sources (comma-separated URLs)</label>
+                  <input type="text" class="form-input" id="note-sources" placeholder="https://example.com, https://another.com">
                 </div>
-                <span style="font-size:var(--font-size-sm); color:var(--color-text-muted);">June 7, 2024</span>
-              </div>
-              <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md);">
-                The phrase used in this post has been documented as a slur targeting a specific ethnic group, as catalogued in the Anti-Defamation League's Hate Symbol database.
-              </p>
-              <div style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
-                Sources: <a href="#" style="color:var(--color-accent);">ADL Database</a>
-              </div>
-              <div style="display:flex; gap:var(--spacing-md); align-items:center; font-size:var(--font-size-sm);">
-                <span style="color:var(--color-success);"><i data-lucide="thumbs-up" style="width:14px;height:14px;"></i> <strong>28</strong> helpful</span><!-- DEMO DATA -->
-                <span style="color:var(--color-danger);"><i data-lucide="thumbs-down" style="width:14px;height:14px;"></i> <strong>7</strong> not helpful</span><!-- DEMO DATA -->
-              </div>
-            </div>
-
-            <!-- DEMO DATA -->
-            <div class="card">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--spacing-sm);">
-                <div>
-                  <span class="badge badge-danger" style="margin-bottom:var(--spacing-xs);">Violence</span>
-                  <h3 style="font-size:var(--font-size-base); font-weight:600;">News Context Note</h3>
+                <div style="display:flex; gap:var(--spacing-sm);">
+                  <button type="submit" class="btn btn-accent" id="note-submit-btn">Submit Note</button>
+                  <button type="button" class="btn btn-outline" id="note-cancel-btn">Cancel</button>
                 </div>
-                <span style="font-size:var(--font-size-sm); color:var(--color-text-muted);">June 2, 2024</span>
-              </div>
-              <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md);">
-                This video depicts a scene from a 2023 conflict. While it appears to be news footage, it shows graphic content without content warnings.
-              </p>
-              <div style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
-                Sources: <a href="#" style="color:var(--color-accent);">Reuters Archive</a>
-              </div>
-              <div style="display:flex; gap:var(--spacing-md); align-items:center; font-size:var(--font-size-sm);">
-                <span style="color:var(--color-success);"><i data-lucide="thumbs-up" style="width:14px;height:14px;"></i> <strong>15</strong> helpful</span><!-- DEMO DATA -->
-                <span style="color:var(--color-danger);"><i data-lucide="thumbs-down" style="width:14px;height:14px;"></i> <strong>2</strong> not helpful</span><!-- DEMO DATA -->
-              </div>
+                <div id="note-form-msg" style="display:none; margin-top:var(--spacing-sm); font-size:var(--font-size-sm); padding:var(--spacing-sm); border-radius:var(--radius-sm);"></div>
+              </form>
             </div>
+          </div>
 
+          <!-- Notes List -->
+          <div id="notes-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+          <div id="notes-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);">Failed to load notes.</div>
+          <div id="notes-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No community notes yet. Be the first to add one!</div>
+          <div id="notes-list" style="display:grid; gap:var(--spacing-lg);"></div>
+
+          <!-- Pagination -->
+          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+            <button id="page-prev" class="btn btn-outline" disabled>Previous</button>
+            <span id="page-info" style="display:flex; align-items:center; font-size:var(--font-size-sm); color:var(--color-text-muted);"></span>
+            <button id="page-next" class="btn btn-outline" disabled>Next</button>
           </div>
         </div>
-
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
+  <script type="module">
+    import { fetchNotes, createNote, rateNote } from '../../public/js/reviews.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const LIMIT = 10;
+    let currentPage = 1;
+    let totalItems = 0;
+
+    const params = new URLSearchParams(window.location.search);
+    const reportId = params.get('report_id') || null;
+
+    // Set user display
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'User';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function categoryBadgeClass(cat) {
+      const map = { misinformation: 'badge-info', 'hate speech': 'badge-warning', violence: 'badge-danger', spam: 'badge-neutral', harassment: 'badge-warning' };
+      return map[(cat || '').toLowerCase()] || 'badge-info';
+    }
+
+    function renderNote(note) {
+      const id = note.id;
+      const content = note.content || '';
+      const helpful = note.helpful_count ?? 0;
+      const notHelpful = note.not_helpful_count ?? 0;
+      const category = (note.report && note.report.category && note.report.category.name) || '';
+      const sources = note.sources || [];
+      const sourceLinks = sources.length > 0
+        ? `<div style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-md);">
+            Sources: ${sources.map(s => `<a href="${s}" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);">${s}</a>`).join(', ')}
+          </div>`
+        : '';
+
+      return `<div class="card" id="note-card-${id}">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:var(--spacing-sm);">
+          <div>
+            ${category ? `<span class="badge ${categoryBadgeClass(category)}" style="margin-bottom:var(--spacing-xs);">${category}</span>` : ''}
+          </div>
+          <span style="font-size:var(--font-size-sm); color:var(--color-text-muted);">${note.created_at ? new Date(note.created_at).toLocaleDateString() : ''}</span>
+        </div>
+        <p style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md); line-height:1.6;">${content}</p>
+        ${sourceLinks}
+        <div style="display:flex; gap:var(--spacing-md); align-items:center; font-size:var(--font-size-sm);">
+          <button class="btn btn-outline rate-btn" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);" data-note-id="${id}" data-rating="helpful">
+            <i data-lucide="thumbs-up" style="width:14px;height:14px;"></i> <span id="helpful-count-${id}">${helpful}</span> helpful
+          </button>
+          <button class="btn btn-outline rate-btn" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" data-note-id="${id}" data-rating="not_helpful">
+            <i data-lucide="thumbs-down" style="width:14px;height:14px;"></i> <span id="not-helpful-count-${id}">${notHelpful}</span> not helpful
+          </button>
+        </div>
+      </div>`;
+    }
+
+    async function loadNotes(page) {
+      currentPage = page;
+      document.getElementById('notes-loading').style.display = '';
+      document.getElementById('notes-error').style.display = 'none';
+      document.getElementById('notes-empty').style.display = 'none';
+      document.getElementById('notes-list').style.display = 'none';
+
+      try {
+        const data = await fetchNotes(reportId, { page, limit: LIMIT });
+        const notes = data.notes || data || [];
+        totalItems = data.total ?? notes.length;
+
+        document.getElementById('notes-loading').style.display = 'none';
+
+        if (notes.length === 0) {
+          document.getElementById('notes-empty').style.display = '';
+        } else {
+          const list = document.getElementById('notes-list');
+          list.innerHTML = notes.map(renderNote).join('');
+          list.style.display = '';
+          lucide.createIcons();
+
+          // Attach rate buttons
+          list.querySelectorAll('.rate-btn').forEach(btn => {
+            btn.addEventListener('click', async function() {
+              const noteId = this.dataset.noteId;
+              const rating = this.dataset.rating;
+              const helpfulEl = document.getElementById(`helpful-count-${noteId}`);
+              const notHelpfulEl = document.getElementById(`not-helpful-count-${noteId}`);
+
+              // Optimistic update
+              const prevHelpful = parseInt(helpfulEl.textContent, 10);
+              const prevNotHelpful = parseInt(notHelpfulEl.textContent, 10);
+              if (rating === 'helpful') helpfulEl.textContent = prevHelpful + 1;
+              else notHelpfulEl.textContent = prevNotHelpful + 1;
+
+              try {
+                const result = await rateNote(noteId, rating);
+                if (result && result.helpful_count != null) {
+                  helpfulEl.textContent = result.helpful_count;
+                  notHelpfulEl.textContent = result.not_helpful_count ?? prevNotHelpful;
+                }
+              } catch (e) {
+                // Revert on failure
+                helpfulEl.textContent = prevHelpful;
+                notHelpfulEl.textContent = prevNotHelpful;
+              }
+            });
+          });
+        }
+
+        const totalPages = Math.ceil(totalItems / LIMIT) || 1;
+        document.getElementById('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('page-prev').disabled = currentPage <= 1;
+        document.getElementById('page-next').disabled = currentPage >= totalPages;
+      } catch (e) {
+        document.getElementById('notes-loading').style.display = 'none';
+        document.getElementById('notes-error').style.display = '';
+      }
+    }
+
+    // Add Note form
+    document.getElementById('add-note-btn').addEventListener('click', () => {
+      const container = document.getElementById('add-note-form-container');
+      container.style.display = container.style.display === 'none' ? '' : 'none';
+    });
+
+    document.getElementById('note-cancel-btn').addEventListener('click', () => {
+      document.getElementById('add-note-form-container').style.display = 'none';
+      document.getElementById('add-note-form').reset();
+      document.getElementById('note-form-msg').style.display = 'none';
+    });
+
+    document.getElementById('add-note-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const content = document.getElementById('note-content').value.trim();
+      const sourcesRaw = document.getElementById('note-sources').value.trim();
+      const sources = sourcesRaw ? sourcesRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
+
+      const btn = document.getElementById('note-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const msgEl = document.getElementById('note-form-msg');
+
+      try {
+        const payload = { content, sources };
+        if (reportId) payload.report_id = reportId;
+        await createNote(payload);
+        msgEl.textContent = 'Note submitted successfully.';
+        msgEl.style.background = 'var(--color-success-bg, #dcfce7)';
+        msgEl.style.color = 'var(--color-success)';
+        msgEl.style.display = '';
+        document.getElementById('add-note-form').reset();
+        setTimeout(() => {
+          document.getElementById('add-note-form-container').style.display = 'none';
+          msgEl.style.display = 'none';
+          loadNotes(1);
+        }, 1500);
+      } catch (err) {
+        msgEl.textContent = err.message || 'Failed to submit note.';
+        msgEl.style.background = 'var(--color-danger-bg, #fee2e2)';
+        msgEl.style.color = 'var(--color-danger)';
+        msgEl.style.display = '';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Note';
+      }
+    });
+
+    document.getElementById('page-prev').addEventListener('click', () => loadNotes(currentPage - 1));
+    document.getElementById('page-next').addEventListener('click', () => loadNotes(currentPage + 1));
+
+    loadNotes(1);
+  </script>
   <script>
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();

@@ -11,12 +11,10 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid admin session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('admin');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -65,20 +63,15 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">5</span><!-- DEMO DATA -->
+              <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New reviewer application</div>
-                  <div class="notif-item-body">User #U-1104 applied to become a reviewer.</div>
-                  <div class="notif-item-time">1 hour ago</div>
-                </div>
+              <div class="notif-list" id="notif-list">
+                <div style="padding:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
               </div>
               <div class="notif-dropdown-footer">
                 <a href="#">View all notifications</a>
@@ -87,8 +80,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">SA</div><!-- DEMO DATA -->
-              <span class="user-menu-name">System Admin</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -106,9 +99,37 @@
             <h1 class="dashboard-section-title">Reviewer Management</h1>
           </div>
 
+          <!-- Action Message -->
+          <div id="action-msg" style="display:none; margin-bottom:var(--spacing-md); padding:var(--spacing-sm) var(--spacing-md); border-radius:var(--radius-sm); font-size:var(--font-size-sm);"></div>
+
+          <!-- Pending Applications -->
+          <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Pending Applications</h2>
+          <div class="table-card" style="margin-bottom:var(--spacing-xl);">
+            <div class="table-card-body">
+              <div id="pending-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="pending-table" style="display:none;">
+                <thead>
+                  <tr>
+                    <th>Applicant</th>
+                    <th>Motivation</th>
+                    <th>Specializations</th>
+                    <th>Submitted</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pending-tbody"></tbody>
+              </table>
+              <div id="pending-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No pending applications.</div>
+              <div id="pending-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);">Failed to load applications.</div>
+            </div>
+          </div>
+
+          <!-- Active Reviewers -->
+          <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Active Reviewers</h2>
           <div class="table-card">
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="active-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="active-table" style="display:none;">
                 <thead>
                   <tr>
                     <th>Reviewer</th>
@@ -118,63 +139,12 @@
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>Alex Rivera (#U-0012)<!-- DEMO DATA --></td>
-                    <td>94%<!-- DEMO DATA --></td>
-                    <td>312<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Sam Patel (#U-1051)<!-- DEMO DATA --></td>
-                    <td>Ã¢â‚¬â€<!-- DEMO DATA --></td>
-                    <td>0<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-info">Pending Approval</span></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);">Approve</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);">Reject</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Jordan Kim (#U-0088)<!-- DEMO DATA --></td>
-                    <td>87%<!-- DEMO DATA --></td>
-                    <td>204<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Riley Thompson (#U-0145)<!-- DEMO DATA --></td>
-                    <td>91%<!-- DEMO DATA --></td>
-                    <td>178<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-warning">Suspended</span></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);">Reinstate</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>Drew Martinez (#U-0203)<!-- DEMO DATA --></td>
-                    <td>96%<!-- DEMO DATA --></td>
-                    <td>489<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="active-tbody"></tbody>
               </table>
+              <div id="active-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No active reviewers.</div>
+              <div id="active-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);">Failed to load reviewers.</div>
             </div>
           </div>
-
         </div>
       </main>
     </div>
@@ -182,6 +152,155 @@
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
+  <script type="module">
+    import { fetchApplications, processApplication } from '../../public/js/reviews.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    // Set user display
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Admin';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function showActionMsg(text, isError) {
+      const el = document.getElementById('action-msg');
+      el.textContent = text;
+      el.style.background = isError ? 'var(--color-danger-bg, #fee2e2)' : 'var(--color-success-bg, #dcfce7)';
+      el.style.color = isError ? 'var(--color-danger)' : 'var(--color-success)';
+      el.style.display = '';
+      setTimeout(() => { el.style.display = 'none'; }, 4000);
+    }
+
+    function getApplicantName(app) {
+      if (app.user && app.user.full_name) return app.user.full_name;
+      if (app.profiles && app.profiles.full_name) return app.profiles.full_name;
+      if (app.full_name) return app.full_name;
+      if (app.user_id) return `User ${app.user_id.slice(0, 8)}`;
+      return '—';
+    }
+
+    async function loadPending() {
+      document.getElementById('pending-loading').style.display = '';
+      document.getElementById('pending-table').style.display = 'none';
+      document.getElementById('pending-empty').style.display = 'none';
+      document.getElementById('pending-error').style.display = 'none';
+
+      try {
+        const data = await fetchApplications({ status: 'pending' });
+        const apps = data.applications || data || [];
+
+        document.getElementById('pending-loading').style.display = 'none';
+
+        if (apps.length === 0) {
+          document.getElementById('pending-empty').style.display = '';
+          return;
+        }
+
+        const tbody = document.getElementById('pending-tbody');
+        tbody.innerHTML = apps.map(app => {
+          const name = getApplicantName(app);
+          const motivation = (app.motivation || '').slice(0, 80) + ((app.motivation || '').length > 80 ? '…' : '');
+          const specs = Array.isArray(app.specializations) ? app.specializations.join(', ') : (app.specializations || '—');
+          const submitted = app.created_at ? new Date(app.created_at).toLocaleDateString() : '—';
+          return `<tr>
+            <td>${name}</td>
+            <td style="max-width:200px; font-size:var(--font-size-sm); color:var(--color-text-secondary);">${motivation || '—'}</td>
+            <td style="font-size:var(--font-size-sm);">${specs}</td>
+            <td>${submitted}</td>
+            <td style="display:flex; gap:var(--spacing-xs);">
+              <button class="btn btn-outline approve-btn" data-id="${app.id}" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);">Approve</button>
+              <button class="btn btn-outline reject-btn" data-id="${app.id}" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);">Reject</button>
+            </td>
+          </tr>`;
+        }).join('');
+        document.getElementById('pending-table').style.display = '';
+
+        // Approve/Reject handlers
+        tbody.querySelectorAll('.approve-btn').forEach(btn => {
+          btn.addEventListener('click', async function() {
+            const id = this.dataset.id;
+            this.disabled = true;
+            this.textContent = 'Approving...';
+            try {
+              await processApplication(id, { decision: 'approved' });
+              showActionMsg('Application approved.', false);
+              loadPending();
+              loadActive();
+            } catch (e) {
+              showActionMsg(e.message || 'Failed to approve.', true);
+              this.disabled = false;
+              this.textContent = 'Approve';
+            }
+          });
+        });
+
+        tbody.querySelectorAll('.reject-btn').forEach(btn => {
+          btn.addEventListener('click', async function() {
+            const id = this.dataset.id;
+            this.disabled = true;
+            this.textContent = 'Rejecting...';
+            try {
+              await processApplication(id, { decision: 'rejected' });
+              showActionMsg('Application rejected.', false);
+              loadPending();
+            } catch (e) {
+              showActionMsg(e.message || 'Failed to reject.', true);
+              this.disabled = false;
+              this.textContent = 'Reject';
+            }
+          });
+        });
+      } catch (e) {
+        document.getElementById('pending-loading').style.display = 'none';
+        document.getElementById('pending-error').style.display = '';
+      }
+    }
+
+    async function loadActive() {
+      document.getElementById('active-loading').style.display = '';
+      document.getElementById('active-table').style.display = 'none';
+      document.getElementById('active-empty').style.display = 'none';
+      document.getElementById('active-error').style.display = 'none';
+
+      try {
+        const data = await fetchApplications({ status: 'approved' });
+        const apps = data.applications || data || [];
+
+        document.getElementById('active-loading').style.display = 'none';
+
+        if (apps.length === 0) {
+          document.getElementById('active-empty').style.display = '';
+          return;
+        }
+
+        const tbody = document.getElementById('active-tbody');
+        tbody.innerHTML = apps.map(app => {
+          const name = getApplicantName(app);
+          const accuracy = app.accuracy_score != null ? `${Number(app.accuracy_score).toFixed(0)}%` : '—';
+          const totalReviews = app.total_reviews != null ? app.total_reviews : '—';
+          return `<tr>
+            <td>${name}</td>
+            <td>${accuracy}</td>
+            <td>${totalReviews}</td>
+            <td><span class="badge badge-success">Active</span></td>
+            <td style="display:flex; gap:var(--spacing-xs);">
+              <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;" onclick="alert('Suspend not yet implemented')">Suspend</button>
+            </td>
+          </tr>`;
+        }).join('');
+        document.getElementById('active-table').style.display = '';
+      } catch (e) {
+        document.getElementById('active-loading').style.display = 'none';
+        document.getElementById('active-error').style.display = '';
+      }
+    }
+
+    loadPending();
+    loadActive();
+  </script>
   <script>
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();

@@ -11,12 +11,10 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid reviewer session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('reviewer');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -61,20 +59,15 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">2</span><!-- DEMO DATA -->
+              <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New items in queue</div>
-                  <div class="notif-item-body">5 new reports are awaiting your review.</div>
-                  <div class="notif-item-time">1 hour ago</div>
-                </div>
+              <div class="notif-list" id="notif-list">
+                <div style="padding:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
               </div>
               <div class="notif-dropdown-footer">
                 <a href="#">View all notifications</a>
@@ -83,8 +76,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">AR</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Alex Rivera</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -97,105 +90,118 @@
       </header>
 
       <main class="dashboard-content">
-
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Review History</h1>
           </div>
 
-          <!-- Filter Bar -->
-          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap;">
-            <select class="form-input" style="width:auto;">
-              <option value="">All Time</option>
-              <option>Last 7 days</option>
-              <option>Last 30 days</option>
-              <option>Last 90 days</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Decisions</option>
-              <option>Violation</option>
-              <option>Not a Violation</option>
-              <option>Needs More Info</option>
-            </select>
-          </div>
-
           <div class="table-card">
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="history-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="history-table" style="display:none;">
                 <thead>
                   <tr>
                     <th>Report ID</th>
                     <th>Category</th>
-                    <th>Your Decision</th>
+                    <th>Decision</th>
                     <th>Confidence</th>
-                    <th>Date</th>
-                    <th>Outcome</th>
+                    <th>Reviewed At</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>#RPT-027</td>
-                    <td>Hate Speech</td>
-                    <td><span class="badge badge-danger">Violation</span></td>
-                    <td>High</td>
-                    <td>2024-06-09</td>
-                    <td><span class="badge badge-success">Agreed</span></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-025</td>
-                    <td>Spam</td>
-                    <td><span class="badge badge-success">Not a Violation</span></td>
-                    <td>Medium</td>
-                    <td>2024-06-08</td>
-                    <td><span class="badge badge-success">Agreed</span></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-022</td>
-                    <td>Misinformation</td>
-                    <td><span class="badge badge-danger">Violation</span></td>
-                    <td>High</td>
-                    <td>2024-06-05</td>
-                    <td><span class="badge badge-danger">Disagreed</span></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-020</td>
-                    <td>Harassment</td>
-                    <td><span class="badge badge-warning">Needs More Info</span></td>
-                    <td>Low</td>
-                    <td>2024-06-03</td>
-                    <td><span class="badge badge-info">Escalated</span></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-017</td>
-                    <td>Violence</td>
-                    <td><span class="badge badge-danger">Violation</span></td>
-                    <td>High</td>
-                    <td>2024-05-30</td>
-                    <td><span class="badge badge-success">Agreed</span></td>
-                  </tr>
-                </tbody>
+                <tbody id="history-tbody"></tbody>
               </table>
+              <div id="history-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">You have not submitted any reviews yet.</div>
+              <div id="history-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);">Failed to load review history.</div>
             </div>
           </div>
 
-          <!-- Pagination Placeholder -->
+          <!-- Pagination -->
           <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
-            <button class="btn btn-outline" disabled>Previous</button>
-            <button class="btn btn-outline" style="background:var(--color-primary);color:#fff;">1</button>
-            <button class="btn btn-outline">2</button>
-            <button class="btn btn-outline">3</button>
-            <button class="btn btn-outline">Next</button>
+            <button id="page-prev" class="btn btn-outline" disabled>Previous</button>
+            <span id="page-info" style="display:flex; align-items:center; font-size:var(--font-size-sm); color:var(--color-text-muted);"></span>
+            <button id="page-next" class="btn btn-outline" disabled>Next</button>
           </div>
-
         </div>
-
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
+  <script type="module">
+    import { fetchMyReviews } from '../../public/js/reviews.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const LIMIT = 20;
+    let currentPage = 1;
+    let totalItems = 0;
+
+    // Set user display
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Reviewer';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function decisionBadgeClass(decision) {
+      const map = { approve: 'badge-danger', reject: 'badge-success', escalate: 'badge-warning', needs_more_info: 'badge-info' };
+      return map[decision] || 'badge-neutral';
+    }
+
+    async function loadHistory(page) {
+      currentPage = page;
+      document.getElementById('history-loading').style.display = '';
+      document.getElementById('history-table').style.display = 'none';
+      document.getElementById('history-empty').style.display = 'none';
+      document.getElementById('history-error').style.display = 'none';
+
+      try {
+        const data = await fetchMyReviews({ page, limit: LIMIT });
+        const reviews = data.reviews || data || [];
+        totalItems = data.total ?? reviews.length;
+
+        document.getElementById('history-loading').style.display = 'none';
+
+        if (reviews.length === 0) {
+          document.getElementById('history-empty').style.display = '';
+        } else {
+          const tbody = document.getElementById('history-tbody');
+          tbody.innerHTML = reviews.map(rv => {
+            const report = rv.report || {};
+            const refNum = report.reference_number || rv.report_id || '—';
+            const category = (report.category && report.category.name) || report.category_name || '—';
+            const decision = rv.decision || '—';
+            const confidence = rv.confidence != null ? rv.confidence : '—';
+            const reviewedAt = rv.created_at ? new Date(rv.created_at).toLocaleDateString() : '—';
+            const id = rv.report_id || (report && report.id) || '';
+            return `<tr>
+              <td><a href="review-details.html?id=${encodeURIComponent(id)}" style="color:var(--color-accent);">${refNum}</a></td>
+              <td>${category}</td>
+              <td><span class="badge ${decisionBadgeClass(decision)}">${decision}</span></td>
+              <td>${confidence}</td>
+              <td>${reviewedAt}</td>
+            </tr>`;
+          }).join('');
+          document.getElementById('history-table').style.display = '';
+        }
+
+        const totalPages = Math.ceil(totalItems / LIMIT) || 1;
+        document.getElementById('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('page-prev').disabled = currentPage <= 1;
+        document.getElementById('page-next').disabled = currentPage >= totalPages;
+      } catch (e) {
+        document.getElementById('history-loading').style.display = 'none';
+        document.getElementById('history-error').style.display = '';
+      }
+    }
+
+    document.getElementById('page-prev').addEventListener('click', () => loadHistory(currentPage - 1));
+    document.getElementById('page-next').addEventListener('click', () => loadHistory(currentPage + 1));
+
+    loadHistory(1);
+  </script>
   <script>
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();
