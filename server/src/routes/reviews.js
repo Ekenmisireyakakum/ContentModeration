@@ -5,8 +5,8 @@ const reviewController = require('../controllers/reviewController');
 const { requireRole } = require('../middleware/auth');
 const { validateSubmitReview } = require('../middleware/validate');
 
-// GET /api/v1/reviews — review queue (reviewer only)
-router.get('/', requireRole('reviewer'), reviewController.getReviewQueue);
+// GET /api/v1/reviews/queue — review queue (reviewer only)
+router.get('/queue', requireRole('reviewer'), reviewController.getReviewQueue);
 
 // POST /api/v1/reviews — submit a review (reviewer only)
 router.post('/', [requireRole('reviewer'), validateSubmitReview], reviewController.submitReview);

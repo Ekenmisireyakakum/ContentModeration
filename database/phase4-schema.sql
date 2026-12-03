@@ -6,11 +6,17 @@
 
 
 -- ---------------------------------------------------------------
--- 1. Add total_reviews column to public.profiles
---    Safe on a table that already exists.
+-- 1. Add columns to existing tables
+--    All are safe to re-run (IF NOT EXISTS).
 -- ---------------------------------------------------------------
+
+-- profiles: reviewer stats counter
 ALTER TABLE public.profiles
     ADD COLUMN IF NOT EXISTS total_reviews INTEGER DEFAULT 0;
+
+-- reviewer_applications: admin decision notes (populated by processApplication)
+ALTER TABLE public.reviewer_applications
+    ADD COLUMN IF NOT EXISTS notes TEXT;
 
 
 -- ---------------------------------------------------------------
