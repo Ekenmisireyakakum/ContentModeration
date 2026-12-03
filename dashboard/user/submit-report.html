@@ -65,21 +65,14 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+              <span class="notif-badge">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Report #RPT-001 updated</div>
-                  <div class="notif-item-body">Your report has moved to Under Review.</div>
-                  <div class="notif-item-time">2 hours ago</div>
-                </div>
-              </div>
+              <div class="notif-list"></div>
               <div class="notif-dropdown-footer">
                 <a href="notifications.html">View all notifications</a>
               </div>
@@ -87,8 +80,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar">JD</div>
+              <span class="user-menu-name">Jane Doe</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -103,29 +96,58 @@
 
       <main class="dashboard-content">
 
-        <div class="dashboard-section">
+        <!-- Success panel (hidden until the report is created) -->
+        <div id="submit-success" class="dashboard-section" style="display:none;">
+          <div class="card" style="max-width:720px; text-align:center; padding:var(--spacing-xl);">
+            <div style="width:64px; height:64px; border-radius:50%; background:var(--color-success); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto var(--spacing-lg);">
+              <i data-lucide="check" style="width:32px; height:32px;"></i>
+            </div>
+            <h1 class="dashboard-section-title" style="margin-bottom:var(--spacing-sm);">Report submitted</h1>
+            <p style="color:var(--color-text-secondary); margin-bottom:var(--spacing-lg);">
+              Keep this reference number to track your report.
+            </p>
+            <div id="success-reference" style="font-size:var(--font-size-3xl); font-weight:700; color:var(--color-primary); background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--spacing-md) var(--spacing-lg); display:inline-block; margin-bottom:var(--spacing-lg); letter-spacing:0.04em;"></div>
+            <p id="success-evidence-note" class="badge badge-warning" style="display:none; margin-bottom:var(--spacing-lg);"></p>
+            <div style="display:flex; gap:var(--spacing-md); justify-content:center; flex-wrap:wrap;">
+              <a id="success-details-link" href="my-reports.html" class="btn btn-accent"><i data-lucide="file-text"></i> View My Reports</a>
+              <a id="success-report-link" href="my-reports.html" class="btn btn-outline"><i data-lucide="eye"></i> View This Report</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="submit-form-section" class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Submit a Content Report</h1>
-          </div>
-
-          <div id="submit-phase-banner" class="phase-banner" style="display:none;">
-            <i data-lucide="info"></i>
-            <strong>Phase 2 Feature:</strong> Form submission and report storage will be enabled in Phase 2.
           </div>
 
           <div class="card" style="max-width: 720px;">
             <form id="submit-report-form" novalidate>
 
+              <!-- Section 1: What are you reporting? -->
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">1. What are you reporting?</h2>
               <div class="form-group">
-                <label class="form-label" for="platform">Platform</label>
-                <select class="form-input" id="platform" name="platform" required>
-                  <option value="">Select a platformÃ¢â‚¬Â¦</option>
-                  <option value="twitter">Twitter/X</option>
-                  <option value="facebook">Facebook</option>
-                  <option value="youtube">YouTube</option>
-                  <option value="tiktok">TikTok</option>
-                  <option value="other">Other</option>
-                </select>
+                <div class="radio-card-group" id="content-type-group">
+                  <label class="radio-card">
+                    <input type="radio" name="content_type" value="url" checked>
+                    <span class="radio-card-title"><i data-lucide="link"></i> URL</span>
+                    <span class="radio-card-desc">A web page or link</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="content_type" value="account">
+                    <span class="radio-card-title"><i data-lucide="user"></i> Account</span>
+                    <span class="radio-card-desc">A profile or account</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="content_type" value="post">
+                    <span class="radio-card-title"><i data-lucide="message-square"></i> Post</span>
+                    <span class="radio-card-desc">A post or comment</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="content_type" value="other">
+                    <span class="radio-card-title"><i data-lucide="help-circle"></i> Other</span>
+                    <span class="radio-card-desc">Something else</span>
+                  </label>
+                </div>
               </div>
 
               <div class="form-group">
@@ -135,47 +157,69 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="content-type">Content Type</label>
-                <select class="form-input" id="content-type" name="content_type" required>
-                  <option value="">Select content typeÃ¢â‚¬Â¦</option>
-                  <option value="post">Post</option>
-                  <option value="comment">Comment</option>
-                  <option value="video">Video</option>
-                  <option value="image">Image</option>
-                  <option value="profile">Profile</option>
+                <label class="form-label" for="platform">Platform (optional)</label>
+                <input class="form-input" type="text" id="platform" name="platform"
+                  placeholder="e.g. Twitter, Facebook, TikTok">
+              </div>
+
+              <!-- Section 2: Category and details -->
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin:var(--spacing-xl) 0 var(--spacing-md);">2. Category and details</h2>
+
+              <div class="form-group">
+                <label class="form-label" for="category">Report Category</label>
+                <select class="form-input" id="category" name="category_id" required>
+                  <option value="">Loading categories…</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="category">Report Category</label>
-                <select class="form-input" id="category" name="category" required>
-                  <option value="">Select a categoryÃ¢â‚¬Â¦</option>
-                  <option value="hate_speech">Hate Speech</option>
-                  <option value="misinformation">Misinformation</option>
-                  <option value="harassment">Harassment</option>
-                  <option value="spam">Spam</option>
-                  <option value="csam">CSAM</option>
-                  <option value="violence">Violence</option>
-                  <option value="other">Other</option>
-                </select>
+                <label class="form-label" for="title">Title (optional)</label>
+                <input class="form-input" type="text" id="title" name="title" maxlength="100"
+                  placeholder="Short summary of the report">
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="description">Description</label>
                 <textarea class="form-input" id="description" name="description" rows="5"
-                  placeholder="Describe the content and why you believe it violates guidelinesÃ¢â‚¬Â¦" required></textarea>
+                  placeholder="Describe the content and why you believe it violates guidelines…" required></textarea>
+                <div style="display:flex; justify-content:space-between; gap:var(--spacing-md); font-size:var(--font-size-sm);">
+                  <span id="description-error" style="color:var(--color-danger);"></span>
+                  <span id="description-counter" style="color:var(--color-text-muted);">0 / 2000 characters</span>
+                </div>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="evidence-url">Evidence URL (optional)</label>
-                <input class="form-input" type="url" id="evidence-url" name="evidence_url"
-                  placeholder="https://example.com/screenshot.png">
-                <p class="demo-label">File upload will be supported in Phase 2.</p>
+                <label class="form-label" for="additional-info">Additional information (optional)</label>
+                <textarea class="form-input" id="additional-info" name="additional_info" rows="3"
+                  placeholder="Anything else that might help the reviewers…"></textarea>
               </div>
 
+              <!-- Section 3: Evidence -->
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin:var(--spacing-xl) 0 var(--spacing-md);">3. Evidence</h2>
+
               <div class="form-group">
-                <button type="submit" class="btn btn-accent">
-                  <i data-lucide="send"></i> Submit Report
+                <div class="upload-dropzone" id="evidence-dropzone" tabindex="0" role="button"
+                  aria-label="Choose evidence files">
+                  <i data-lucide="upload-cloud" style="width:32px; height:32px;"></i>
+                  <p><strong>Drag &amp; drop files here</strong> or click to browse</p>
+                  <p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">
+                    Up to 5 files, max 10 MB each — JPG, PNG, GIF, WEBP, PDF, MP4
+                  </p>
+                </div>
+                <input type="file" id="evidence-input" multiple
+                  accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.mp4" style="display:none;">
+                <ul id="evidence-file-list" style="list-style:none; padding:0; margin:var(--spacing-sm) 0 0; display:flex; flex-direction:column; gap:var(--spacing-xs);"></ul>
+                <p id="evidence-error" style="color:var(--color-danger); font-size:var(--font-size-sm);"></p>
+                <p style="color:var(--color-text-muted); font-size:var(--font-size-sm); margin-top:var(--spacing-xs);">
+                  Files are uploaded after your report is created.
+                </p>
+              </div>
+
+              <div class="form-error" id="submit-error" style="display:none; margin-bottom:var(--spacing-md);"></div>
+
+              <div class="form-group">
+                <button type="submit" class="btn btn-accent" id="submit-btn">
+                  <i data-lucide="send"></i> <span id="submit-btn-label">Submit Report</span>
                 </button>
               </div>
 
@@ -190,21 +234,6 @@
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
   <script>
-    document.getElementById('submit-report-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const data = {
-        platform: document.getElementById('platform').value,
-        content_url: document.getElementById('content-url').value,
-        content_type: document.getElementById('content-type').value,
-        category: document.getElementById('category').value,
-        description: document.getElementById('description').value,
-        evidence_url: document.getElementById('evidence-url').value,
-      };
-      console.log('[Phase 1] Submit Report form data:', data);
-      document.getElementById('submit-phase-banner').style.display = '';
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-    });
-
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();
       document.getElementById('user-dropdown').classList.toggle('open');
@@ -212,6 +241,227 @@
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
     });
+  </script>
+
+  <script type="module">
+    import { fetchCategories, submitReport, uploadEvidence } from '../../public/js/reports.js';
+
+    const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'mp4'];
+    const MAX_FILES = 5;
+    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+    const form = document.getElementById('submit-report-form');
+    const categorySelect = document.getElementById('category');
+    const description = document.getElementById('description');
+    const counter = document.getElementById('description-counter');
+    const descriptionError = document.getElementById('description-error');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitBtnLabel = document.getElementById('submit-btn-label');
+    const submitError = document.getElementById('submit-error');
+    const dropzone = document.getElementById('evidence-dropzone');
+    const fileInput = document.getElementById('evidence-input');
+    const fileList = document.getElementById('evidence-file-list');
+    const evidenceError = document.getElementById('evidence-error');
+
+    let selectedFiles = [];
+
+    /* ── Categories ── */
+    async function loadCategories() {
+      try {
+        const categories = await fetchCategories();
+        categorySelect.innerHTML = '<option value="">Select a category…</option>';
+        categories.forEach((cat) => {
+          const option = document.createElement('option');
+          option.value = cat.id;
+          option.textContent = cat.name;
+          if (cat.description) option.title = cat.description;
+          categorySelect.appendChild(option);
+        });
+      } catch (e) {
+        categorySelect.innerHTML = '<option value="">Failed to load categories</option>';
+        showError('Could not load categories. Please refresh the page.');
+      }
+    }
+
+    /* ── Description counter ── */
+    function updateCounter() {
+      counter.textContent = `${description.value.length} / 2000 characters`;
+      if (description.value.length > 0 && description.value.length < 10) {
+        descriptionError.textContent = 'Description must be at least 10 characters.';
+      } else {
+        descriptionError.textContent = '';
+      }
+    }
+    description.addEventListener('input', updateCounter);
+    updateCounter();
+
+    /* ── Evidence selection ── */
+    function humanSize(bytes) {
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function renderFileList() {
+      fileList.innerHTML = '';
+      selectedFiles.forEach((file, index) => {
+        const li = document.createElement('li');
+        li.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:var(--spacing-sm); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-xs) var(--spacing-sm); font-size:var(--font-size-sm);';
+
+        const name = document.createElement('span');
+        name.textContent = file.name;
+        name.title = file.name;
+
+        const right = document.createElement('span');
+        right.style.cssText = 'display:flex; align-items:center; gap:var(--spacing-sm); color:var(--color-text-muted);';
+
+        const size = document.createElement('span');
+        size.textContent = humanSize(file.size);
+
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'btn btn-outline';
+        remove.style.cssText = 'font-size:var(--font-size-sm); padding:2px 8px;';
+        remove.textContent = 'Remove';
+        remove.addEventListener('click', () => {
+          selectedFiles.splice(index, 1);
+          renderFileList();
+        });
+
+        right.append(size, remove);
+        li.append(name, right);
+        fileList.appendChild(li);
+      });
+    }
+
+    function validateFiles(files) {
+      if (files.length === 0) return;
+      const accepted = [];
+      const errors = [];
+      for (const file of files) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (!ALLOWED_EXTENSIONS.includes(ext)) {
+          errors.push(`${file.name}: unsupported type`);
+          continue;
+        }
+        if (file.size > MAX_FILE_SIZE) {
+          errors.push(`${file.name}: larger than 10 MB`);
+          continue;
+        }
+        accepted.push(file);
+      }
+      const combined = [...selectedFiles, ...accepted].slice(0, MAX_FILES);
+      if (selectedFiles.length + accepted.length > MAX_FILES) {
+        errors.push(`Only ${MAX_FILES} files can be attached (kept the first ${MAX_FILES})`);
+      }
+      selectedFiles = combined;
+      evidenceError.textContent = errors.join(' • ');
+      renderFileList();
+    }
+
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('dragover');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      validateFiles(Array.from(e.dataTransfer.files));
+    });
+    fileInput.addEventListener('change', () => {
+      validateFiles(Array.from(fileInput.files));
+      fileInput.value = '';
+    });
+
+    /* ── Errors ── */
+    function showError(message) {
+      submitError.textContent = message;
+      submitError.style.display = '';
+    }
+    function clearError() {
+      submitError.textContent = '';
+      submitError.style.display = 'none';
+    }
+
+    /* ── Submit ── */
+    function setSubmitting(isSubmitting) {
+      submitBtn.disabled = isSubmitting;
+      submitBtnLabel.textContent = isSubmitting ? 'Submitting…' : 'Submit Report';
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const contentUrl = document.getElementById('content-url').value.trim();
+      const descriptionValue = description.value.trim();
+      const categoryId = categorySelect.value;
+
+      if (!contentUrl) return showError('Please enter the content URL.');
+      if (!categoryId) return showError('Please select a category.');
+      if (descriptionValue.length < 10) return showError('Description must be at least 10 characters.');
+
+      const payload = {
+        content_type: form.querySelector('input[name="content_type"]:checked').value,
+        content_url: contentUrl,
+        category_id: categoryId,
+        platform: document.getElementById('platform').value.trim() || null,
+        title: document.getElementById('title').value.trim() || null,
+        description: descriptionValue,
+        additional_info: document.getElementById('additional-info').value.trim() || null
+      };
+
+      setSubmitting(true);
+      let created;
+      try {
+        created = await submitReport(payload);
+      } catch (err) {
+        setSubmitting(false);
+        if (err.status === 409) {
+          const existing = err.details && err.details.existingReference;
+          showError(existing
+            ? `You have already reported this URL — reference: ${existing}`
+            : 'You have already reported this URL.');
+        } else {
+          showError(err.message || 'Failed to submit report. Please try again.');
+        }
+        return;
+      }
+
+      // Upload evidence after creation; a failure does not fail the report
+      let evidenceWarning = '';
+      if (selectedFiles.length > 0) {
+        try {
+          await uploadEvidence(created.id, selectedFiles);
+        } catch (err) {
+          evidenceWarning = `Report created, but evidence upload failed: ${err.message}`;
+        }
+      }
+
+      // Success panel
+      document.getElementById('submit-form-section').style.display = 'none';
+      const successSection = document.getElementById('submit-success');
+      successSection.style.display = '';
+      document.getElementById('success-reference').textContent = created.reference_number;
+      document.getElementById('success-report-link').href = `report-details.html?id=${encodeURIComponent(created.id)}`;
+      if (evidenceWarning) {
+        const note = document.getElementById('success-evidence-note');
+        note.textContent = evidenceWarning;
+        note.style.display = 'inline-block';
+      }
+      setSubmitting(false);
+      lucide.createIcons();
+      successSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    loadCategories();
   </script>
   <script>lucide.createIcons();</script>
 </body>

@@ -65,21 +65,14 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+              <span class="notif-badge">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Report #RPT-001 updated</div>
-                  <div class="notif-item-body">Your report has moved to Under Review.</div>
-                  <div class="notif-item-time">2 hours ago</div>
-                </div>
-              </div>
+              <div class="notif-list"></div>
               <div class="notif-dropdown-footer">
                 <a href="notifications.html">View all notifications</a>
               </div>
@@ -87,8 +80,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar">JD</div>
+              <span class="user-menu-name">Jane Doe</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -112,90 +105,88 @@
           </div>
 
           <!-- Filter Bar -->
-          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap;">
-            <select class="form-input" style="width:auto;">
-              <option value="">All Statuses</option>
-              <option value="submitted">Submitted</option>
-              <option value="under_review">Under Review</option>
-              <option value="resolved">Resolved</option>
-              <option value="appealed">Appealed</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Dates</option>
-              <option value="7d">Last 7 days</option>
-              <option value="30d">Last 30 days</option>
-              <option value="90d">Last 90 days</option>
-            </select>
-            <input class="form-input" type="search" placeholder="Search reportsÃ¢â‚¬Â¦" style="width:220px;">
+          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:flex-end;">
+            <div>
+              <label class="form-label" for="filter-status" style="display:block;">Status</label>
+              <select class="form-input" id="filter-status" style="width:auto;">
+                <option value="">All Statuses</option>
+                <option value="submitted">Submitted</option>
+                <option value="pending_review">Pending Review</option>
+                <option value="under_review">Under Review</option>
+                <option value="needs_evidence">Needs Evidence</option>
+                <option value="awaiting_moderator">Awaiting Moderator</option>
+                <option value="resolved">Resolved</option>
+                <option value="rejected">Rejected</option>
+                <option value="appealed">Appealed</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="filter-category" style="display:block;">Category</label>
+              <select class="form-input" id="filter-category" style="width:auto;">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="filter-range" style="display:block;">Date range</label>
+              <select class="form-input" id="filter-range" style="width:auto;">
+                <option value="">All time</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+                <option value="90d">Last 90 days</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div id="custom-dates" style="display:none; gap:var(--spacing-sm); align-items:flex-end;">
+              <div>
+                <label class="form-label" for="filter-from" style="display:block;">From</label>
+                <input class="form-input" type="date" id="filter-from" style="width:auto;">
+              </div>
+              <div>
+                <label class="form-label" for="filter-to" style="display:block;">To</label>
+                <input class="form-input" type="date" id="filter-to" style="width:auto;">
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline" id="clear-filters">Clear Filters</button>
           </div>
 
-          <div class="table-card">
+          <!-- Error state -->
+          <div id="reports-error" style="display:none;" class="empty-state">
+            <i data-lucide="alert-triangle" style="width:40px; height:40px; color:var(--color-danger);"></i>
+            <p id="reports-error-message">Failed to load reports.</p>
+            <button type="button" class="btn btn-accent" id="retry-reports">Retry</button>
+          </div>
+
+          <!-- Table -->
+          <div id="reports-table-wrapper" class="table-card">
             <div class="table-card-body">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Report ID</th>
-                    <th>Platform</th>
+                    <th>Reference</th>
                     <th>Category</th>
-                    <th>Submitted Date</th>
+                    <th>Content URL</th>
                     <th>Status</th>
-                    <th>Actions</th>
+                    <th>Submitted</th>
+                    <th>Last Updated</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td><a href="report-details.html">#RPT-024</a></td>
-                    <td>Twitter/X</td>
-                    <td>Hate Speech</td>
-                    <td>2024-06-10</td>
-                    <td><span class="badge badge-warning">Under Review</span></td>
-                    <td><a href="report-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</a></td>
-                  </tr>
-                  <tr>
-                    <td><a href="report-details.html">#RPT-023</a></td>
-                    <td>YouTube</td>
-                    <td>Misinformation</td>
-                    <td>2024-06-08</td>
-                    <td><span class="badge badge-success">Resolved</span></td>
-                    <td><a href="report-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</a></td>
-                  </tr>
-                  <tr>
-                    <td><a href="report-details.html">#RPT-021</a></td>
-                    <td>Facebook</td>
-                    <td>Spam</td>
-                    <td>2024-06-01</td>
-                    <td><span class="badge badge-info">Submitted</span></td>
-                    <td><a href="report-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</a></td>
-                  </tr>
-                  <tr>
-                    <td><a href="report-details.html">#RPT-018</a></td>
-                    <td>TikTok</td>
-                    <td>Harassment</td>
-                    <td>2024-05-25</td>
-                    <td><span class="badge badge-danger">Dismissed</span></td>
-                    <td><a href="report-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</a></td>
-                  </tr>
-                  <tr>
-                    <td><a href="report-details.html">#RPT-015</a></td>
-                    <td>Twitter/X</td>
-                    <td>Violence</td>
-                    <td>2024-05-18</td>
-                    <td><span class="badge badge-success">Resolved</span></td>
-                    <td><a href="report-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</a></td>
-                  </tr>
-                </tbody>
+                <tbody id="reports-tbody"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Pagination Placeholder -->
-          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
-            <button class="btn btn-outline" disabled>Previous</button>
-            <button class="btn btn-outline" style="background:var(--color-primary);color:#fff;">1</button>
-            <button class="btn btn-outline">2</button>
-            <button class="btn btn-outline">3</button>
-            <button class="btn btn-outline">Next</button>
+          <!-- Empty state -->
+          <div id="reports-empty" style="display:none;" class="empty-state">
+            <i data-lucide="file-text" style="width:40px; height:40px; color:var(--color-text-muted);"></i>
+            <p>You haven't submitted any reports yet.</p>
+            <a href="submit-report.html" class="btn btn-accent">Submit your first report</a>
+          </div>
+
+          <!-- Pagination -->
+          <div id="pagination" style="display:flex; justify-content:center; align-items:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+            <button class="btn btn-outline" id="prev-page">Previous</button>
+            <span id="page-info" style="font-size:var(--font-size-sm); color:var(--color-text-secondary);">Page 1 of 1</span>
+            <button class="btn btn-outline" id="next-page">Next</button>
           </div>
         </div>
 
@@ -213,6 +204,208 @@
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
     });
+  </script>
+
+  <script type="module">
+    import { fetchMyReports, fetchCategories } from '../../public/js/reports.js';
+
+    const STATUS_LABELS = {
+      submitted: 'Submitted',
+      pending_review: 'Pending Review',
+      under_review: 'Under Review',
+      needs_evidence: 'Needs Evidence',
+      awaiting_moderator: 'Awaiting Moderator',
+      resolved: 'Resolved',
+      rejected: 'Rejected',
+      appealed: 'Appealed'
+    };
+    const STATUS_CLASSES = {
+      submitted: 'status-submitted',
+      pending_review: 'status-pending-review',
+      under_review: 'status-under-review',
+      needs_evidence: 'status-needs-evidence',
+      awaiting_moderator: 'status-awaiting-moderator',
+      resolved: 'status-resolved',
+      rejected: 'status-rejected',
+      appealed: 'status-appealed'
+    };
+    const PAGE_SIZE = 10;
+
+    const tbody = document.getElementById('reports-tbody');
+    const tableWrapper = document.getElementById('reports-table-wrapper');
+    const emptyState = document.getElementById('reports-empty');
+    const errorState = document.getElementById('reports-error');
+    const errorMessage = document.getElementById('reports-error-message');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+    const filterStatus = document.getElementById('filter-status');
+    const filterCategory = document.getElementById('filter-category');
+    const filterRange = document.getElementById('filter-range');
+    const filterFrom = document.getElementById('filter-from');
+    const filterTo = document.getElementById('filter-to');
+    const customDates = document.getElementById('custom-dates');
+
+    let currentPage = 1;
+    let totalPages = 1;
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleDateString(undefined, {
+          year: 'numeric', month: 'short', day: 'numeric'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function showState(state) {
+      tableWrapper.style.display = state === 'table' ? '' : 'none';
+      emptyState.style.display = state === 'empty' ? '' : 'none';
+      errorState.style.display = state === 'error' ? '' : 'none';
+    }
+
+    function renderSkeleton() {
+      tbody.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const tr = document.createElement('tr');
+        for (let c = 0; c < 6; c++) {
+          const td = document.createElement('td');
+          td.innerHTML = '<div class="skeleton" style="height:16px; width:80%;"></div>';
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      showState('table');
+    }
+
+    function currentFilters() {
+      const filters = { page: currentPage, limit: PAGE_SIZE, status: filterStatus.value };
+      if (filterCategory.value) filters.category_id = filterCategory.value;
+
+      if (filterRange.value === 'custom') {
+        if (filterFrom.value) filters.date_from = filterFrom.value;
+        if (filterTo.value) filters.date_to = filterTo.value;
+      } else if (filterRange.value) {
+        const days = parseInt(filterRange.value, 10);
+        const from = new Date(Date.now() - days * 86400000);
+        filters.date_from = from.toISOString().slice(0, 10);
+      }
+      return filters;
+    }
+
+    async function loadReports() {
+      renderSkeleton();
+      try {
+        const data = await fetchMyReports(currentFilters());
+        totalPages = Math.max(1, Math.ceil((data.total || 0) / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const reports = data.reports || [];
+
+        if (reports.length === 0) {
+          showState('empty');
+          updatePagination();
+          return;
+        }
+
+        tbody.innerHTML = '';
+        reports.forEach((report) => {
+          const tr = document.createElement('tr');
+
+          const refCell = document.createElement('td');
+          const refLink = document.createElement('a');
+          refLink.href = `report-details.html?id=${encodeURIComponent(report.id)}`;
+          refLink.textContent = report.reference_number;
+          refLink.style.color = 'var(--color-accent)';
+          refCell.appendChild(refLink);
+
+          const catCell = document.createElement('td');
+          catCell.textContent = (report.report_categories && report.report_categories.name) || '—';
+
+          const urlCell = document.createElement('td');
+          const url = report.content_url || '';
+          urlCell.textContent = url.length > 50 ? url.slice(0, 50) + '…' : url;
+          urlCell.title = url;
+
+          const statusCell = document.createElement('td');
+          const badge = document.createElement('span');
+          badge.className = `badge ${STATUS_CLASSES[report.status] || 'status-submitted'}`;
+          badge.textContent = STATUS_LABELS[report.status] || report.status;
+          statusCell.appendChild(badge);
+
+          const createdCell = document.createElement('td');
+          createdCell.textContent = formatDate(report.created_at);
+
+          const updatedCell = document.createElement('td');
+          updatedCell.textContent = formatDate(report.updated_at);
+
+          tr.append(refCell, catCell, urlCell, statusCell, createdCell, updatedCell);
+          tbody.appendChild(tr);
+        });
+
+        showState('table');
+        updatePagination(data.total);
+      } catch (err) {
+        errorMessage.textContent = err.message || 'Failed to load reports.';
+        showState('error');
+      }
+    }
+
+    function updatePagination(total) {
+      pageInfo.textContent = `Page ${currentPage} of ${totalPages}` + (total !== undefined ? ` (${total} reports)` : '');
+      prevBtn.disabled = currentPage <= 1;
+      nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) { currentPage--; loadReports(); }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < totalPages) { currentPage++; loadReports(); }
+    });
+
+    [filterStatus, filterCategory].forEach((el) =>
+      el.addEventListener('change', () => { currentPage = 1; loadReports(); })
+    );
+    [filterRange].forEach((el) =>
+      el.addEventListener('change', () => {
+        customDates.style.display = filterRange.value === 'custom' ? 'flex' : 'none';
+        currentPage = 1;
+        loadReports();
+      })
+    );
+    [filterFrom, filterTo].forEach((el) =>
+      el.addEventListener('change', () => { currentPage = 1; loadReports(); })
+    );
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      filterStatus.value = '';
+      filterCategory.value = '';
+      filterRange.value = '';
+      filterFrom.value = '';
+      filterTo.value = '';
+      customDates.style.display = 'none';
+      currentPage = 1;
+      loadReports();
+    });
+    document.getElementById('retry-reports').addEventListener('click', loadReports);
+
+    async function loadCategories() {
+      try {
+        const categories = await fetchCategories();
+        categories.forEach((cat) => {
+          const option = document.createElement('option');
+          option.value = cat.id;
+          option.textContent = cat.name;
+          filterCategory.appendChild(option);
+        });
+      } catch (e) {
+        // Category filter stays at "All Categories" — the list still loads
+      }
+    }
+
+    loadCategories();
+    loadReports();
   </script>
   <script>lucide.createIcons();</script>
 </body>

@@ -60,28 +60,21 @@
             <span class="breadcrumb-sep">/</span>
             <span class="breadcrumb-item"><a href="my-reports.html">My Reports</a></span>
             <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">#RPT-024</span><!-- DEMO DATA -->
+            <span class="breadcrumb-current" id="breadcrumb-current">Report</span>
           </nav>
         </div>
         <div class="header-actions">
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+              <span class="notif-badge">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Report #RPT-001 updated</div>
-                  <div class="notif-item-body">Your report has moved to Under Review.</div>
-                  <div class="notif-item-time">2 hours ago</div>
-                </div>
-              </div>
+              <div class="notif-list"></div>
               <div class="notif-dropdown-footer">
                 <a href="notifications.html">View all notifications</a>
               </div>
@@ -89,8 +82,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar">JD</div>
+              <span class="user-menu-name">Jane Doe</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -106,85 +99,76 @@
       <main class="dashboard-content">
 
         <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Report #RPT-024<!-- DEMO DATA --></h1>
-            <span class="badge badge-warning">Under Review</span><!-- DEMO DATA -->
+
+          <!-- Missing id / error state -->
+          <div id="details-error" style="display:none;" class="empty-state">
+            <i data-lucide="alert-triangle" style="width:40px; height:40px; color:var(--color-danger);"></i>
+            <p id="details-error-message">Report not found.</p>
+            <a href="my-reports.html" class="btn btn-outline"><i data-lucide="arrow-left"></i> Back to My Reports</a>
           </div>
 
-          <!-- Report Info Card -->
-          <div class="card" style="margin-bottom:var(--spacing-xl);">
-            <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Report Details</h2>
-            <!-- DEMO DATA -->
-            <dl style="display:grid; grid-template-columns:160px 1fr; gap:var(--spacing-sm) var(--spacing-lg);">
-              <dt style="font-weight:600; color:var(--color-text-secondary);">Report ID</dt>
-              <dd>#RPT-024</dd>
-              <dt style="font-weight:600; color:var(--color-text-secondary);">Platform</dt>
-              <dd>Twitter/X</dd>
-              <dt style="font-weight:600; color:var(--color-text-secondary);">Content Type</dt>
-              <dd>Post</dd>
-              <dt style="font-weight:600; color:var(--color-text-secondary);">Category</dt>
-              <dd>Hate Speech</dd>
-              <dt style="font-weight:600; color:var(--color-text-secondary);">Submitted</dt>
-              <dd>June 10, 2024</dd>
-              <dt style="font-weight:600; color:var(--color-text-secondary);">Content URL</dt>
-              <dd><a href="#" style="color:var(--color-accent);">https://twitter.com/example/status/123456789</a></dd>
-              <dt style="font-weight:600; color:var(--color-text-secondary);">Description</dt>
-              <dd>The post contains language that targets a protected group and violates platform community guidelines regarding hate speech.</dd>
-            </dl>
+          <!-- Loading skeleton -->
+          <div id="details-skeleton">
+            <div class="skeleton" style="height:32px; width:280px; margin-bottom:var(--spacing-lg);"></div>
+            <div class="skeleton" style="height:180px; margin-bottom:var(--spacing-lg); border-radius:var(--radius-md);"></div>
+            <div class="skeleton" style="height:120px; border-radius:var(--radius-md);"></div>
           </div>
 
-          <!-- Timeline -->
-          <div class="card" style="margin-bottom:var(--spacing-xl);">
-            <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Timeline of Events</h2>
-            <!-- DEMO DATA -->
-            <div style="display:flex; flex-direction:column; gap:var(--spacing-md);">
-              <div style="display:flex; gap:var(--spacing-md); align-items:flex-start;">
-                <div style="width:36px; height:36px; border-radius:50%; background:var(--color-success); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                  <i data-lucide="check"></i>
-                </div>
-                <div>
-                  <div style="font-weight:600;">Report Submitted</div>
-                  <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">June 10, 2024 at 14:32 UTC</div>
-                  <div style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-top:4px;">Your report was received and queued for review.</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:var(--spacing-md); align-items:flex-start;">
-                <div style="width:36px; height:36px; border-radius:50%; background:var(--color-warning); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                  <i data-lucide="clock"></i>
-                </div>
-                <div>
-                  <div style="font-weight:600;">Under Review</div>
-                  <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">June 11, 2024 at 09:15 UTC</div>
-                  <div style="color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-top:4px;">A community reviewer has picked up this report.</div>
-                </div>
-              </div>
-              <div style="display:flex; gap:var(--spacing-md); align-items:flex-start; opacity:0.4;">
-                <div style="width:36px; height:36px; border-radius:50%; background:var(--color-border); color:var(--color-text-muted); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                  <i data-lucide="gavel"></i>
-                </div>
-                <div>
-                  <div style="font-weight:600;">Decision</div>
-                  <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Pending</div>
-                </div>
+          <!-- Report -->
+          <div id="details-content" style="display:none;">
+
+            <div class="dashboard-section-header">
+              <h1 class="dashboard-section-title" id="report-reference">Report</h1>
+              <span class="badge" id="report-status-badge"></span>
+            </div>
+
+            <!-- Details -->
+            <div class="card" style="margin-bottom:var(--spacing-xl);">
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Report Details</h2>
+              <dl id="report-details-grid" style="display:grid; grid-template-columns:160px 1fr; gap:var(--spacing-sm) var(--spacing-lg);"></dl>
+            </div>
+
+            <!-- Description / additional info -->
+            <div class="card" style="margin-bottom:var(--spacing-xl);">
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Description</h2>
+              <p id="report-description" style="white-space:pre-wrap; color:var(--color-text-secondary);"></p>
+              <div id="additional-info-block" style="display:none; margin-top:var(--spacing-lg);">
+                <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-sm);">Additional Information</h2>
+                <p id="report-additional-info" style="white-space:pre-wrap; color:var(--color-text-secondary);"></p>
               </div>
             </div>
+
+            <!-- Evidence -->
+            <div class="card" style="margin-bottom:var(--spacing-xl);">
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Evidence</h2>
+              <div id="evidence-list" style="display:flex; flex-direction:column; gap:var(--spacing-sm);"></div>
+              <p id="evidence-empty" style="color:var(--color-text-muted);">No evidence attached to this report.</p>
+            </div>
+
+            <!-- Status history timeline -->
+            <div class="card" style="margin-bottom:var(--spacing-xl);">
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Status History</h2>
+              <div id="history-list" style="display:flex; flex-direction:column; gap:var(--spacing-md);"></div>
+              <p id="history-empty" style="color:var(--color-text-muted);">No status changes recorded yet.</p>
+            </div>
+
+            <!-- Actions -->
+            <div style="display:flex; gap:var(--spacing-md); flex-wrap:wrap;" id="report-actions">
+              <button type="button" class="btn btn-accent" id="upload-evidence-btn" style="display:none;">
+                <i data-lucide="upload"></i> Upload Evidence
+              </button>
+              <input type="file" id="upload-evidence-input" multiple
+                accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.mp4" style="display:none;">
+              <a href="appeals.html" class="btn btn-outline" id="file-appeal-btn" style="display:none;">
+                <i data-lucide="alert-circle"></i> File Appeal
+              </a>
+              <a href="my-reports.html" class="btn btn-outline">
+                <i data-lucide="arrow-left"></i> Back to My Reports
+              </a>
+            </div>
+            <p id="upload-evidence-note" style="margin-top:var(--spacing-md); font-size:var(--font-size-sm);"></p>
           </div>
 
-          <!-- Reviewer Notes -->
-          <div class="card" style="margin-bottom:var(--spacing-xl);">
-            <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Reviewer Notes</h2>
-            <!-- DEMO DATA -->
-          </div>
-
-          <!-- Appeal Option -->
-          <div style="display:flex; gap:var(--spacing-md);">
-            <a href="appeals.html" class="btn btn-outline">
-              <i data-lucide="alert-circle"></i> File an Appeal
-            </a>
-            <a href="my-reports.html" class="btn btn-outline">
-              <i data-lucide="arrow-left"></i> Back to My Reports
-            </a>
-          </div>
         </div>
 
       </main>
@@ -201,6 +185,286 @@
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
     });
+  </script>
+
+  <script type="module">
+    import { fetchReportById, uploadEvidence } from '../../public/js/reports.js';
+
+    const STATUS_LABELS = {
+      submitted: 'Submitted',
+      pending_review: 'Pending Review',
+      under_review: 'Under Review',
+      needs_evidence: 'Needs Evidence',
+      awaiting_moderator: 'Awaiting Moderator',
+      resolved: 'Resolved',
+      rejected: 'Rejected',
+      appealed: 'Appealed'
+    };
+    const STATUS_CLASSES = {
+      submitted: 'status-submitted',
+      pending_review: 'status-pending-review',
+      under_review: 'status-under-review',
+      needs_evidence: 'status-needs-evidence',
+      awaiting_moderator: 'status-awaiting-moderator',
+      resolved: 'status-resolved',
+      rejected: 'status-rejected',
+      appealed: 'status-appealed'
+    };
+    const CONTENT_TYPE_LABELS = {
+      url: 'URL', account: 'Account', post: 'Post', other: 'Other'
+    };
+    const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'mp4'];
+    const MAX_FILES = 5;
+    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+
+    const reportId = new URLSearchParams(window.location.search).get('id');
+
+    function showState(state) {
+      document.getElementById('details-error').style.display = state === 'error' ? '' : 'none';
+      document.getElementById('details-skeleton').style.display = state === 'loading' ? '' : 'none';
+      document.getElementById('details-content').style.display = state === 'content' ? '' : 'none';
+    }
+
+    function showError(message) {
+      document.getElementById('details-error-message').textContent = message;
+      showState('error');
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleString(undefined, {
+          year: 'numeric', month: 'long', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function humanSize(bytes) {
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function detailRow(label, value) {
+      const dt = document.createElement('dt');
+      dt.style.cssText = 'font-weight:600; color:var(--color-text-secondary);';
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      if (typeof value === 'string') {
+        dd.textContent = value || '—';
+      } else {
+        dd.appendChild(value);
+      }
+      return [dt, dd];
+    }
+
+    function renderDetails(report) {
+      const grid = document.getElementById('report-details-grid');
+      grid.innerHTML = '';
+
+      const urlLink = document.createElement('a');
+      urlLink.href = report.content_url || '#';
+      urlLink.textContent = report.content_url || '—';
+      urlLink.target = '_blank';
+      urlLink.rel = 'noopener noreferrer';
+      urlLink.style.color = 'var(--color-accent)';
+      urlLink.style.wordBreak = 'break-all';
+
+      const rows = [
+        ['Reference', report.reference_number],
+        ['Content Type', CONTENT_TYPE_LABELS[report.content_type] || report.content_type],
+        ['Content URL', urlLink],
+        ['Platform', report.platform || '—'],
+        ['Category', (report.report_categories && report.report_categories.name) || '—'],
+        ['Submitted', formatDateTime(report.created_at)],
+        ['Last Updated', formatDateTime(report.updated_at)]
+      ];
+      if (report.resolution) rows.push(['Resolution', report.resolution]);
+
+      rows.forEach(([label, value]) => grid.append(...detailRow(label, value)));
+    }
+
+    function renderEvidence(evidence) {
+      const list = document.getElementById('evidence-list');
+      list.innerHTML = '';
+      const empty = document.getElementById('evidence-empty');
+      if (!evidence || evidence.length === 0) {
+        empty.style.display = '';
+        return;
+      }
+      empty.style.display = 'none';
+      evidence.forEach((file) => {
+        const item = document.createElement('div');
+        item.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:var(--spacing-sm); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-sm) var(--spacing-md);';
+
+        const left = document.createElement('div');
+        const name = document.createElement('div');
+        name.style.fontWeight = '600';
+        name.textContent = file.file_name;
+        const meta = document.createElement('div');
+        meta.style.cssText = 'color:var(--color-text-muted); font-size:var(--font-size-sm);';
+        meta.textContent = `${file.file_type || 'unknown'} • ${humanSize(file.file_size || 0)}`;
+        left.append(name, meta);
+
+        const right = document.createElement('div');
+        if (file.storage_url) {
+          const link = document.createElement('a');
+          link.href = file.storage_url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'btn btn-outline';
+          link.style.cssText = 'font-size:var(--font-size-sm); padding:4px 10px;';
+          link.textContent = 'Download';
+          right.appendChild(link);
+        }
+
+        item.append(left, right);
+        list.appendChild(item);
+      });
+    }
+
+    function renderHistory(history, report) {
+      const list = document.getElementById('history-list');
+      list.innerHTML = '';
+      const empty = document.getElementById('history-empty');
+      if (!history || history.length === 0) {
+        empty.style.display = '';
+        return;
+      }
+      empty.style.display = 'none';
+      history.forEach((entry) => {
+        const item = document.createElement('div');
+        item.style.cssText = 'display:flex; gap:var(--spacing-md); align-items:flex-start;';
+
+        const dot = document.createElement('div');
+        dot.style.cssText = 'width:36px; height:36px; border-radius:50%; background:var(--color-primary); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;';
+        const icon = document.createElement('i');
+        icon.setAttribute('data-lucide', 'history');
+        dot.appendChild(icon);
+
+        const body = document.createElement('div');
+        const transition = document.createElement('div');
+        transition.style.fontWeight = '600';
+        const from = entry.previous_status
+          ? (STATUS_LABELS[entry.previous_status] || entry.previous_status)
+          : 'Created';
+        const to = STATUS_LABELS[entry.new_status] || entry.new_status;
+        transition.textContent = `${from} → ${to}`;
+        const time = document.createElement('div');
+        time.style.cssText = 'color:var(--color-text-muted); font-size:var(--font-size-sm);';
+        time.textContent = formatDateTime(entry.created_at);
+        body.append(transition, time);
+        if (entry.note) {
+          const note = document.createElement('div');
+          note.style.cssText = 'color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-top:4px;';
+          note.textContent = entry.note;
+          body.appendChild(note);
+        }
+        const changedBy = document.createElement('div');
+        changedBy.style.cssText = 'color:var(--color-text-muted); font-size:var(--font-size-sm); margin-top:4px;';
+        changedBy.textContent = (entry.changed_by === report.reporter_id)
+          ? 'Changed by you'
+          : 'Changed by moderation team';
+        body.appendChild(changedBy);
+
+        item.append(dot, body);
+        list.appendChild(item);
+      });
+    }
+
+    function renderActions(report) {
+      const uploadBtn = document.getElementById('upload-evidence-btn');
+      const appealBtn = document.getElementById('file-appeal-btn');
+
+      if (report.status === 'needs_evidence') uploadBtn.style.display = '';
+      if (report.status === 'resolved' || report.status === 'rejected') appealBtn.style.display = '';
+    }
+
+    async function loadReport() {
+      if (!reportId) {
+        showError('No report ID provided. Open this page from My Reports.');
+        return;
+      }
+      showState('loading');
+      try {
+        const { report, evidence, history } = await fetchReportById(reportId);
+        document.getElementById('report-reference').textContent = report.reference_number;
+        document.getElementById('breadcrumb-current').textContent = report.reference_number;
+        const badge = document.getElementById('report-status-badge');
+        badge.className = `badge ${STATUS_CLASSES[report.status] || 'status-submitted'}`;
+        badge.textContent = STATUS_LABELS[report.status] || report.status;
+
+        document.getElementById('report-description').textContent = report.description || '—';
+        if (report.additional_info) {
+          document.getElementById('additional-info-block').style.display = '';
+          document.getElementById('report-additional-info').textContent = report.additional_info;
+        }
+
+        renderDetails(report);
+        renderEvidence(evidence);
+        renderHistory(history, report);
+        renderActions(report);
+        showState('content');
+        lucide.createIcons();
+      } catch (err) {
+        if (err.status === 404) {
+          showError('Report not found.');
+        } else if (err.status === 403) {
+          showError('You do not have access to this report.');
+        } else {
+          showError(err.message || 'Failed to load the report.');
+        }
+      }
+    }
+
+    /* ── Upload evidence action (needs_evidence only) ── */
+    const uploadBtn = document.getElementById('upload-evidence-btn');
+    const uploadInput = document.getElementById('upload-evidence-input');
+    const uploadNote = document.getElementById('upload-evidence-note');
+
+    uploadBtn.addEventListener('click', () => uploadInput.click());
+    uploadInput.addEventListener('change', async () => {
+      const files = Array.from(uploadInput.files);
+      uploadInput.value = '';
+      if (files.length === 0) return;
+
+      const accepted = [];
+      const errors = [];
+      for (const file of files.slice(0, MAX_FILES)) {
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (!ALLOWED_EXTENSIONS.includes(ext)) { errors.push(`${file.name}: unsupported type`); continue; }
+        if (file.size > MAX_FILE_SIZE) { errors.push(`${file.name}: larger than 10 MB`); continue; }
+        accepted.push(file);
+      }
+
+      if (accepted.length === 0) {
+        uploadNote.textContent = errors.join(' • ') || 'No valid files selected.';
+        uploadNote.style.color = 'var(--color-danger)';
+        return;
+      }
+
+      uploadBtn.disabled = true;
+      uploadNote.textContent = 'Uploading evidence…';
+      uploadNote.style.color = 'var(--color-text-secondary)';
+      try {
+        await uploadEvidence(reportId, accepted);
+        uploadNote.textContent = 'Evidence uploaded successfully.';
+        uploadNote.style.color = 'var(--color-success)';
+        await loadReport();
+      } catch (err) {
+        uploadNote.textContent = (errors.length ? errors.join(' • ') + ' — ' : '') + (err.message || 'Evidence upload failed.');
+        uploadNote.style.color = 'var(--color-danger)';
+      }
+      uploadBtn.disabled = false;
+    });
+
+    if (reportId) {
+      loadReport();
+    } else {
+      showError('No report ID provided. Open this page from My Reports.');
+    }
   </script>
   <script>lucide.createIcons();</script>
 </body>
