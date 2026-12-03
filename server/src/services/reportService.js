@@ -71,10 +71,13 @@ const assertNotDuplicate = async (reporterId, normalizedUrl) => {
     .limit(1);
 
   if (data && data.length > 0) {
-    const err = conflict('You have already reported this URL');
-    err.code = 'DUPLICATE_REPORT';
-    err.details = { existingReference: data[0].reference_number, reportId: data[0].id };
-    throw err;
+    const { AppError } = require('../utils/errors');
+    throw new AppError(
+      'You have already reported this URL',
+      409,
+      'DUPLICATE_REPORT',
+      { existingReference: data[0].reference_number, reportId: data[0].id }
+    );
   }
 };
 
