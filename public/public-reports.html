@@ -89,146 +89,44 @@
     <div class="container">
       <p style="max-width: 720px; margin: 0 auto var(--spacing-xl); text-align: center; font-size: var(--font-size-lg); color: var(--color-text-secondary);">This transparency log contains all published moderation decisions. Personally identifying information about submitters is redacted before publication. Each record links to the version of the community guidelines that was current when the decision was made.</p>
 
-      <!-- DEMO DATA: replace ALL data below with API call in Phase 3 -->
+      <!-- RESULTS SUMMARY -->
+      <p class="results-summary" id="results-summary"></p>
 
-      <!-- FILTER BAR -->
-      <div class="filter-panel">
-        <div class="filter-bar">
-          <input type="text" class="form-input" placeholder="Search by ID, platform, or category…" aria-label="Search records" style="flex: 1; min-width: 200px;">
-          <select class="form-select" aria-label="Filter by platform">
-            <option value="">All Platforms</option>
-            <option value="twitter">Twitter / X</option>
-            <option value="facebook">Facebook</option>
-            <option value="youtube">YouTube</option>
-            <option value="tiktok">TikTok</option>
-            <option value="reddit">Reddit</option>
-            <option value="other">Other</option>
-          </select>
-          <select class="form-select" aria-label="Filter by status">
-            <option value="">All Statuses</option>
-            <option value="removed">Removed</option>
-            <option value="kept">Kept</option>
-            <option value="labelled">Labelled</option>
-            <option value="appealed">Decision Appealed</option>
-            <option value="overturned">Decision Overturned</option>
-          </select>
-          <select class="form-select" aria-label="Filter by date range">
-            <option value="">All Time</option>
-            <option value="7d">Last 7 Days</option>
-            <option value="30d">Last 30 Days</option>
-            <option value="90d">Last 90 Days</option>
-            <option value="1y">Last Year</option>
-          </select>
-          <button class="btn btn-primary btn-sm">
-            <i data-lucide="search" width="14" height="14"></i>
-            Search
-          </button>
-        </div>
+      <!-- Error state -->
+      <div id="reports-error" style="display:none; margin-bottom:var(--spacing-lg);" class="alert alert-danger" role="alert">
+        <i data-lucide="alert-triangle" style="width:18px; height:18px;"></i>
+        <span id="reports-error-message">Failed to load reports.</span>
       </div>
 
-      <!-- RESULTS SUMMARY -->
-      <!-- DEMO DATA: replace with API call in Phase 3 -->
-      <p class="results-summary">Showing 8 of 10,247 records &mdash; <span class="demo-label">demo data only</span></p>
-
       <!-- RESULTS TABLE -->
-      <!-- DEMO DATA: replace with API call in Phase 3 -->
-      <div class="table-wrapper">
+      <div class="table-wrapper" id="table-wrapper">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Report ID</th>
-              <th>Platform</th>
+              <th>Reference Number</th>
               <th>Category</th>
-              <th>Submitted</th>
-              <th>Status</th>
-              <th>Decision</th>
+              <th>Content Type</th>
+              <th>Resolution</th>
+              <th>Date Resolved</th>
             </tr>
           </thead>
-          <tbody id="reports-body">
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00841</code></td>
-              <td>Twitter / X</td>
-              <td><span class="badge badge-danger">Hate Speech</span></td>
-              <td>12 Jan 2025</td>
-              <td><span class="badge badge-danger">Removed</span></td>
-              <td>Content violated hate speech guidelines — targeted racial slurs directed at a named individual.</td>
-            </tr>
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00839</code></td>
-              <td>Facebook</td>
-              <td><span class="badge badge-warning">Misinformation</span></td>
-              <td>11 Jan 2025</td>
-              <td><span class="badge badge-info">Labelled</span></td>
-              <td>Post contains unverified health claims. Content labelled with a context warning; not removed.</td>
-            </tr>
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00835</code></td>
-              <td>YouTube</td>
-              <td><span class="badge badge-warning">Misinformation</span></td>
-              <td>10 Jan 2025</td>
-              <td><span class="badge badge-success">Kept</span></td>
-              <td>Claim assessed against available sources — reviewers reached consensus that content does not meet misinformation threshold.</td>
-            </tr>
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00831</code></td>
-              <td>TikTok</td>
-              <td><span class="badge badge-danger">Harassment</span></td>
-              <td>9 Jan 2025</td>
-              <td><span class="badge badge-danger">Removed</span></td>
-              <td>Series of videos constituting targeted harassment campaign against a private individual. All removed.</td>
-            </tr>
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00828</code></td>
-              <td>Reddit</td>
-              <td><span class="badge badge-neutral">Spam</span></td>
-              <td>8 Jan 2025</td>
-              <td><span class="badge badge-danger">Removed</span></td>
-              <td>Coordinated cross-posting campaign from automated accounts promoting a commercial service.</td>
-            </tr>
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00822</code></td>
-              <td>Twitter / X</td>
-              <td><span class="badge badge-danger">Hate Speech</span></td>
-              <td>7 Jan 2025</td>
-              <td><span class="badge badge-warning">Appealed</span></td>
-              <td>Original decision: Removed. Appeal filed 10 Jan 2025 — appeal outcome pending.</td>
-            </tr>
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00817</code></td>
-              <td>Facebook</td>
-              <td><span class="badge badge-warning">Misinformation</span></td>
-              <td>6 Jan 2025</td>
-              <td><span class="badge badge-success">Kept</span></td>
-              <td>Satirical article clearly labelled as parody. Does not meet misinformation criteria under guideline v1.0.</td>
-            </tr>
-            <!-- DEMO DATA: replace with API call in Phase 3 -->
-            <tr>
-              <td><code>RPT-00810</code></td>
-              <td>YouTube</td>
-              <td><span class="badge badge-danger">Harassment</span></td>
-              <td>5 Jan 2025</td>
-              <td><span class="badge badge-info">Overturned</span></td>
-              <td>Original decision overturned on appeal. Content assessed as legitimate criticism of a public figure, not targeted harassment.</td>
-            </tr>
-          </tbody>
+          <tbody id="reports-body"></tbody>
         </table>
       </div>
 
+      <!-- Empty state -->
+      <div id="reports-empty" style="display:none; margin:var(--spacing-xl) 0; text-align:center; color:var(--color-text-muted);">
+        <i data-lucide="file-text" style="width:40px; height:40px;"></i>
+        <p style="font-size:var(--font-size-lg); margin-top:var(--spacing-sm);">No resolved reports yet.</p>
+      </div>
+
       <!-- PAGINATION -->
-      <!-- DEMO DATA: replace with API call in Phase 3 -->
-      <div class="pagination" style="margin-top: var(--spacing-lg);">
-        <button class="btn btn-outline btn-sm" disabled style="color: var(--color-text-muted); border-color: var(--color-border);">
+      <div class="pagination" style="margin-top: var(--spacing-lg);" id="pagination">
+        <button class="btn btn-outline btn-sm" id="prev-page" disabled style="color: var(--color-text-muted); border-color: var(--color-border);">
           <i data-lucide="chevron-left" width="14" height="14"></i> Previous
         </button>
-        <span class="page-info">Page 1 of 1,281</span>
-        <button class="btn btn-outline btn-sm" style="color: var(--color-primary); border-color: var(--color-border);">
+        <span class="page-info" id="page-info">Page 1 of 1</span>
+        <button class="btn btn-outline btn-sm" id="next-page" disabled style="color: var(--color-primary); border-color: var(--color-border);">
           Next <i data-lucide="chevron-right" width="14" height="14"></i>
         </button>
       </div>
@@ -275,6 +173,155 @@
   </footer>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module">
+    const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const API_BASE = isDev ? 'http://localhost:3000' : 'https://contentmoderation-api.onrender.com';
+
+    function toTitleCase(str) {
+      if (!str) return '—';
+      return str.replace(/_/g, ' ').replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch {
+        return iso;
+      }
+    }
+
+    const tbody = document.getElementById('reports-body');
+    const tableWrapper = document.getElementById('table-wrapper');
+    const emptyState = document.getElementById('reports-empty');
+    const errorEl = document.getElementById('reports-error');
+    const errorMsg = document.getElementById('reports-error-message');
+    const resultsSummary = document.getElementById('results-summary');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+
+    const PAGE_LIMIT = 20;
+    let currentPage = 1;
+    let totalCount = 0;
+
+    function showState(state) {
+      tableWrapper.style.display = state === 'table' ? '' : 'none';
+      emptyState.style.display = state === 'empty' ? '' : 'none';
+      errorEl.style.display = state === 'error' ? '' : 'none';
+    }
+
+    function renderSkeleton() {
+      tbody.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const tr = document.createElement('tr');
+        for (let c = 0; c < 5; c++) {
+          const td = document.createElement('td');
+          td.innerHTML = '<div class="skeleton" style="height:16px; width:80%; border-radius:4px; background:var(--color-border);"></div>';
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      showState('table');
+    }
+
+    async function fetchPublicReports() {
+      renderSkeleton();
+      resultsSummary.textContent = '';
+
+      const params = new URLSearchParams();
+      params.set('status', 'resolved');
+      params.set('page', currentPage);
+      params.set('limit', PAGE_LIMIT);
+
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/reports?${params.toString()}`);
+        const body = await res.json().catch(() => null);
+
+        if (!res.ok) {
+          throw new Error((body && body.message) || `Request failed (${res.status})`);
+        }
+
+        let reports = [];
+        let total = 0;
+        if (body && body.data) {
+          if (Array.isArray(body.data)) {
+            reports = body.data;
+            total = reports.length;
+          } else {
+            reports = body.data.reports || [];
+            total = body.data.total || reports.length;
+          }
+        }
+
+        totalCount = total;
+
+        if (reports.length === 0) {
+          showState('empty');
+          updatePagination();
+          lucide.createIcons();
+          return;
+        }
+
+        tbody.innerHTML = '';
+        reports.forEach(report => {
+          const tr = document.createElement('tr');
+
+          const refCell = document.createElement('td');
+          const refCode = document.createElement('code');
+          refCode.textContent = report.reference_number || '—';
+          refCell.appendChild(refCode);
+
+          const catCell = document.createElement('td');
+          catCell.textContent = toTitleCase(report.category || (report.report_categories && report.report_categories.name));
+
+          const typeCell = document.createElement('td');
+          typeCell.textContent = toTitleCase(report.content_type);
+
+          const resCell = document.createElement('td');
+          resCell.textContent = report.resolution || report.resolution_notes || 'Resolved';
+          resCell.style.maxWidth = '300px';
+          resCell.style.overflow = 'hidden';
+          resCell.style.textOverflow = 'ellipsis';
+          resCell.style.whiteSpace = 'nowrap';
+          resCell.title = report.resolution || report.resolution_notes || '';
+
+          const dateCell = document.createElement('td');
+          dateCell.textContent = formatDate(report.resolved_at || report.updated_at || report.created_at);
+
+          tr.append(refCell, catCell, typeCell, resCell, dateCell);
+          tbody.appendChild(tr);
+        });
+
+        showState('table');
+        updatePagination();
+        const start = (currentPage - 1) * PAGE_LIMIT + 1;
+        const end = Math.min(currentPage * PAGE_LIMIT, totalCount);
+        resultsSummary.textContent = `Showing ${start}–${end} of ${totalCount} records`;
+        lucide.createIcons();
+      } catch (err) {
+        errorMsg.textContent = err.message || 'Failed to load reports.';
+        showState('error');
+        lucide.createIcons();
+      }
+    }
+
+    function updatePagination() {
+      const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_LIMIT));
+      pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+      prevBtn.disabled = currentPage <= 1;
+      nextBtn.disabled = currentPage >= totalPages;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) { currentPage--; fetchPublicReports(); }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentPage * PAGE_LIMIT < totalCount) { currentPage++; fetchPublicReports(); }
+    });
+
+    document.addEventListener('DOMContentLoaded', fetchPublicReports);
+  </script>
   <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
 </body>
 </html>

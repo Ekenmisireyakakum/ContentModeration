@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Details | ContentModeration Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../public/styles/main.css">
+  <link rel="stylesheet" href="../../public/styles/dashboard.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: var(--spacing-sm) var(--spacing-lg);
+    }
+    .detail-grid dt {
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+    .detail-grid dd {
+      color: var(--color-text-primary);
+      word-break: break-word;
+    }
+    .timeline-item {
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: flex-start;
+    }
+    .timeline-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .evidence-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--spacing-sm);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: var(--spacing-sm) var(--spacing-md);
+    }
+    .two-col-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xl);
+    }
+    @media (max-width: 768px) {
+      .two-col-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="dashboard-body">
+  <script type="module">
+    import { checkAuth } from '../../public/js/auth.js';
+    checkAuth('admin');
+  </script>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="../../public/index.html" class="logo">
+          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        </a>
+        <div class="sidebar-role-label">Admin</div>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav-list">
+          <li><a href="admin-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="users.html" class="sidebar-nav-link"><i data-lucide="users"></i> Users</a></li>
+          <li><a href="reviewers.html" class="sidebar-nav-link"><i data-lucide="user-check"></i> Reviewers</a></li>
+          <li><a href="moderators.html" class="sidebar-nav-link"><i data-lucide="shield"></i> Moderators</a></li>
+          <li><a href="reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> Reports</a></li>
+          <li><a href="platforms.html" class="sidebar-nav-link"><i data-lucide="globe"></i> Platforms</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
+          <li><a href="audit-logs.html" class="sidebar-nav-link"><i data-lucide="activity"></i> Audit Logs</a></li>
+          <li><a href="system-settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> System Settings</a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="../../public/login.html" class="sidebar-nav-link">
+          <i data-lucide="log-out"></i> Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="dashboard-header-left">
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+            <i data-lucide="menu"></i>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-item"><a href="admin-dashboard.html">Home</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-item"><a href="reports.html">Reports</a></span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current" id="breadcrumb-current">Details</span>
+          </nav>
+        </div>
+        <div class="header-actions">
+          <div class="notification-bell">
+            <button class="notif-bell" aria-label="Notifications">
+              <i data-lucide="bell"></i>
+              <span class="notif-badge">0</span>
+            </button>
+            <div class="notif-dropdown" id="notif-dropdown">
+              <div class="notif-dropdown-header">
+                <h3>Notifications</h3>
+                <button class="notif-mark-read">Mark all read</button>
+              </div>
+              <div class="notif-list"></div>
+              <div class="notif-dropdown-footer">
+                <a href="#">View all notifications</a>
+              </div>
+            </div>
+          </div>
+          <div class="user-menu">
+            <button class="user-menu-btn" id="user-menu-btn">
+              <div class="user-avatar">SA</div>
+              <span class="user-menu-name">Admin</span>
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="user-dropdown" id="user-dropdown">
+              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <div class="user-dropdown-divider"></div>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="dashboard-section">
+
+          <!-- Back link -->
+          <div style="margin-bottom:var(--spacing-lg);">
+            <a href="reports.html" class="btn btn-outline" style="font-size:var(--font-size-sm);">
+              <i data-lucide="arrow-left"></i> Back to Reports
+            </a>
+          </div>
+
+          <!-- Error state -->
+          <div id="details-error" style="display:none;" class="empty-state">
+            <i data-lucide="alert-triangle" style="width:40px; height:40px; color:var(--color-danger);"></i>
+            <p id="details-error-message">Report not found.</p>
+            <a href="reports.html" class="btn btn-outline"><i data-lucide="arrow-left"></i> Back to Reports</a>
+          </div>
+
+          <!-- Loading skeleton -->
+          <div id="details-skeleton">
+            <div class="skeleton" style="height:36px; width:260px; margin-bottom:var(--spacing-lg); border-radius:var(--radius-md);"></div>
+            <div class="skeleton" style="height:200px; margin-bottom:var(--spacing-lg); border-radius:var(--radius-md);"></div>
+            <div class="skeleton" style="height:160px; border-radius:var(--radius-md);"></div>
+          </div>
+
+          <!-- Report content -->
+          <div id="details-content" style="display:none;">
+
+            <div class="dashboard-section-header" style="margin-bottom:var(--spacing-xl);">
+              <div>
+                <h1 class="dashboard-section-title" id="report-reference" style="font-size:1.6rem;">Report</h1>
+                <div style="display:flex; gap:var(--spacing-sm); margin-top:var(--spacing-sm); flex-wrap:wrap;">
+                  <span id="report-status-badge"></span>
+                  <span id="report-priority-badge"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Two-column card layout -->
+            <div class="two-col-layout" style="margin-bottom:var(--spacing-xl);">
+
+              <!-- Left: Report Info -->
+              <div class="card">
+                <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Report Info</h2>
+                <dl class="detail-grid" id="report-info-grid"></dl>
+              </div>
+
+              <!-- Right: Evidence & Timeline -->
+              <div>
+                <!-- Evidence -->
+                <div class="card" style="margin-bottom:var(--spacing-lg);">
+                  <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Evidence</h2>
+                  <div id="evidence-list" style="display:flex; flex-direction:column; gap:var(--spacing-sm);"></div>
+                  <p id="evidence-empty" style="color:var(--color-text-muted); display:none;">No evidence uploaded.</p>
+                </div>
+
+                <!-- Status History Timeline -->
+                <div class="card">
+                  <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Status History</h2>
+                  <div id="history-list" style="display:flex; flex-direction:column; gap:var(--spacing-md);"></div>
+                  <p id="history-empty" style="color:var(--color-text-muted); display:none;">No status history recorded.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Status Update Form -->
+            <div class="card">
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Update Status</h2>
+              <form id="status-update-form" style="display:flex; flex-direction:column; gap:var(--spacing-md); max-width:480px;">
+                <div class="form-group">
+                  <label class="form-label" for="new-status">New Status</label>
+                  <select class="form-select" id="new-status" required>
+                    <option value="">Select a status…</option>
+                    <option value="pending_review">Pending Review</option>
+                    <option value="under_review">Under Review</option>
+                    <option value="needs_evidence">Needs Evidence</option>
+                    <option value="awaiting_moderator">Awaiting Moderator</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="rejected">Rejected</option>
+                    <option value="appealed">Appealed</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="status-notes">Notes (optional)</label>
+                  <textarea class="form-input" id="status-notes" rows="3" placeholder="Add notes about this status change…" style="resize:vertical;"></textarea>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary" id="update-status-btn">Update Status</button>
+                </div>
+                <div id="status-update-error" style="display:none;" class="alert alert-danger" role="alert">
+                  <span id="status-update-error-message"></span>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../../public/js/main.js"></script>
+  <script type="module" src="../../public/js/notifications.js"></script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+      e.stopPropagation();
+      document.getElementById('user-dropdown').classList.toggle('open');
+    });
+    document.addEventListener('click', function() {
+      document.getElementById('user-dropdown').classList.remove('open');
+    });
+  </script>
+
+  <script type="module">
+    const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const API_BASE = isDev ? 'http://localhost:3000' : 'https://contentmoderation-api.onrender.com';
+
+    function getToken() {
+      try {
+        const session = JSON.parse(localStorage.getItem('cm_session'));
+        return (session && session.access_token) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function authHeaders() {
+      const token = getToken();
+      const h = { 'Content-Type': 'application/json' };
+      if (token) h['Authorization'] = `Bearer ${token}`;
+      return h;
+    }
+
+    const STATUS_LABELS = {
+      submitted: 'Submitted',
+      pending_review: 'Pending Review',
+      under_review: 'Under Review',
+      needs_evidence: 'Needs Evidence',
+      awaiting_moderator: 'Awaiting Moderator',
+      resolved: 'Resolved',
+      rejected: 'Rejected',
+      appealed: 'Appealed'
+    };
+
+    function statusBadgeHTML(status) {
+      const map = {
+        submitted: 'class="badge badge-info"',
+        pending_review: 'class="badge badge-warning"',
+        under_review: 'class="badge" style="background:#fff7ed;color:#c2410c"',
+        needs_evidence: 'class="badge badge-danger"',
+        awaiting_moderator: 'class="badge" style="background:#f5f3ff;color:#7c3aed"',
+        resolved: 'class="badge badge-success"',
+        rejected: 'class="badge badge-neutral"',
+        appealed: 'class="badge" style="background:#f0fdfa;color:#0d9488"'
+      };
+      const attrs = map[status] || 'class="badge badge-neutral"';
+      return `<span ${attrs}>${STATUS_LABELS[status] || status || '—'}</span>`;
+    }
+
+    function priorityBadgeHTML(priority) {
+      const map = {
+        critical: 'class="badge badge-danger"',
+        high: 'class="badge badge-warning"',
+        medium: 'class="badge badge-info"',
+        low: 'class="badge badge-neutral"'
+      };
+      if (!priority) return '';
+      const attrs = map[priority] || 'class="badge badge-neutral"';
+      const label = priority.charAt(0).toUpperCase() + priority.slice(1);
+      return `<span ${attrs}>${label}</span>`;
+    }
+
+    function toTitleCase(str) {
+      if (!str) return '—';
+      return str.replace(/_/g, ' ').replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleString(undefined, {
+          year: 'numeric', month: 'long', day: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+      } catch {
+        return iso;
+      }
+    }
+
+    function showState(state) {
+      document.getElementById('details-error').style.display = state === 'error' ? '' : 'none';
+      document.getElementById('details-skeleton').style.display = state === 'loading' ? '' : 'none';
+      document.getElementById('details-content').style.display = state === 'content' ? '' : 'none';
+    }
+
+    function showError(msg) {
+      document.getElementById('details-error-message').textContent = msg;
+      showState('error');
+    }
+
+    function appendDetailRow(grid, label, valueNode) {
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      if (typeof valueNode === 'string') {
+        dd.textContent = valueNode || '—';
+      } else {
+        dd.appendChild(valueNode);
+      }
+      grid.appendChild(dt);
+      grid.appendChild(dd);
+    }
+
+    function renderReportInfo(report) {
+      const grid = document.getElementById('report-info-grid');
+      grid.innerHTML = '';
+
+      const urlEl = document.createElement('a');
+      urlEl.href = report.content_url || '#';
+      urlEl.textContent = report.content_url || '—';
+      urlEl.target = '_blank';
+      urlEl.rel = 'noopener noreferrer';
+      urlEl.style.cssText = 'color:var(--color-accent); word-break:break-all;';
+
+      const rows = [
+        ['Reference', report.reference_number || '—'],
+        ['Content Type', toTitleCase(report.content_type)],
+        ['Reported URL', urlEl],
+        ['Platform', report.platform || '—'],
+        ['Category', toTitleCase(report.category || (report.report_categories && report.report_categories.name))],
+        ['Description', report.description || '—'],
+        ['Reporter Email', report.reporter_email || 'Anonymous'],
+        ['Date Submitted', formatDateTime(report.created_at)],
+        ['Date Updated', formatDateTime(report.updated_at)]
+      ];
+
+      if (report.additional_info) {
+        rows.splice(6, 0, ['Additional Info', report.additional_info]);
+      }
+
+      rows.forEach(([label, value]) => appendDetailRow(grid, label, value));
+    }
+
+    function renderEvidence(evidence) {
+      const list = document.getElementById('evidence-list');
+      const empty = document.getElementById('evidence-empty');
+      list.innerHTML = '';
+      if (!evidence || evidence.length === 0) {
+        empty.style.display = '';
+        return;
+      }
+      empty.style.display = 'none';
+      evidence.forEach(file => {
+        const item = document.createElement('div');
+        item.className = 'evidence-item';
+
+        const nameEl = document.createElement('div');
+        nameEl.style.fontWeight = '600';
+        nameEl.textContent = file.file_name || file.file_path || 'Unnamed file';
+
+        const right = document.createElement('div');
+        const downloadPath = file.storage_url || file.file_path;
+        if (downloadPath) {
+          const link = document.createElement('a');
+          link.href = downloadPath;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'btn btn-outline';
+          link.style.cssText = 'font-size:var(--font-size-sm); padding:4px 10px;';
+          link.textContent = 'Download';
+          right.appendChild(link);
+        }
+
+        item.append(nameEl, right);
+        list.appendChild(item);
+      });
+    }
+
+    function renderHistory(history) {
+      const list = document.getElementById('history-list');
+      const empty = document.getElementById('history-empty');
+      list.innerHTML = '';
+      if (!history || history.length === 0) {
+        empty.style.display = '';
+        return;
+      }
+      empty.style.display = 'none';
+
+      // Show newest first
+      const sorted = [...history].sort((a, b) => new Date(b.changed_at || b.created_at) - new Date(a.changed_at || a.created_at));
+
+      sorted.forEach(entry => {
+        const item = document.createElement('div');
+        item.className = 'timeline-item';
+
+        const dot = document.createElement('div');
+        dot.className = 'timeline-dot';
+        const icon = document.createElement('i');
+        icon.setAttribute('data-lucide', 'clock');
+        dot.appendChild(icon);
+
+        const body = document.createElement('div');
+        body.style.flex = '1';
+
+        const statusEl = document.createElement('div');
+        statusEl.style.marginBottom = '4px';
+        statusEl.innerHTML = statusBadgeHTML(entry.status || entry.new_status);
+
+        const timeEl = document.createElement('div');
+        timeEl.style.cssText = 'color:var(--color-text-muted); font-size:var(--font-size-sm);';
+        timeEl.textContent = formatDateTime(entry.changed_at || entry.created_at);
+
+        body.append(statusEl, timeEl);
+
+        if (entry.notes || entry.note) {
+          const noteEl = document.createElement('div');
+          noteEl.style.cssText = 'color:var(--color-text-secondary); font-size:var(--font-size-sm); margin-top:4px;';
+          noteEl.textContent = entry.notes || entry.note;
+          body.appendChild(noteEl);
+        }
+
+        if (entry.changed_by) {
+          const byEl = document.createElement('div');
+          byEl.style.cssText = 'color:var(--color-text-muted); font-size:var(--font-size-sm); margin-top:2px;';
+          byEl.textContent = `Changed by: ${entry.changed_by}`;
+          body.appendChild(byEl);
+        }
+
+        item.append(dot, body);
+        list.appendChild(item);
+      });
+    }
+
+    const reportId = new URLSearchParams(window.location.search).get('id');
+
+    async function fetchReport() {
+      if (!reportId) {
+        showError('No report ID in the URL. Return to the reports list and open a report from there.');
+        return;
+      }
+      showState('loading');
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/reports/${encodeURIComponent(reportId)}`, {
+          headers: authHeaders()
+        });
+        const body = await res.json().catch(() => null);
+        if (!res.ok) {
+          throw new Error((body && body.message) || `Failed to load report (${res.status})`);
+        }
+
+        const data = body.data || {};
+        const report = data.report || data;
+        const evidence = data.evidence || [];
+        const history = data.history || data.status_history || [];
+
+        document.getElementById('report-reference').textContent = report.reference_number || 'Report';
+        document.getElementById('breadcrumb-current').textContent = report.reference_number || 'Details';
+        document.getElementById('report-status-badge').outerHTML = `<span id="report-status-badge">${statusBadgeHTML(report.status)}</span>`;
+        document.getElementById('report-priority-badge').outerHTML = `<span id="report-priority-badge">${priorityBadgeHTML(report.priority)}</span>`;
+
+        renderReportInfo(report);
+        renderEvidence(evidence);
+        renderHistory(history);
+
+        showState('content');
+        lucide.createIcons();
+      } catch (err) {
+        showError(err.message || 'Failed to load report.');
+        lucide.createIcons();
+      }
+    }
+
+    // Status update form
+    const statusForm = document.getElementById('status-update-form');
+    const statusUpdateError = document.getElementById('status-update-error');
+    const statusUpdateErrorMsg = document.getElementById('status-update-error-message');
+    const updateBtn = document.getElementById('update-status-btn');
+
+    statusForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      statusUpdateError.style.display = 'none';
+
+      const newStatus = document.getElementById('new-status').value;
+      const notes = document.getElementById('status-notes').value.trim();
+
+      if (!newStatus) return;
+      if (!reportId) return;
+
+      updateBtn.disabled = true;
+      updateBtn.textContent = 'Updating…';
+
+      try {
+        const payload = { status: newStatus };
+        if (notes) payload.notes = notes;
+
+        const res = await fetch(`${API_BASE}/api/v1/reports/${encodeURIComponent(reportId)}/status`, {
+          method: 'PATCH',
+          headers: authHeaders(),
+          body: JSON.stringify(payload)
+        });
+        const body = await res.json().catch(() => null);
+        if (!res.ok) {
+          throw new Error((body && body.message) || `Update failed (${res.status})`);
+        }
+
+        document.getElementById('new-status').value = '';
+        document.getElementById('status-notes').value = '';
+        await fetchReport();
+      } catch (err) {
+        statusUpdateErrorMsg.textContent = err.message || 'Failed to update status.';
+        statusUpdateError.style.display = '';
+      } finally {
+        updateBtn.disabled = false;
+        updateBtn.textContent = 'Update Status';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!reportId) {
+        showError('No report ID in the URL. Return to the reports list and open a report from there.');
+      } else {
+        fetchReport();
+      }
+    });
+  </script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

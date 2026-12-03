@@ -11,12 +11,10 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid admin session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('admin');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -65,21 +63,14 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">5</span><!-- DEMO DATA -->
+              <span class="notif-badge">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New reviewer application</div>
-                  <div class="notif-item-body">User #U-1104 applied to become a reviewer.</div>
-                  <div class="notif-item-time">1 hour ago</div>
-                </div>
-              </div>
+              <div class="notif-list"></div>
               <div class="notif-dropdown-footer">
                 <a href="#">View all notifications</a>
               </div>
@@ -87,8 +78,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">SA</div><!-- DEMO DATA -->
-              <span class="user-menu-name">System Admin</span><!-- DEMO DATA -->
+              <div class="user-avatar">SA</div>
+              <span class="user-menu-name">Admin</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -103,117 +94,93 @@
       <main class="dashboard-content">
         <div class="dashboard-section">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">All Reports</h1>
-            <span style="color:var(--color-text-muted); font-size:var(--font-size-sm);">3,467 total<!-- DEMO DATA --></span>
+            <h1 class="dashboard-section-title">Reports</h1>
           </div>
 
-          <!-- Advanced Filter Bar -->
-          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
-            <input type="text" class="form-input" placeholder="Search by Report ID or reporter..." style="flex:1; min-width:200px;">
-            <select class="form-input" style="width:auto;">
-              <option value="">All Statuses</option>
-              <option>Submitted</option>
-              <option>Under Review</option>
-              <option>Decided</option>
-              <option>Appealed</option>
-              <option>Closed</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Categories</option>
-              <option>Hate Speech</option>
-              <option>Misinformation</option>
-              <option>Harassment</option>
-              <option>Spam</option>
-              <option>Violence</option>
-              <option>CSAM</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Platforms</option>
-              <option>Twitter/X</option>
-              <option>Facebook</option>
-              <option>YouTube</option>
-              <option>TikTok</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Priorities</option>
-              <option>High</option>
-              <option>Medium</option>
-              <option>Low</option>
-            </select>
+          <!-- Filter Bar -->
+          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:flex-end;">
+            <div style="flex:1; min-width:200px;">
+              <label class="form-label" for="filter-search" style="display:block;">Search</label>
+              <input type="text" class="form-input" id="filter-search" placeholder="Search by reference or URL…" style="width:100%;">
+            </div>
+            <div>
+              <label class="form-label" for="filter-status" style="display:block;">Status</label>
+              <select class="form-input" id="filter-status" style="width:auto;">
+                <option value="">All Statuses</option>
+                <option value="submitted">Submitted</option>
+                <option value="pending_review">Pending Review</option>
+                <option value="under_review">Under Review</option>
+                <option value="needs_evidence">Needs Evidence</option>
+                <option value="awaiting_moderator">Awaiting Moderator</option>
+                <option value="resolved">Resolved</option>
+                <option value="rejected">Rejected</option>
+                <option value="appealed">Appealed</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="filter-category" style="display:block;">Category</label>
+              <select class="form-input" id="filter-category" style="width:auto;">
+                <option value="">All Categories</option>
+                <option value="hate_speech">Hate Speech</option>
+                <option value="misinformation">Misinformation</option>
+                <option value="harassment">Harassment</option>
+                <option value="spam">Spam</option>
+                <option value="violence">Violence</option>
+                <option value="csam">CSAM</option>
+                <option value="sexual_content">Sexual Content</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="filter-priority" style="display:block;">Priority</label>
+              <select class="form-input" id="filter-priority" style="width:auto;">
+                <option value="">All Priorities</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
           </div>
 
-          <div class="table-card">
+          <!-- Error state -->
+          <div id="reports-error" style="display:none;" class="alert" role="alert">
+            <i data-lucide="alert-triangle" style="width:18px; height:18px;"></i>
+            <span id="reports-error-message">Failed to load reports.</span>
+          </div>
+
+          <!-- Table -->
+          <div id="reports-table-wrapper" class="table-card">
             <div class="table-card-body">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Report ID</th>
-                    <th>Reporter</th>
-                    <th>Platform</th>
+                    <th>Reference</th>
+                    <th>Reporter Email</th>
                     <th>Category</th>
                     <th>Status</th>
-                    <th>Submitted</th>
+                    <th>Priority</th>
+                    <th>Date Submitted</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>#RPT-042</td>
-                    <td>User #U-0001</td>
-                    <td>Twitter/X</td>
-                    <td>Hate Speech</td>
-                    <td><span class="badge badge-warning">Under Review</span></td>
-                    <td>2024-01-15<!-- DEMO DATA --></td>
-                    <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-041</td>
-                    <td>User #U-0088</td>
-                    <td>Facebook</td>
-                    <td>Misinformation</td>
-                    <td><span class="badge badge-warning">Under Review</span></td>
-                    <td>2024-01-14<!-- DEMO DATA --></td>
-                    <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-040</td>
-                    <td>User #U-0203</td>
-                    <td>Twitter/X</td>
-                    <td>Hate Speech</td>
-                    <td><span class="badge badge-danger">Appealed</span></td>
-                    <td>2024-01-14<!-- DEMO DATA --></td>
-                    <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-039</td>
-                    <td>User #U-0349</td>
-                    <td>TikTok</td>
-                    <td>CSAM</td>
-                    <td><span class="badge badge-danger">High Priority</span></td>
-                    <td>2024-01-13<!-- DEMO DATA --></td>
-                    <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-038</td>
-                    <td>User #U-0582</td>
-                    <td>YouTube</td>
-                    <td>Spam</td>
-                    <td><span class="badge badge-success">Decided</span></td>
-                    <td>2024-01-12<!-- DEMO DATA --></td>
-                    <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-035</td>
-                    <td>User #U-1023</td>
-                    <td>Facebook</td>
-                    <td>Misinformation</td>
-                    <td><span class="badge badge-success">Closed</span></td>
-                    <td>2024-01-10<!-- DEMO DATA --></td>
-                    <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button></td>
-                  </tr>
-                </tbody>
+                <tbody id="reports-tbody"></tbody>
               </table>
+            </div>
+          </div>
+
+          <!-- Empty state -->
+          <div id="reports-empty" style="display:none;" class="empty-state">
+            <i data-lucide="file-text" style="width:40px; height:40px; color:var(--color-text-muted);"></i>
+            <p>No reports found.</p>
+          </div>
+
+          <!-- Pagination -->
+          <div id="pagination" style="display:flex; justify-content:space-between; align-items:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg); flex-wrap:wrap;">
+            <span id="page-info" style="font-size:var(--font-size-sm); color:var(--color-text-secondary);"></span>
+            <div style="display:flex; gap:var(--spacing-sm);">
+              <button class="btn btn-outline" id="prev-page" disabled>Previous</button>
+              <button class="btn btn-outline" id="next-page" disabled>Next</button>
             </div>
           </div>
 
@@ -232,6 +199,185 @@
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
     });
+  </script>
+
+  <script type="module">
+    const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const API_BASE = isDev ? 'http://localhost:3000' : 'https://contentmoderation-api.onrender.com';
+
+    function getToken() {
+      try {
+        const session = JSON.parse(localStorage.getItem('cm_session'));
+        return (session && session.access_token) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    const STATUS_BADGE = {
+      submitted: '<span class="badge badge-info">Submitted</span>',
+      pending_review: '<span class="badge badge-warning">Pending Review</span>',
+      under_review: '<span class="badge" style="background:#fff7ed;color:#c2410c">Under Review</span>',
+      needs_evidence: '<span class="badge badge-danger">Needs Evidence</span>',
+      awaiting_moderator: '<span class="badge" style="background:#f5f3ff;color:#7c3aed">Awaiting Moderator</span>',
+      resolved: '<span class="badge badge-success">Resolved</span>',
+      rejected: '<span class="badge badge-neutral">Rejected</span>',
+      appealed: '<span class="badge" style="background:#f0fdfa;color:#0d9488">Appealed</span>'
+    };
+
+    const PRIORITY_BADGE = {
+      critical: '<span class="badge badge-danger">Critical</span>',
+      high: '<span class="badge badge-warning">High</span>',
+      medium: '<span class="badge badge-info">Medium</span>',
+      low: '<span class="badge badge-neutral">Low</span>'
+    };
+
+    function toTitleCase(str) {
+      if (!str) return '—';
+      return str.replace(/_/g, ' ').replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      try {
+        return new Date(iso).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch {
+        return iso;
+      }
+    }
+
+    const tbody = document.getElementById('reports-tbody');
+    const tableWrapper = document.getElementById('reports-table-wrapper');
+    const emptyState = document.getElementById('reports-empty');
+    const errorEl = document.getElementById('reports-error');
+    const errorMsg = document.getElementById('reports-error-message');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+    const filterSearch = document.getElementById('filter-search');
+    const filterStatus = document.getElementById('filter-status');
+    const filterCategory = document.getElementById('filter-category');
+    const filterPriority = document.getElementById('filter-priority');
+
+    const PAGE_LIMIT = 20;
+    let currentPage = 1;
+    let totalCount = 0;
+    let searchDebounce = null;
+
+    function showState(state) {
+      tableWrapper.style.display = state === 'table' ? '' : 'none';
+      emptyState.style.display = state === 'empty' ? '' : 'none';
+      errorEl.style.display = state === 'error' ? '' : 'none';
+    }
+
+    function renderSkeleton() {
+      tbody.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const tr = document.createElement('tr');
+        for (let c = 0; c < 7; c++) {
+          const td = document.createElement('td');
+          td.innerHTML = '<div class="skeleton" style="height:16px; width:80%; border-radius:4px;"></div>';
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      showState('table');
+    }
+
+    async function fetchReports() {
+      renderSkeleton();
+      const params = new URLSearchParams();
+      params.set('page', currentPage);
+      params.set('limit', PAGE_LIMIT);
+      if (filterStatus.value) params.set('status', filterStatus.value);
+      if (filterCategory.value) params.set('category', filterCategory.value);
+      if (filterPriority.value) params.set('priority', filterPriority.value);
+      if (filterSearch.value.trim()) params.set('search', filterSearch.value.trim());
+
+      try {
+        const token = getToken();
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const res = await fetch(`${API_BASE}/api/v1/reports?${params.toString()}`, { headers });
+        const body = await res.json().catch(() => null);
+
+        if (!res.ok) {
+          throw new Error((body && body.message) || `Request failed (${res.status})`);
+        }
+
+        // Handle both response shapes: { data: { reports, total } } and { data: [...] }
+        let reports = [];
+        let total = 0;
+        if (body && body.data) {
+          if (Array.isArray(body.data)) {
+            reports = body.data;
+            total = reports.length;
+          } else {
+            reports = body.data.reports || [];
+            total = body.data.total || reports.length;
+          }
+        }
+
+        totalCount = total;
+
+        if (reports.length === 0) {
+          showState('empty');
+          updatePagination();
+          lucide.createIcons();
+          return;
+        }
+
+        tbody.innerHTML = '';
+        reports.forEach(report => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><a href="report-details.html?id=${encodeURIComponent(report.id)}" style="color:var(--color-accent); font-weight:600;">${report.reference_number || '—'}</a></td>
+            <td>${report.reporter_email ? report.reporter_email : '<span style="color:var(--color-text-muted);">Anonymous</span>'}</td>
+            <td>${toTitleCase(report.category)}</td>
+            <td>${STATUS_BADGE[report.status] || `<span class="badge badge-neutral">${report.status || '—'}</span>`}</td>
+            <td>${report.priority ? (PRIORITY_BADGE[report.priority] || `<span class="badge badge-neutral">${report.priority}</span>`) : '<span style="color:var(--color-text-muted);">—</span>'}</td>
+            <td>${formatDate(report.created_at)}</td>
+            <td><a href="report-details.html?id=${encodeURIComponent(report.id)}" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</a></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        showState('table');
+        updatePagination();
+        lucide.createIcons();
+      } catch (err) {
+        errorMsg.textContent = err.message || 'Failed to load reports.';
+        showState('error');
+        lucide.createIcons();
+      }
+    }
+
+    function updatePagination() {
+      const start = totalCount === 0 ? 0 : (currentPage - 1) * PAGE_LIMIT + 1;
+      const end = Math.min(currentPage * PAGE_LIMIT, totalCount);
+      pageInfo.textContent = totalCount > 0 ? `Showing ${start}–${end} of ${totalCount} reports` : '';
+      prevBtn.disabled = currentPage <= 1;
+      nextBtn.disabled = currentPage * PAGE_LIMIT >= totalCount;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) { currentPage--; fetchReports(); }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentPage * PAGE_LIMIT < totalCount) { currentPage++; fetchReports(); }
+    });
+
+    [filterStatus, filterCategory, filterPriority].forEach(el => {
+      el.addEventListener('change', () => { currentPage = 1; fetchReports(); });
+    });
+
+    filterSearch.addEventListener('keyup', () => {
+      clearTimeout(searchDebounce);
+      searchDebounce = setTimeout(() => { currentPage = 1; fetchReports(); }, 400);
+    });
+
+    document.addEventListener('DOMContentLoaded', fetchReports);
   </script>
   <script>lucide.createIcons();</script>
 </body>
