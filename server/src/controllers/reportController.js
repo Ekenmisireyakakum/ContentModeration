@@ -1,4 +1,5 @@
 const reportService = require('../services/reportService');
+const reviewService = require('../services/reviewService');
 const { supabaseAdmin } = require('../config/supabase');
 const { badRequest, forbidden, notFound, internal } = require('../utils/errors');
 const { success } = require('../utils/response');
@@ -86,7 +87,9 @@ const getReportById = async (req, res, next) => {
 
     const isOwner = result.report.reporter_id === req.user.id;
     const isStaff = ['admin', 'moderator'].includes(req.user.role);
-    if (!isOwner && !isStaff) {
+    const isReviewer = req.user.role === 'reviewer';
+
+    if (!isOwner && !isStaff && !isReviewer) {
       return next(forbidden('You do not have access to this report'));
     }
 
@@ -95,7 +98,13 @@ const getReportById = async (req, res, next) => {
       delete result.report.resolution_notes;
     }
 
-    return success(res, result);
+    // Include existing peer reviews for reviewer/admin/moderator views
+    let reviews = [];
+    if (isStaff || isReviewer) {
+      reviews = await reviewService.getReportReviews(req.params.id);
+    }
+
+    return success(res, { ...result, reviews });
   } catch (err) {
     next(err);
   }

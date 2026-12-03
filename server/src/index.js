@@ -12,6 +12,9 @@ const authRouter = require('./routes/auth');
 const profileRouter = require('./routes/profile');
 const usersRouter = require('./routes/users');
 const reportsRouter = require('./routes/reports');
+const reviewsRouter = require('./routes/reviews');
+const notesRouter = require('./routes/notes');
+const applicationsRouter = require('./routes/applications');
 const { error } = require('./utils/response');
 
 const app = express();
@@ -48,6 +51,9 @@ app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/users', usersRouter);
 app.use('/api/v1/reports', reportsRouter);
+app.use('/api/v1/reviews', reviewsRouter);
+app.use('/api/v1/notes', notesRouter);
+app.use('/api/v1/applications', applicationsRouter);
 
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', phase: 3 });
@@ -60,5 +66,5 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`ContentModeration API running on port ${PORT}`);
-  console.log('Phase 3 — reporting API active');
+  console.log('Phase 4 — community review API active');
 });

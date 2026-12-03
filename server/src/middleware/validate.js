@@ -74,4 +74,130 @@ const validateSubmitReport = (req, res, next) => {
   next();
 };
 
-module.exports = { validateRegister, validateLogin, validateSubmitReport };
+const VALID_REVIEW_DECISIONS = ['escalate', 'needs_more_info', 'reject', 'approve'];
+const VALID_RATINGS = ['helpful', 'not_helpful'];
+const VALID_APPLICATION_DECISIONS = ['approved', 'rejected'];
+
+const validateSubmitReview = (req, res, next) => {
+  const { report_id, decision, confidence, notes } = req.body || {};
+  const details = [];
+
+  if (typeof report_id !== 'string' || !UUID_REGEX.test(report_id)) {
+    details.push('report_id must be a valid UUID');
+  }
+  if (!VALID_REVIEW_DECISIONS.includes(decision)) {
+    details.push('decision must be one of: escalate, needs_more_info, reject, approve');
+  }
+  if (confidence !== undefined && confidence !== null) {
+    const c = parseInt(confidence, 10);
+    if (isNaN(c) || c < 1 || c > 5) {
+      details.push('confidence must be an integer between 1 and 5');
+    }
+  }
+  if (notes !== undefined && notes !== null) {
+    if (typeof notes !== 'string' || notes.length > 2000) {
+      details.push('notes must be a string of at most 2000 characters');
+    }
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateCreateNote = (req, res, next) => {
+  const { report_id, content, sources } = req.body || {};
+  const details = [];
+
+  if (typeof report_id !== 'string' || !UUID_REGEX.test(report_id)) {
+    details.push('report_id must be a valid UUID');
+  }
+  if (typeof content !== 'string' || content.length < 10 || content.length > 2000) {
+    details.push('content is required and must be 10-2000 characters');
+  }
+  if (sources !== undefined && sources !== null) {
+    if (typeof sources !== 'string' || sources.length > 1000) {
+      details.push('sources must be a string of at most 1000 characters');
+    }
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateUpdateNote = (req, res, next) => {
+  const { content, sources } = req.body || {};
+  const details = [];
+
+  if (content === undefined && sources === undefined) {
+    details.push('at least one of content or sources must be provided');
+  }
+  if (content !== undefined) {
+    if (typeof content !== 'string' || content.length < 10 || content.length > 2000) {
+      details.push('content must be 10-2000 characters');
+    }
+  }
+  if (sources !== undefined && sources !== null) {
+    if (typeof sources !== 'string' || sources.length > 1000) {
+      details.push('sources must be a string of at most 1000 characters');
+    }
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateRateNote = (req, res, next) => {
+  const { rating } = req.body || {};
+  const details = [];
+
+  if (!VALID_RATINGS.includes(rating)) {
+    details.push('rating must be one of: helpful, not_helpful');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateSubmitApplication = (req, res, next) => {
+  const { motivation, specializations } = req.body || {};
+  const details = [];
+
+  if (typeof motivation !== 'string' || motivation.trim().length === 0) {
+    details.push('motivation is required and must be a non-empty string');
+  }
+  if (specializations !== undefined && !Array.isArray(specializations)) {
+    details.push('specializations must be an array');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateProcessApplication = (req, res, next) => {
+  const { decision, notes } = req.body || {};
+  const details = [];
+
+  if (!VALID_APPLICATION_DECISIONS.includes(decision)) {
+    details.push('decision must be one of: approved, rejected');
+  }
+  if (notes !== undefined && notes !== null) {
+    if (typeof notes !== 'string' || notes.length > 1000) {
+      details.push('notes must be a string of at most 1000 characters');
+    }
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+module.exports = {
+  validateRegister,
+  validateLogin,
+  validateSubmitReport,
+  validateSubmitReview,
+  validateCreateNote,
+  validateUpdateNote,
+  validateRateNote,
+  validateSubmitApplication,
+  validateProcessApplication
+};
