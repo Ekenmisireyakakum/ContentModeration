@@ -125,12 +125,27 @@ const getMyReviews = async (reviewerId, { page = 1, limit = 20 } = {}) => {
 const getReportReviews = async (reportId) => {
   const { data, error } = await supabaseAdmin
     .from('reviews')
-    .select('id, reviewer_id, decision, confidence, notes, created_at, profiles(full_name)')
+    .select('id, reviewer_id, decision, confidence, notes, created_at')
     .eq('report_id', reportId)
     .order('created_at', { ascending: false });
 
   if (error) throw internal(error.message || 'Failed to fetch report reviews');
-  return data || [];
+  if (!data || data.length === 0) return [];
+
+  // reviewer_id → auth.users (not public.profiles), so fetch names separately
+  const reviewerIds = [...new Set(data.map((r) => r.reviewer_id))];
+  const { data: profiles } = await supabaseAdmin
+    .from('profiles')
+    .select('id, full_name')
+    .in('id', reviewerIds);
+
+  const nameMap = {};
+  (profiles || []).forEach((p) => { nameMap[p.id] = p.full_name; });
+
+  return data.map((r) => ({
+    ...r,
+    reviewer_name: nameMap[r.reviewer_id] || null
+  }));
 };
 
 /**

@@ -109,7 +109,7 @@ const createReport = async ({
       title,
       description,
       additional_info: additionalInfo,
-      status: 'submitted'
+      status: 'pending_review'
     })
     .select('*, report_categories(name, slug)')
     .single();
@@ -131,7 +131,7 @@ const createReport = async ({
       report_id: report.id,
       changed_by: reporterId,
       previous_status: null,
-      new_status: 'submitted',
+      new_status: 'pending_review',
       note: 'Report submitted'
     });
 
