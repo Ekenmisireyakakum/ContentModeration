@@ -194,6 +194,66 @@ const validateProcessApplication = (req, res, next) => {
   next();
 };
 
+const VALID_TAKEDOWN_REASONS = ['copyright', 'misinformation', 'hate_speech', 'harassment', 'spam', 'illegal_content', 'other'];
+const VALID_PRIORITIES = ['low', 'normal', 'high', 'urgent'];
+const VALID_TAKEDOWN_OUTCOMES = ['actioned', 'rejected'];
+
+const validatePlatformProfile = (req, res, next) => {
+  const { organisation_name, platform_name } = req.body || {};
+  const details = [];
+
+  if (typeof organisation_name !== 'string' || organisation_name.trim().length === 0) {
+    details.push('organisation_name is required');
+  }
+  if (typeof platform_name !== 'string' || platform_name.trim().length === 0) {
+    details.push('platform_name is required');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateCreateTakedown = (req, res, next) => {
+  const { content_url, platform_name, reason, description, priority } = req.body || {};
+  const details = [];
+
+  if (typeof content_url !== 'string' || content_url.trim().length === 0) {
+    details.push('content_url is required');
+  }
+  if (typeof platform_name !== 'string' || platform_name.trim().length === 0) {
+    details.push('platform_name is required');
+  }
+  if (!VALID_TAKEDOWN_REASONS.includes(reason)) {
+    details.push('reason must be one of: ' + VALID_TAKEDOWN_REASONS.join(', '));
+  }
+  if (typeof description !== 'string' || description.trim().length < 10 || description.length > 3000) {
+    details.push('description is required and must be 10–3000 characters');
+  }
+  if (priority !== undefined && !VALID_PRIORITIES.includes(priority)) {
+    details.push('priority must be one of: low, normal, high, urgent');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateReviewTakedown = (req, res, next) => {
+  const { outcome, admin_notes } = req.body || {};
+  const details = [];
+
+  if (!VALID_TAKEDOWN_OUTCOMES.includes(outcome)) {
+    details.push('outcome must be "actioned" or "rejected"');
+  }
+  if (admin_notes !== undefined && admin_notes !== null) {
+    if (typeof admin_notes !== 'string' || admin_notes.length > 3000) {
+      details.push('admin_notes must be a string of at most 3000 characters');
+    }
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
 const validateCreateAppeal = (req, res, next) => {
   const { report_id, grounds } = req.body || {};
   const details = [];
@@ -319,5 +379,8 @@ module.exports = {
   validateEvidenceRequest,
   validateRespondToRequest,
   validateCreateAppeal,
-  validateResolveAppeal
+  validateResolveAppeal,
+  validatePlatformProfile,
+  validateCreateTakedown,
+  validateReviewTakedown
 };

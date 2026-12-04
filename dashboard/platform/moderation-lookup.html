@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Moderation Lookup | ContentModeration Platform</title>
+  <title>Moderation Lookup | ContentModeration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
@@ -11,16 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid platform session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('platform');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <a href="../../public/index.html" class="logo">
@@ -31,29 +27,20 @@
       <nav class="sidebar-nav">
         <ul class="sidebar-nav-list">
           <li><a href="platform-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
-          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organizations</a></li>
-          <li><a href="applications.html" class="sidebar-nav-link"><i data-lucide="app-window"></i> Applications</a></li>
-          <li><a href="api-management.html" class="sidebar-nav-link"><i data-lucide="key"></i> API Management</a></li>
-          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
+          <li><a href="takedowns.html" class="sidebar-nav-link"><i data-lucide="shield-off"></i> Takedown Requests</a></li>
           <li><a href="moderation-lookup.html" class="sidebar-nav-link active"><i data-lucide="search"></i> Moderation Lookup</a></li>
-          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart"></i> API Usage</a></li>
-          <li><a href="integration-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Integration History</a></li>
+          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organisation Profile</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="platform-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -61,37 +48,14 @@
           </nav>
         </div>
         <div class="header-actions">
-          <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">1</span><!-- DEMO DATA -->
-            </button>
-            <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">API key expiring soon</div>
-                  <div class="notif-item-body">Your primary API key expires in 7 days.</div>
-                  <div class="notif-item-time">Today</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
-            </div>
-          </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">NG</div><!-- DEMO DATA -->
-              <span class="user-menu-name">NewsGuard Pro</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">P</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organization</a>
+              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -100,87 +64,110 @@
       </header>
 
       <main class="dashboard-content">
-        <!-- Phase 2: Lookup form will query the backend API -->
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Moderation Lookup</h1>
           </div>
 
-          <div class="phase-banner" style="margin-bottom:var(--spacing-lg);">
-            <i data-lucide="info"></i>
-            <strong>Phase 2 Feature:</strong> Lookup queries will be sent to the backend API when it is connected. This form is a UI placeholder.
-          </div>
+          <p style="color:var(--color-text-muted); font-size:var(--font-size-sm); margin-bottom:var(--spacing-lg);">
+            Check whether a URL has been reported and what moderation decisions were made on it.
+            Only resolved or rejected reports are returned.
+          </p>
 
-          <!-- Lookup Form -->
-          <div class="card" style="margin-bottom:var(--spacing-lg); max-width:600px;">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Check Content Moderation Status</h2>
-            <form id="lookup-form">
-              <div class="form-group">
-                <label class="form-label" for="content-url">Content URL</label>
-                <input type="url" id="content-url" class="form-input" placeholder="https://twitter.com/example/status/123456">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="platform-select">Platform</label>
-                <select id="platform-select" class="form-input">
-                  <option value="">Select platform...</option>
-                  <option value="twitter">Twitter/X</option>
-                  <option value="facebook">Facebook</option>
-                  <option value="youtube">YouTube</option>
-                  <option value="tiktok">TikTok</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-accent">
-                <i data-lucide="search"></i> Lookup
-              </button>
-            </form>
-          </div>
-
-          <!-- Result Area -->
-          <div id="lookup-result" class="card" style="max-width:600px;">
-            <!-- DEMO DATA result card shown after lookup -->
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Lookup Result</h2>
-            <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">
-              <i data-lucide="search" style="vertical-align:middle; margin-right:4px;"></i>
-              Enter a URL to check moderation status Ã¢â‚¬â€ Phase 2 feature
-            </div>
-            <!-- DEMO DATA: This card will show actual result data in Phase 2 -->
-            <div id="result-data" style="display:none; margin-top:var(--spacing-md);">
-              <div style="display:grid; gap:var(--spacing-sm);">
-                <div><span style="font-weight:500;">Content URL:</span> <span id="result-url"></span></div>
-                <div><span style="font-weight:500;">Status:</span> <span class="badge badge-success">Decided<!-- DEMO DATA --></span></div>
-                <div><span style="font-weight:500;">Decision:</span> <span class="badge badge-danger">Remove Content<!-- DEMO DATA --></span></div>
-                <div><span style="font-weight:500;">Decided:</span> 2024-01-15<!-- DEMO DATA --></div>
-                <div><span style="font-weight:500;">Report ID:</span> #RPT-042<!-- DEMO DATA --></div>
+          <div class="table-card" style="margin-bottom:var(--spacing-lg);">
+            <div class="table-card-body">
+              <div style="display:flex; gap:var(--spacing-md); align-items:center; flex-wrap:wrap;">
+                <input id="lookup-url" class="form-input" type="url" style="flex:1; min-width:280px;" placeholder="https://example.com/content-to-check">
+                <button id="lookup-btn" class="btn btn-accent">Look Up</button>
               </div>
             </div>
           </div>
 
+          <div id="l-loading" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">Searching...</div>
+          <div id="l-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);"></div>
+          <div id="l-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No moderation decisions found for this URL.</div>
+
+          <div class="table-card" id="l-results" style="display:none;">
+            <div class="table-card-body">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Reference</th><th>Category</th><th>Platform</th><th>Status</th><th>Resolution</th><th>Resolved</th></tr>
+                </thead>
+                <tbody id="l-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
-  <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    });
-    document.getElementById('lookup-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const url = document.getElementById('content-url').value;
-      if (url) {
-        // Phase 2: will call GET /api/decisions/{contentUrl}
-        document.getElementById('result-url').textContent = url;
-        document.getElementById('result-data').style.display = 'block';
-        document.querySelector('#lookup-result > div').style.display = 'none';
+  <script type="module">
+    import { lookupUrl } from '../../public/js/platform.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Platform';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function statusBadge(status) {
+      const map = { resolved:'badge-success', rejected:'badge-danger', appealed:'badge-warning' };
+      return `<span class="badge ${map[status]||'badge-neutral'}">${esc(status)}</span>`;
+    }
+
+    async function lookup() {
+      const url = document.getElementById('lookup-url').value.trim();
+      ['l-loading','l-error','l-empty','l-results'].forEach(id => document.getElementById(id).style.display = 'none');
+
+      if (!url) {
+        const el = document.getElementById('l-error');
+        el.textContent = 'Please enter a URL to look up.';
+        el.style.display = '';
+        return;
       }
-    });
+
+      document.getElementById('l-loading').style.display = '';
+      document.getElementById('lookup-btn').disabled = true;
+
+      try {
+        const data = await lookupUrl(url);
+        const reports = data.reports || [];
+        document.getElementById('l-loading').style.display = 'none';
+
+        if (reports.length === 0) {
+          document.getElementById('l-empty').style.display = '';
+        } else {
+          document.getElementById('l-tbody').innerHTML = reports.map(r => `<tr>
+            <td>${esc(r.reference_number)}</td>
+            <td>${esc((r.report_categories && r.report_categories.name) || '—')}</td>
+            <td>${esc(r.platform || '—')}</td>
+            <td>${statusBadge(r.status)}</td>
+            <td>${esc(r.resolution ? r.resolution.replace(/_/g,' ') : '—')}</td>
+            <td>${r.resolved_at ? new Date(r.resolved_at).toLocaleDateString() : '—'}</td>
+          </tr>`).join('');
+          document.getElementById('l-results').style.display = '';
+        }
+      } catch (e) {
+        document.getElementById('l-loading').style.display = 'none';
+        const el = document.getElementById('l-error');
+        el.textContent = e.message || 'Lookup failed.';
+        el.style.display = '';
+      }
+      document.getElementById('lookup-btn').disabled = false;
+    }
+
+    document.getElementById('lookup-btn').addEventListener('click', lookup);
+    document.getElementById('lookup-url').addEventListener('keydown', e => { if (e.key === 'Enter') lookup(); });
+
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
   </script>
   <script>lucide.createIcons();</script>
 </body>
