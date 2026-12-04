@@ -9,14 +9,23 @@
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .timeline { list-style:none; padding:0; margin:0; }
+    .timeline li { position:relative; padding:var(--spacing-md) 0 var(--spacing-md) 40px; border-bottom:1px solid var(--color-border); }
+    .timeline li:last-child { border-bottom:none; }
+    .timeline li::before { content:''; position:absolute; left:11px; top:20px; width:10px; height:10px; border-radius:50%; background:var(--color-primary, #1e3a5f); }
+    .timeline li::after { content:''; position:absolute; left:15px; top:0; bottom:0; width:2px; background:var(--color-border); }
+    .timeline li:first-child::after { top:20px; }
+    .timeline li:last-child::after { bottom:auto; height:20px; }
+    .timeline-title { font-weight:600; font-size:var(--font-size-sm); }
+    .timeline-time { color:var(--color-text-muted); font-size:var(--font-size-xs); }
+  </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid moderator session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('moderator');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -32,10 +41,11 @@
         <ul class="sidebar-nav-list">
           <li><a href="moderator-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
           <li><a href="moderation-queue.html" class="sidebar-nav-link"><i data-lucide="list"></i> Moderation Queue</a></li>
-          <li><a href="moderation-details.html" class="sidebar-nav-link"><i data-lucide="file-search"></i> Moderation Details</a></li>
           <li><a href="decisions.html" class="sidebar-nav-link"><i data-lucide="check-square"></i> Decisions</a></li>
-          <li><a href="appeals-management.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals Management</a></li>
+          <li><a href="evidence-requests.html" class="sidebar-nav-link"><i data-lucide="file-question"></i> Evidence Requests</a></li>
           <li><a href="moderation-history.html" class="sidebar-nav-link active"><i data-lucide="clock"></i> Moderation History</a></li>
+          <li><a href="stats.html" class="sidebar-nav-link"><i data-lucide="bar-chart-3"></i> My Stats</a></li>
+          <li><a href="appeals-management.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals Management</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
@@ -59,37 +69,14 @@
           </nav>
         </div>
         <div class="header-actions">
-          <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
-            </button>
-            <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New cases in queue</div>
-                  <div class="notif-item-body">3 reports have reached reviewer consensus.</div>
-                  <div class="notif-item-time">30 min ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
-            </div>
-          </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">MJ</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Morgan Jensen</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="stats.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -101,121 +88,94 @@
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Moderation History</h1>
+            <span style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Audit trail for a report</span>
           </div>
 
-          <!-- Search & Filter Bar -->
           <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
-            <input type="text" class="form-input" placeholder="Search by Report ID or category..." style="flex:1; min-width:200px;">
-            <select class="form-input" style="width:auto;">
-              <option value="">All Decisions</option>
-              <option>Remove Content</option>
-              <option>Keep Content</option>
-              <option>Label / Warning</option>
-              <option>Escalated</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Time</option>
-              <option>Today</option>
-              <option>This Week</option>
-              <option>This Month</option>
-              <option>Last 3 Months</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Categories</option>
-              <option>Hate Speech</option>
-              <option>Misinformation</option>
-              <option>Harassment</option>
-              <option>Spam</option>
-              <option>Violence</option>
-              <option>CSAM</option>
-            </select>
+            <input type="text" id="report-id" class="form-input" style="width:340px;" placeholder="Paste a report ID (UUID) to view its audit trail...">
+            <button id="lookup-btn" class="btn btn-accent">View History</button>
           </div>
 
-          <div class="table-card">
+          <div id="h-loading" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+          <div id="h-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);"></div>
+          <div id="h-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No decision history for this report yet.</div>
+
+          <div class="table-card" id="h-card" style="display:none;">
             <div class="table-card-body">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Report ID</th>
-                    <th>Category</th>
-                    <th>Platform</th>
-                    <th>Decision</th>
-                    <th>Date</th>
-                    <th>Appeals Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-040</a></td>
-                    <td>Hate Speech</td>
-                    <td>Twitter/X</td>
-                    <td><span class="badge badge-danger">Remove Content</span></td>
-                    <td>2024-01-15<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-warning">Appealed</span></td>
-                  </tr>
-                  <tr>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-038</a></td>
-                    <td>Spam</td>
-                    <td>YouTube</td>
-                    <td><span class="badge badge-success">Keep Content</span></td>
-                    <td>2024-01-14<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-info">No Appeal</span></td>
-                  </tr>
-                  <tr>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-035</a></td>
-                    <td>Misinformation</td>
-                    <td>Facebook</td>
-                    <td><span class="badge badge-warning">Label / Warning</span></td>
-                    <td>2024-01-13<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-info">No Appeal</span></td>
-                  </tr>
-                  <tr>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-031</a></td>
-                    <td>CSAM</td>
-                    <td>TikTok</td>
-                    <td><span class="badge badge-danger">Remove Content</span></td>
-                    <td>2024-01-12<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-info">No Appeal</span></td>
-                  </tr>
-                  <tr>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-028</a></td>
-                    <td>Violence</td>
-                    <td>Twitter/X</td>
-                    <td><span class="badge badge-primary">Escalated</span></td>
-                    <td>2024-01-11<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-info">N/A</span></td>
-                  </tr>
-                  <tr>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-025</a></td>
-                    <td>Harassment</td>
-                    <td>Facebook</td>
-                    <td><span class="badge badge-danger">Remove Content</span></td>
-                    <td>2024-01-10<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Appeal Upheld</span></td>
-                  </tr>
-                </tbody>
-              </table>
+              <ul class="timeline" id="h-timeline"></ul>
             </div>
           </div>
-
-          <!-- Pagination Placeholder -->
-          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
-            <button class="btn btn-outline" disabled>Previous</button>
-            <span style="padding:var(--spacing-sm) var(--spacing-md); background:var(--color-accent); color:#fff; border-radius:var(--radius-sm);">1</span><!-- DEMO DATA -->
-            <button class="btn btn-outline">2</button>
-            <button class="btn btn-outline">3</button>
-            <button class="btn btn-outline">Next</button>
-          </div>
-
         </div>
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
-  <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
+  <script type="module">
+    import { fetchDecisionHistory } from '../../public/js/moderation.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Moderator';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+    async function lookup() {
+      const reportId = document.getElementById('report-id').value.trim();
+      const loading = document.getElementById('h-loading');
+      const errEl = document.getElementById('h-error');
+      const empty = document.getElementById('h-empty');
+      const card = document.getElementById('h-card');
+
+      [loading, errEl, empty, card].forEach(el => el.style.display = 'none');
+
+      if (!UUID_RE.test(reportId)) {
+        errEl.textContent = 'Please paste a valid report UUID (found in the moderation queue or decisions pages).';
+        errEl.style.display = '';
+        return;
+      }
+
+      loading.style.display = '';
+      try {
+        const data = await fetchDecisionHistory(reportId);
+        const history = data.history || [];
+        loading.style.display = 'none';
+
+        if (history.length === 0) {
+          empty.style.display = '';
+          return;
+        }
+
+        document.getElementById('h-timeline').innerHTML = history.map(h => `
+          <li>
+            <div class="timeline-title">
+              ${esc(h.decision ? h.decision.decision_type.replace(/_/g, ' ') : 'Decision')}
+              — ${esc(h.action)}
+              ${h.decision ? `<span class="badge ${h.decision.decision_status === 'executed' ? 'badge-success' : 'badge-warning'}">${esc(h.decision.decision_status)}</span>` : ''}
+            </div>
+            <div class="timeline-time">${new Date(h.created_at).toLocaleString()}</div>
+            ${h.notes ? `<div style="font-size:var(--font-size-sm); margin-top:4px;">${esc(h.notes)}</div>` : ''}
+          </li>`).join('');
+        card.style.display = '';
+      } catch (e) {
+        loading.style.display = 'none';
+        errEl.textContent = e.message || 'Failed to load history.';
+        errEl.style.display = '';
+      }
+    }
+
+    document.getElementById('lookup-btn').addEventListener('click', lookup);
+    document.getElementById('report-id').addEventListener('keydown', (e) => { if (e.key === 'Enter') lookup(); });
+
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();
       document.getElementById('user-dropdown').classList.toggle('open');

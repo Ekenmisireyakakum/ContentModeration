@@ -9,14 +9,27 @@
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); }
+    .detail-item label { display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:4px; }
+    .detail-item div { font-size:var(--font-size-sm); word-break:break-all; }
+    .evidence-list, .review-list, .note-list { list-style:none; padding:0; margin:0; }
+    .evidence-list li, .review-list li, .note-list li { padding:var(--spacing-sm) 0; border-bottom:1px solid var(--color-border); font-size:var(--font-size-sm); }
+    .evidence-list li:last-child, .review-list li:last-child, .note-list li:last-child { border-bottom:none; }
+    .decision-section { margin-top:var(--spacing-xl); }
+    .evidence-check { display:flex; align-items:center; gap:var(--spacing-sm); padding:6px 0; font-size:var(--font-size-sm); }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.5); display:none; align-items:center; justify-content:center; z-index:200; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:#fff; border-radius:12px; padding:var(--spacing-lg); width:min(520px, 92vw); }
+    .badge-executed { background:#dcfce7; color:#166534; }
+    .badge-pending { background:#fef3c7; color:#92400e; }
+  </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid moderator session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('moderator');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -32,10 +45,11 @@
         <ul class="sidebar-nav-list">
           <li><a href="moderator-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
           <li><a href="moderation-queue.html" class="sidebar-nav-link"><i data-lucide="list"></i> Moderation Queue</a></li>
-          <li><a href="moderation-details.html" class="sidebar-nav-link active"><i data-lucide="file-search"></i> Moderation Details</a></li>
           <li><a href="decisions.html" class="sidebar-nav-link"><i data-lucide="check-square"></i> Decisions</a></li>
-          <li><a href="appeals-management.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals Management</a></li>
+          <li><a href="evidence-requests.html" class="sidebar-nav-link"><i data-lucide="file-question"></i> Evidence Requests</a></li>
           <li><a href="moderation-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Moderation History</a></li>
+          <li><a href="stats.html" class="sidebar-nav-link"><i data-lucide="bar-chart-3"></i> My Stats</a></li>
+          <li><a href="appeals-management.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals Management</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
@@ -55,43 +69,20 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="moderator-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-item"><a href="moderation-queue.html">Queue</a></span>
+            <span class="breadcrumb-item"><a href="moderation-queue.html">Moderation Queue</a></span>
             <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">RPT-042</span><!-- DEMO DATA -->
+            <span class="breadcrumb-current">Details</span>
           </nav>
         </div>
         <div class="header-actions">
-          <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
-            </button>
-            <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New cases in queue</div>
-                  <div class="notif-item-body">3 reports have reached reviewer consensus.</div>
-                  <div class="notif-item-time">30 min ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
-            </div>
-          </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">MJ</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Morgan Jensen</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="stats.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -100,106 +91,111 @@
       </header>
 
       <main class="dashboard-content">
-        <!-- DEMO: In Phase 2 this page will receive ?reportId= query param -->
         <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Moderation Details Ã¢â‚¬â€ #RPT-042<!-- DEMO DATA --></h1>
-            <span class="badge badge-danger">High Priority</span><!-- DEMO DATA -->
-          </div>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--spacing-lg); align-items:start;">
+          <div id="detail-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);"></div>
+          <div id="detail-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading report...</div>
 
-            <!-- Left: Report Info + Reviewer Summary -->
-            <div>
-              <!-- Original Report -->
-              <div class="card" style="margin-bottom:var(--spacing-lg);">
-                <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Original Report</h2>
-                <!-- DEMO DATA -->
-                <div style="display:grid; gap:var(--spacing-sm);">
-                  <div><span style="font-weight:500;">Report ID:</span> #RPT-042</div>
-                  <div><span style="font-weight:500;">Platform:</span> Twitter/X</div>
-                  <div><span style="font-weight:500;">Category:</span> Hate Speech</div>
-                  <div><span style="font-weight:500;">Content Type:</span> Post</div>
-                  <div><span style="font-weight:500;">Content URL:</span> <a href="#" style="color:var(--color-accent);">https://twitter.com/example/status/123456<!-- DEMO DATA --></a></div>
-                  <div><span style="font-weight:500;">Submitted:</span> 2024-01-15 09:32 UTC<!-- DEMO DATA --></div>
-                  <div><span style="font-weight:500;">Reporter:</span> User #U-0847<!-- DEMO DATA --></div>
-                </div>
-                <div style="margin-top:var(--spacing-md);">
-                  <span style="font-weight:500;">Description:</span>
-                  <p style="margin-top:var(--spacing-xs); color:var(--color-text-muted);">The post contains derogatory language targeting a religious group, including slurs and calls for exclusion. Reporter provided screenshot evidence.<!-- DEMO DATA --></p>
-                </div>
-              </div>
+          <div id="detail-content" style="display:none;">
 
-              <!-- Reviewer Summary -->
-              <div class="card">
-                <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Reviewer Consensus Summary</h2>
-                <!-- DEMO DATA -->
-                <div style="display:grid; gap:var(--spacing-sm); margin-bottom:var(--spacing-md);">
-                  <div style="display:flex; justify-content:space-between;">
-                    <span>Violation</span>
-                    <span style="font-weight:600; color:var(--color-danger);">4 votes</span>
-                  </div>
-                  <div style="display:flex; justify-content:space-between;">
-                    <span>Not a Violation</span>
-                    <span style="font-weight:600;">1 vote</span>
-                  </div>
-                  <div style="display:flex; justify-content:space-between;">
-                    <span>Needs More Info</span>
-                    <span style="font-weight:600;">0 votes</span>
-                  </div>
+            <!-- Report details -->
+            <div class="dashboard-section-header">
+              <h1 class="dashboard-section-title" id="report-ref">Report</h1>
+              <span id="report-status" style="font-size:var(--font-size-sm);"></span>
+            </div>
+
+            <div class="table-card" style="margin-bottom:var(--spacing-lg);">
+              <div class="table-card-body">
+                <div class="detail-grid">
+                  <div class="detail-item"><label>Reference</label><div id="d-reference">—</div></div>
+                  <div class="detail-item"><label>Status</label><div id="d-status">—</div></div>
+                  <div class="detail-item"><label>Category</label><div id="d-category">—</div></div>
+                  <div class="detail-item"><label>Platform</label><div id="d-platform">—</div></div>
+                  <div class="detail-item"><label>Content URL</label><div id="d-url">—</div></div>
+                  <div class="detail-item"><label>Priority</label><div id="d-priority">—</div></div>
+                  <div class="detail-item"><label>Reported</label><div id="d-created">—</div></div>
+                  <div class="detail-item"><label>Community Reviews</label><div id="d-reviewcount">—</div></div>
                 </div>
-                <div style="background:var(--color-bg-alt); border-radius:var(--radius-sm); padding:var(--spacing-sm);">
-                  <span style="font-weight:500;">Consensus:</span>
-                  <span class="badge badge-danger" style="margin-left:var(--spacing-xs);">Violation Ã¢â‚¬â€ 80% agreement<!-- DEMO DATA --></span>
-                </div>
-                <div style="margin-top:var(--spacing-md);">
-                  <span style="font-weight:500; display:block; margin-bottom:var(--spacing-xs);">Reviewer Notes:</span>
-                  <p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">"Language clearly violates community guidelines section 3.2. Multiple slurs present." Ã¢â‚¬â€ Reviewer #R-012<!-- DEMO DATA --></p>
+                <div class="detail-item" style="grid-column: 1 / -1; margin-bottom:var(--spacing-md);">
+                  <label>Description</label>
+                  <div id="d-description">—</div>
                 </div>
               </div>
             </div>
 
-            <!-- Right: Decision Form -->
-            <div class="card">
-              <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Moderator Decision</h2>
-              <form id="decision-form">
-                <div class="form-group">
-                  <label class="form-label">Decision <span style="color:var(--color-danger);">*</span></label>
-                  <div style="display:grid; gap:var(--spacing-sm);">
-                    <label style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                      <input type="radio" name="decision" value="remove"> Remove Content
-                    </label>
-                    <label style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                      <input type="radio" name="decision" value="keep"> Keep Content
-                    </label>
-                    <label style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                      <input type="radio" name="decision" value="label"> Label / Add Warning
-                    </label>
-                    <label style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                      <input type="radio" name="decision" value="escalate"> Escalate to Senior Moderator
-                    </label>
+            <!-- Evidence -->
+            <div class="table-card" style="margin-bottom:var(--spacing-lg);">
+              <div class="table-card-body">
+                <h3 style="margin:0 0 var(--spacing-sm); font-size:var(--font-size-md);">Evidence</h3>
+                <ul class="evidence-list" id="evidence-list"></ul>
+                <div id="evidence-empty" style="display:none; color:var(--color-text-muted); font-size:var(--font-size-sm);">No evidence attached.</div>
+              </div>
+            </div>
+
+            <!-- Community reviews -->
+            <div class="table-card" style="margin-bottom:var(--spacing-lg);">
+              <div class="table-card-body">
+                <h3 style="margin:0 0 var(--spacing-sm); font-size:var(--font-size-md);">Community Reviews</h3>
+                <ul class="review-list" id="review-list"></ul>
+                <div id="review-empty" style="display:none; color:var(--color-text-muted); font-size:var(--font-size-sm);">No community reviews yet.</div>
+              </div>
+            </div>
+
+            <!-- Community notes -->
+            <div class="table-card" style="margin-bottom:var(--spacing-lg);">
+              <div class="table-card-body">
+                <h3 style="margin:0 0 var(--spacing-sm); font-size:var(--font-size-md);">Community Notes</h3>
+                <ul class="note-list" id="note-list"></ul>
+                <div id="note-empty" style="display:none; color:var(--color-text-muted); font-size:var(--font-size-sm);">No community notes yet.</div>
+              </div>
+            </div>
+
+            <!-- Previous decisions -->
+            <div class="table-card" style="margin-bottom:var(--spacing-lg);" id="prev-decisions-card">
+              <div class="table-card-body">
+                <h3 style="margin:0 0 var(--spacing-sm); font-size:var(--font-size-md);">Previous Decisions</h3>
+                <ul class="review-list" id="prev-decision-list"></ul>
+              </div>
+            </div>
+
+            <!-- Decision form -->
+            <div class="decision-section">
+              <div class="table-card">
+                <div class="table-card-body">
+                  <h3 style="margin:0 0 var(--spacing-md); font-size:var(--font-size-md);">Make a Decision</h3>
+                  <div id="decision-form" style="display:grid; gap:var(--spacing-md);">
+                    <div>
+                      <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Decision Type</label>
+                      <select id="decision-type" class="form-input">
+                        <option value="remove_content">Remove Content</option>
+                        <option value="warn_user">Warn User</option>
+                        <option value="suspend_user">Suspend User</option>
+                        <option value="ban_user">Ban User</option>
+                        <option value="no_action">No Action (Dismiss)</option>
+                        <option value="request_more_info">Request More Info</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Reasoning (required, 10+ characters)</label>
+                      <textarea id="decision-reasoning" class="form-input" rows="4" placeholder="Why this decision? Cite the evidence and reviews considered."></textarea>
+                    </div>
+                    <div>
+                      <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Evidence Reviewed</label>
+                      <div id="evidence-checks"></div>
+                    </div>
+                    <div>
+                      <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Action Details (optional)</label>
+                      <textarea id="decision-action" class="form-input" rows="2" placeholder="What action was taken, e.g. 'Content removed from platform', 'User warned via email'."></textarea>
+                    </div>
+                    <div style="display:flex; gap:var(--spacing-sm); flex-wrap:wrap;">
+                      <button id="btn-submit-pending" class="btn btn-outline">Submit Decision (Pending)</button>
+                      <button id="btn-submit-execute" class="btn btn-accent">Submit &amp; Execute</button>
+                      <button id="btn-request-evidence" class="btn btn-outline">Request More Evidence</button>
+                    </div>
+                    <div id="decision-feedback" style="display:none; font-size:var(--font-size-sm);"></div>
                   </div>
                 </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="reasoning">Internal Reasoning <span style="color:var(--color-danger);">*</span></label>
-                  <textarea id="reasoning" class="form-input" rows="4" placeholder="Explain your reasoning for this decision (internal only, not shown publicly)..."></textarea>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="public-summary">Public Summary</label>
-                  <textarea id="public-summary" class="form-input" rows="3" placeholder="Brief public-facing explanation of the decision (optional)..."></textarea>
-                </div>
-
-                <div style="margin-top:var(--spacing-md);">
-                  <div class="phase-banner" style="font-size:var(--font-size-sm);">
-                    <strong>Phase 2:</strong> Decision will be saved to the database and trigger notifications when backend is connected.
-                  </div>
-                  <button type="submit" class="btn btn-accent" style="width:100%; margin-top:var(--spacing-sm);">
-                    <i data-lucide="send"></i> Publish Decision
-                  </button>
-                </div>
-              </form>
+              </div>
             </div>
 
           </div>
@@ -208,9 +204,244 @@
     </div>
   </div>
 
+  <!-- Evidence request modal -->
+  <div class="modal-backdrop" id="evidence-modal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">Request More Evidence</h3>
+      <div style="display:grid; gap:var(--spacing-md); margin-top:var(--spacing-md);">
+        <div>
+          <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Request Type</label>
+          <select id="request-type" class="form-input">
+            <option value="additional_evidence">Additional Evidence</option>
+            <option value="clarification">Clarification</option>
+            <option value="platform_data">Platform Data</option>
+            <option value="expert_opinion">Expert Opinion</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Details (required, 10+ characters)</label>
+          <textarea id="request-details" class="form-input" rows="4" placeholder="What information do you need from the reporter?"></textarea>
+        </div>
+        <div style="display:flex; gap:var(--spacing-sm); justify-content:flex-end;">
+          <button id="request-cancel" class="btn btn-outline">Cancel</button>
+          <button id="request-send" class="btn btn-accent">Send Request</button>
+        </div>
+        <div id="request-feedback" style="display:none; font-size:var(--font-size-sm);"></div>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="../../public/js/main.js"></script>
-  <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
+  <script type="module">
+    import { fetchReportForModeration, createDecision, createEvidenceRequest } from '../../public/js/moderation.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const reportId = params.get('id');
+
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Moderator';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function statusBadge(status) {
+      const map = {
+        awaiting_moderator: 'badge-danger',
+        needs_evidence: 'badge-warning',
+        under_review: 'badge-info',
+        resolved: 'badge-success',
+        rejected: 'badge-neutral',
+        submitted: 'badge-info',
+        pending_review: 'badge-info'
+      };
+      return `<span class="badge ${map[status] || 'badge-neutral'}">${esc(status).replace(/_/g, ' ')}</span>`;
+    }
+
+    function decisionLabel(dt) {
+      return dt.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    let evidenceFiles = [];
+
+    async function load() {
+      if (!reportId) {
+        document.getElementById('detail-loading').style.display = 'none';
+        const errEl = document.getElementById('detail-error');
+        errEl.textContent = 'No report ID provided. Open this page from the Moderation Queue.';
+        errEl.style.display = '';
+        return;
+      }
+
+      try {
+        const data = await fetchReportForModeration(reportId);
+        const report = data.report;
+
+        document.getElementById('detail-loading').style.display = 'none';
+        document.getElementById('detail-content').style.display = '';
+
+        document.getElementById('report-ref').textContent = report.reference_number || 'Report';
+        document.getElementById('d-reference').textContent = report.reference_number || '—';
+        document.getElementById('d-status').innerHTML = statusBadge(report.status);
+        document.getElementById('d-category').textContent = (report.report_categories && report.report_categories.name) || '—';
+        document.getElementById('d-platform').textContent = report.platform || '—';
+        document.getElementById('d-url').innerHTML = report.content_url
+          ? `<a href="${esc(report.content_url)}" target="_blank" rel="noopener">${esc(report.content_url)}</a>` : '—';
+        document.getElementById('d-priority').textContent = report.priority || '—';
+        document.getElementById('d-created').textContent = report.created_at ? new Date(report.created_at).toLocaleString() : '—';
+        document.getElementById('d-reviewcount').textContent = report.review_count ?? 0;
+        document.getElementById('d-description').textContent = report.description || '—';
+
+        // Evidence
+        evidenceFiles = data.evidence || [];
+        const evList = document.getElementById('evidence-list');
+        const evChecks = document.getElementById('evidence-checks');
+        if (evidenceFiles.length === 0) {
+          document.getElementById('evidence-empty').style.display = '';
+        } else {
+          evList.innerHTML = evidenceFiles.map(ev => `
+            <li>
+              <a href="${esc(ev.storage_url || '#')}" target="_blank" rel="noopener">${esc(ev.file_name || 'evidence')}</a>
+              <span style="color:var(--color-text-muted);"> — ${esc(ev.file_type || '')} ${ev.file_size ? `(${Math.round(ev.file_size / 1024)} KB)` : ''}</span>
+              ${ev.description ? `<div style="color:var(--color-text-muted);">${esc(ev.description)}</div>` : ''}
+            </li>`).join('');
+          evChecks.innerHTML = evidenceFiles.map((ev, i) => `
+            <label class="evidence-check">
+              <input type="checkbox" value="${esc(ev.file_name || `evidence-${i + 1}`)}" checked>
+              ${esc(ev.file_name || `evidence-${i + 1}`)}
+            </label>`).join('');
+        }
+
+        // Reviews
+        const reviews = data.reviews || [];
+        if (reviews.length === 0) {
+          document.getElementById('review-empty').style.display = '';
+        } else {
+          document.getElementById('review-list').innerHTML = reviews.map(r => `
+            <li>
+              <strong>${decisionLabel(r.decision)}</strong>
+              ${r.confidence ? `<span style="color:var(--color-text-muted);"> — confidence ${r.confidence}/5</span>` : ''}
+              <span style="color:var(--color-text-muted); float:right;">${new Date(r.created_at).toLocaleDateString()}</span>
+              ${r.notes ? `<div style="color:var(--color-text-muted); margin-top:4px;">${esc(r.notes)}</div>` : ''}
+            </li>`).join('');
+        }
+
+        // Notes
+        const notes = data.notes || [];
+        if (notes.length === 0) {
+          document.getElementById('note-empty').style.display = '';
+        } else {
+          document.getElementById('note-list').innerHTML = notes.map(n => `
+            <li>
+              ${esc(n.content)}
+              <div style="color:var(--color-text-muted); margin-top:4px; font-size:var(--font-size-xs);">
+                👍 ${n.helpful_count ?? 0} · 👎 ${n.not_helpful_count ?? 0}
+                ${n.sources ? ` · sources: ${esc(n.sources)}` : ''}
+              </div>
+            </li>`).join('');
+        }
+
+        // Previous decisions
+        const decisions = data.decisions || [];
+        if (decisions.length > 0) {
+          document.getElementById('prev-decision-list').innerHTML = decisions.map(d => `
+            <li>
+              <strong>${decisionLabel(d.decision_type)}</strong>
+              <span class="badge ${d.decision_status === 'executed' ? 'badge-executed' : 'badge-pending'}">${esc(d.decision_status)}</span>
+              <span style="color:var(--color-text-muted); float:right;">${new Date(d.created_at).toLocaleDateString()}</span>
+              <div style="color:var(--color-text-muted); margin-top:4px;">${esc(d.reasoning)}</div>
+            </li>`).join('');
+        } else {
+          document.getElementById('prev-decisions-card').style.display = 'none';
+        }
+
+      } catch (e) {
+        document.getElementById('detail-loading').style.display = 'none';
+        const errEl = document.getElementById('detail-error');
+        errEl.textContent = e.message || 'Failed to load report.';
+        errEl.style.display = '';
+      }
+    }
+
+    function feedback(msg, isError) {
+      const el = document.getElementById('decision-feedback');
+      el.textContent = msg;
+      el.style.color = isError ? 'var(--color-danger, #dc2626)' : 'var(--color-success, #16a34a)';
+      el.style.display = '';
+    }
+
+    async function submitDecision(execute) {
+      const decisionType = document.getElementById('decision-type').value;
+      const reasoning = document.getElementById('decision-reasoning').value.trim();
+      const actionTaken = document.getElementById('decision-action').value.trim();
+      const evidenceReviewed = Array.from(document.querySelectorAll('#evidence-checks input:checked')).map(cb => cb.value);
+
+      if (reasoning.length < 10) {
+        feedback('Reasoning must be at least 10 characters.', true);
+        return;
+      }
+
+      try {
+        await createDecision({
+          report_id: reportId,
+          decision_type: decisionType,
+          reasoning,
+          evidence_reviewed: evidenceReviewed,
+          action_taken: actionTaken || undefined,
+          execute
+        });
+        feedback(execute ? 'Decision submitted and executed. The report has been resolved.' : 'Decision submitted as pending. Execute it from the Decisions page.', false);
+        setTimeout(() => { window.location.href = 'decisions.html'; }, 1200);
+      } catch (e) {
+        feedback(e.message || 'Failed to submit decision.', true);
+      }
+    }
+
+    document.getElementById('btn-submit-pending').addEventListener('click', () => submitDecision(false));
+    document.getElementById('btn-submit-execute').addEventListener('click', () => submitDecision(true));
+
+    // Evidence request modal
+    const modal = document.getElementById('evidence-modal');
+    document.getElementById('btn-request-evidence').addEventListener('click', () => {
+      document.getElementById('decision-type').value = 'request_more_info';
+      modal.classList.add('open');
+    });
+    document.getElementById('request-cancel').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.getElementById('request-send').addEventListener('click', async () => {
+      const requestType = document.getElementById('request-type').value;
+      const requestDetails = document.getElementById('request-details').value.trim();
+      const fb = document.getElementById('request-feedback');
+      if (requestDetails.length < 10) {
+        fb.textContent = 'Details must be at least 10 characters.';
+        fb.style.color = '#dc2626';
+        fb.style.display = '';
+        return;
+      }
+      try {
+        await createEvidenceRequest({
+          report_id: reportId,
+          request_type: requestType,
+          request_details: requestDetails
+        });
+        fb.textContent = 'Request sent. The report has been paused for more evidence.';
+        fb.style.color = '#16a34a';
+        fb.style.display = '';
+        setTimeout(() => { window.location.href = 'evidence-requests.html'; }, 1200);
+      } catch (e) {
+        fb.textContent = e.message || 'Failed to send request.';
+        fb.style.color = '#dc2626';
+        fb.style.display = '';
+      }
+    });
+
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();
       document.getElementById('user-dropdown').classList.toggle('open');
@@ -218,10 +449,8 @@
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
     });
-    document.getElementById('decision-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      alert('Phase 2: Decision submission will be wired to the backend API.');
-    });
+
+    load();
   </script>
   <script>lucide.createIcons();</script>
 </body>

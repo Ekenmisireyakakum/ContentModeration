@@ -78,6 +78,10 @@ const VALID_REVIEW_DECISIONS = ['escalate', 'needs_more_info', 'reject', 'approv
 const VALID_RATINGS = ['helpful', 'not_helpful'];
 const VALID_APPLICATION_DECISIONS = ['approved', 'rejected'];
 
+const VALID_DECISION_TYPES = ['remove_content', 'warn_user', 'suspend_user', 'ban_user', 'no_action', 'request_more_info'];
+const VALID_REQUEST_TYPES = ['additional_evidence', 'clarification', 'platform_data', 'expert_opinion'];
+const VALID_RESPONSE_STATUSES = ['fulfilled', 'declined'];
+
 const validateSubmitReview = (req, res, next) => {
   const { report_id, decision, confidence, notes } = req.body || {};
   const details = [];
@@ -190,6 +194,84 @@ const validateProcessApplication = (req, res, next) => {
   next();
 };
 
+const validateCreateDecision = (req, res, next) => {
+  const { report_id, decision_type, reasoning, evidence_reviewed, action_taken, execute } = req.body || {};
+  const details = [];
+
+  if (typeof report_id !== 'string' || !UUID_REGEX.test(report_id)) {
+    details.push('report_id must be a valid UUID');
+  }
+  if (!VALID_DECISION_TYPES.includes(decision_type)) {
+    details.push('decision_type must be one of: remove_content, warn_user, suspend_user, ban_user, no_action, request_more_info');
+  }
+  if (typeof reasoning !== 'string' || reasoning.trim().length < 10 || reasoning.length > 4000) {
+    details.push('reasoning is required and must be 10-4000 characters');
+  }
+  if (evidence_reviewed !== undefined && evidence_reviewed !== null) {
+    if (!Array.isArray(evidence_reviewed) || evidence_reviewed.some((e) => typeof e !== 'string')) {
+      details.push('evidence_reviewed must be an array of strings');
+    }
+  }
+  if (action_taken !== undefined && action_taken !== null) {
+    if (typeof action_taken !== 'string' || action_taken.length > 2000) {
+      details.push('action_taken must be a string of at most 2000 characters');
+    }
+  }
+  if (execute !== undefined && typeof execute !== 'boolean') {
+    details.push('execute must be a boolean');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateExecuteDecision = (req, res, next) => {
+  const { action_taken } = req.body || {};
+  const details = [];
+
+  if (action_taken !== undefined && action_taken !== null) {
+    if (typeof action_taken !== 'string' || action_taken.length > 2000) {
+      details.push('action_taken must be a string of at most 2000 characters');
+    }
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateEvidenceRequest = (req, res, next) => {
+  const { report_id, request_type, request_details } = req.body || {};
+  const details = [];
+
+  if (typeof report_id !== 'string' || !UUID_REGEX.test(report_id)) {
+    details.push('report_id must be a valid UUID');
+  }
+  if (!VALID_REQUEST_TYPES.includes(request_type)) {
+    details.push('request_type must be one of: additional_evidence, clarification, platform_data, expert_opinion');
+  }
+  if (typeof request_details !== 'string' || request_details.trim().length < 10 || request_details.length > 2000) {
+    details.push('request_details is required and must be 10-2000 characters');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateRespondToRequest = (req, res, next) => {
+  const { response_text, status } = req.body || {};
+  const details = [];
+
+  if (typeof response_text !== 'string' || response_text.trim().length < 5 || response_text.length > 2000) {
+    details.push('response_text is required and must be 5-2000 characters');
+  }
+  if (status !== undefined && !VALID_RESPONSE_STATUSES.includes(status)) {
+    details.push('status must be one of: fulfilled, declined');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
 module.exports = {
   validateRegister,
   validateLogin,
@@ -199,5 +281,9 @@ module.exports = {
   validateUpdateNote,
   validateRateNote,
   validateSubmitApplication,
-  validateProcessApplication
+  validateProcessApplication,
+  validateCreateDecision,
+  validateExecuteDecision,
+  validateEvidenceRequest,
+  validateRespondToRequest
 };

@@ -11,12 +11,10 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid moderator session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('moderator');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -32,10 +30,11 @@
         <ul class="sidebar-nav-list">
           <li><a href="moderator-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
           <li><a href="moderation-queue.html" class="sidebar-nav-link active"><i data-lucide="list"></i> Moderation Queue</a></li>
-          <li><a href="moderation-details.html" class="sidebar-nav-link"><i data-lucide="file-search"></i> Moderation Details</a></li>
           <li><a href="decisions.html" class="sidebar-nav-link"><i data-lucide="check-square"></i> Decisions</a></li>
-          <li><a href="appeals-management.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals Management</a></li>
+          <li><a href="evidence-requests.html" class="sidebar-nav-link"><i data-lucide="file-question"></i> Evidence Requests</a></li>
           <li><a href="moderation-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Moderation History</a></li>
+          <li><a href="stats.html" class="sidebar-nav-link"><i data-lucide="bar-chart-3"></i> My Stats</a></li>
+          <li><a href="appeals-management.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals Management</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
@@ -62,20 +61,15 @@
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+              <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New cases in queue</div>
-                  <div class="notif-item-body">3 reports have reached reviewer consensus and are ready for a decision.</div>
-                  <div class="notif-item-time">30 min ago</div>
-                </div>
+              <div class="notif-list" id="notif-list">
+                <div style="padding:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
               </div>
               <div class="notif-dropdown-footer">
                 <a href="#">View all notifications</a>
@@ -84,12 +78,12 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">MJ</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Morgan Jensen</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="stats.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -101,94 +95,53 @@
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Moderation Queue</h1>
-            <span style="color:var(--color-text-muted); font-size:var(--font-size-sm);">12 items waiting<!-- DEMO DATA --></span>
+            <span id="queue-count" style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</span>
           </div>
 
           <!-- Filter Bar -->
-          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap;">
-            <select class="form-input" style="width:auto;">
-              <option value="">All Categories</option>
-              <option>Hate Speech</option>
-              <option>Misinformation</option>
-              <option>Harassment</option>
-              <option>Spam</option>
-              <option>Violence</option>
-            </select>
-            <select class="form-input" style="width:auto;">
+          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
+            <input type="text" id="filter-search" class="form-input" style="width:200px;" placeholder="Search by reference...">
+            <select id="filter-priority" class="form-input" style="width:auto;">
               <option value="">All Priorities</option>
-              <option>High</option>
-              <option>Medium</option>
-              <option>Low</option>
+              <option value="urgent">Urgent</option>
+              <option value="high">High</option>
+              <option value="normal">Normal</option>
+              <option value="low">Low</option>
             </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Platforms</option>
-              <option>Twitter/X</option>
-              <option>Facebook</option>
-              <option>YouTube</option>
-              <option>TikTok</option>
+            <select id="filter-category" class="form-input" style="width:auto;">
+              <option value="">All Categories</option>
             </select>
+            <button id="filter-btn" class="btn btn-outline">Apply Filters</button>
           </div>
 
           <div class="table-card">
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="queue-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="queue-table" style="display:none;">
                 <thead>
                   <tr>
                     <th>Report ID</th>
-                    <th>Reviewer Consensus</th>
+                    <th>Platform</th>
                     <th>Category</th>
                     <th>Priority</th>
+                    <th>Reviews</th>
                     <th>Age</th>
                     <th>Action</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>#RPT-042</td>
-                    <td><span class="badge badge-danger">Violation (4/5)</span></td>
-                    <td>Hate Speech</td>
-                    <td><span class="badge badge-danger">High</span></td>
-                    <td>1h</td>
-                    <td><a href="moderation-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 12px;">Decide</a></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-041</td>
-                    <td><span class="badge badge-warning">Split (3/5)</span></td>
-                    <td>Misinformation</td>
-                    <td><span class="badge badge-warning">Medium</span></td>
-                    <td>3h</td>
-                    <td><a href="moderation-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 12px;">Decide</a></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-039</td>
-                    <td><span class="badge badge-danger">Violation (5/5)</span></td>
-                    <td>CSAM</td>
-                    <td><span class="badge badge-danger">High</span></td>
-                    <td>4h</td>
-                    <td><a href="moderation-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 12px;">Decide</a></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-038</td>
-                    <td><span class="badge badge-success">Not Violation (4/5)</span></td>
-                    <td>Spam</td>
-                    <td><span class="badge badge-info">Low</span></td>
-                    <td>1d</td>
-                    <td><a href="moderation-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 12px;">Decide</a></td>
-                  </tr>
-                  <tr>
-                    <td>#RPT-036</td>
-                    <td><span class="badge badge-warning">Split (3/5)</span></td>
-                    <td>Harassment</td>
-                    <td><span class="badge badge-warning">Medium</span></td>
-                    <td>2d</td>
-                    <td><a href="moderation-details.html" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 12px;">Decide</a></td>
-                  </tr>
-                </tbody>
+                <tbody id="queue-tbody"></tbody>
               </table>
+              <div id="queue-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No escalated reports are waiting for a decision. Reports appear here after 5 community reviews.</div>
+              <div id="queue-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);">Failed to load data.</div>
             </div>
           </div>
 
+          <!-- Pagination -->
+          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+            <button id="page-prev" class="btn btn-outline" disabled>Previous</button>
+            <span id="page-info" style="display:flex; align-items:center; font-size:var(--font-size-sm); color:var(--color-text-muted);"></span>
+            <button id="page-next" class="btn btn-outline" disabled>Next</button>
+          </div>
         </div>
       </main>
     </div>
@@ -196,6 +149,117 @@
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
+  <script type="module">
+    import { fetchModerationQueue } from '../../public/js/moderation.js';
+    import { fetchCategories } from '../../public/js/reports.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const LIMIT = 20;
+    let currentPage = 1;
+    let totalItems = 0;
+
+    function relativeTime(dateStr) {
+      const diff = Date.now() - new Date(dateStr).getTime();
+      const mins = Math.floor(diff / 60000);
+      if (mins < 60) return `${mins}m`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `${hrs}h`;
+      return `${Math.floor(hrs / 24)}d`;
+    }
+
+    function priorityBadge(priority) {
+      if (!priority) return '<span class="badge badge-neutral">—</span>';
+      const map = { urgent: 'badge-danger', high: 'badge-danger', normal: 'badge-warning', low: 'badge-info' };
+      const cls = map[priority.toLowerCase()] || 'badge-neutral';
+      return `<span class="badge ${cls}">${priority}</span>`;
+    }
+
+    // Set user display from session
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Moderator';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    // Populate category filter
+    try {
+      const cats = await fetchCategories();
+      const sel = document.getElementById('filter-category');
+      cats.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = c.name;
+        sel.appendChild(opt);
+      });
+    } catch (e) { /* categories filter optional */ }
+
+    async function loadQueue(page) {
+      currentPage = page;
+      const priority = document.getElementById('filter-priority').value;
+      const category_id = document.getElementById('filter-category').value;
+      const search = document.getElementById('filter-search').value.trim();
+
+      document.getElementById('queue-loading').style.display = '';
+      document.getElementById('queue-table').style.display = 'none';
+      document.getElementById('queue-empty').style.display = 'none';
+      document.getElementById('queue-error').style.display = 'none';
+
+      const filters = { page, limit: LIMIT };
+      if (priority) filters.priority = priority;
+      if (category_id) filters.category_id = category_id;
+      if (search) filters.platform = search;
+
+      try {
+        const data = await fetchModerationQueue(filters);
+        const reports = data.reports || [];
+        totalItems = data.total ?? reports.length;
+
+        document.getElementById('queue-count').textContent = `${totalItems} report${totalItems !== 1 ? 's' : ''} awaiting a decision`;
+        document.getElementById('queue-loading').style.display = 'none';
+
+        if (reports.length === 0) {
+          document.getElementById('queue-empty').style.display = '';
+        } else {
+          const tbody = document.getElementById('queue-tbody');
+          tbody.innerHTML = reports.map(r => {
+            const refNum = r.reference_number || '—';
+            const category = (r.report_categories && r.report_categories.name) || '—';
+            const platform = r.platform || '—';
+            const reviews = r.review_count ?? 0;
+            const age = r.updated_at ? relativeTime(r.updated_at) : '—';
+            return `<tr>
+              <td>${refNum}</td>
+              <td>${platform}</td>
+              <td>${category}</td>
+              <td>${priorityBadge(r.priority)}</td>
+              <td>${reviews}</td>
+              <td>${age}</td>
+              <td><a href="moderation-details.html?id=${encodeURIComponent(r.id)}" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 12px;">Decide</a></td>
+            </tr>`;
+          }).join('');
+          document.getElementById('queue-table').style.display = '';
+        }
+
+        const totalPages = Math.ceil(totalItems / LIMIT) || 1;
+        document.getElementById('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('page-prev').disabled = currentPage <= 1;
+        document.getElementById('page-next').disabled = currentPage >= totalPages;
+      } catch (e) {
+        document.getElementById('queue-loading').style.display = 'none';
+        document.getElementById('queue-error').style.display = '';
+        document.getElementById('queue-error').textContent = e.message || 'Failed to load data.';
+        document.getElementById('queue-count').textContent = '—';
+      }
+    }
+
+    document.getElementById('filter-btn').addEventListener('click', () => loadQueue(1));
+    document.getElementById('page-prev').addEventListener('click', () => loadQueue(currentPage - 1));
+    document.getElementById('page-next').addEventListener('click', () => loadQueue(currentPage + 1));
+
+    loadQueue(1);
+  </script>
   <script>
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();

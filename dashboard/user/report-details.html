@@ -145,6 +145,13 @@
               <p id="evidence-empty" style="color:var(--color-text-muted);">No evidence attached to this report.</p>
             </div>
 
+            <!-- Evidence requests from moderators -->
+            <div class="card" id="ereq-card" style="display:none; margin-bottom:var(--spacing-xl);">
+              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Moderator Evidence Requests</h2>
+              <div id="ereq-list" style="display:flex; flex-direction:column; gap:var(--spacing-md);"></div>
+              <p id="ereq-empty" style="color:var(--color-text-muted);">No evidence requests for this report.</p>
+            </div>
+
             <!-- Status history timeline -->
             <div class="card" style="margin-bottom:var(--spacing-xl);">
               <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Status History</h2>
@@ -189,6 +196,7 @@
 
   <script type="module">
     import { fetchReportById, uploadEvidence } from '../../public/js/reports.js';
+    import { fetchMyEvidenceRequests, respondToEvidenceRequest } from '../../public/js/moderation.js';
 
     const STATUS_LABELS = {
       submitted: 'Submitted',
@@ -460,8 +468,68 @@
       uploadBtn.disabled = false;
     });
 
+    async function loadEvidenceRequests() {
+      const card = document.getElementById('ereq-card');
+      const list = document.getElementById('ereq-list');
+      const empty = document.getElementById('ereq-empty');
+      try {
+        const data = await fetchMyEvidenceRequests({ report_id: reportId });
+        const requests = (data.requests || []).filter(r => r.status === 'pending' || r.status === 'fulfilled' || r.status === 'declined');
+        if (requests.length === 0) { card.style.display = 'none'; return; }
+        card.style.display = '';
+        empty.style.display = 'none';
+        list.innerHTML = '';
+        requests.forEach((r) => {
+          const item = document.createElement('div');
+          item.style.cssText = 'border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-md);';
+          const typeLabel = r.request_type.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+          let html = `<div style="font-weight:600; margin-bottom:4px;">${typeLabel} <span style="font-weight:400; color:var(--color-text-muted); font-size:var(--font-size-sm);">— ${r.status}</span></div>`;
+          html += `<p style="margin:0 0 var(--spacing-sm); color:var(--color-text-secondary);">${r.request_details}</p>`;
+          if (r.response_text) {
+            html += `<div style="margin-top:var(--spacing-sm); font-size:var(--font-size-sm); color:var(--color-text-muted);"><strong>Your response:</strong> ${r.response_text}</div>`;
+          }
+          if (r.status === 'pending') {
+            html += `
+              <textarea class="form-input" rows="3" data-ereq-response="${r.id}" placeholder="Describe or paste links to the additional evidence..." style="margin-bottom:var(--spacing-sm);"></textarea>
+              <div style="display:flex; gap:var(--spacing-sm);">
+                <button class="btn btn-accent" data-ereq-fulfill="${r.id}">Submit Response</button>
+                <button class="btn btn-outline" data-ereq-decline="${r.id}">Decline</button>
+              </div>`;
+          }
+          item.innerHTML = html;
+          list.appendChild(item);
+        });
+
+        list.querySelectorAll('[data-ereq-fulfill]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.ereqFulfill;
+          const ta = list.querySelector(`[data-ereq-response="${id}"]`);
+          if (!ta || ta.value.trim().length < 5) { alert('Please write a response of at least 5 characters.'); return; }
+          btn.disabled = true;
+          try {
+            await respondToEvidenceRequest(id, ta.value.trim(), 'fulfilled');
+            await loadReport();
+            await loadEvidenceRequests();
+          } catch (e) { alert(e.message || 'Failed to submit response.'); btn.disabled = false; }
+        }));
+        list.querySelectorAll('[data-ereq-decline]').forEach(btn => btn.addEventListener('click', async () => {
+          const id = btn.dataset.ereqDecline;
+          const reason = prompt('Optional: why are you declining? (min 5 characters)', 'I cannot provide this information.');
+          if (!reason || reason.trim().length < 5) return;
+          btn.disabled = true;
+          try {
+            await respondToEvidenceRequest(id, reason.trim(), 'declined');
+            await loadReport();
+            await loadEvidenceRequests();
+          } catch (e) { alert(e.message || 'Failed to decline request.'); btn.disabled = false; }
+        }));
+      } catch (e) {
+        card.style.display = 'none';
+      }
+    }
+
     if (reportId) {
       loadReport();
+      loadEvidenceRequests();
     } else {
       showError('No report ID provided. Open this page from My Reports.');
     }
