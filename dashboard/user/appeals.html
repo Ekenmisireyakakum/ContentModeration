@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Appeals | ContentModeration</title>
+  <title>My Appeals | ContentModeration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.5); display:none; align-items:center; justify-content:center; z-index:200; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:#fff; border-radius:12px; padding:var(--spacing-lg); width:min(560px, 92vw); max-height:90vh; overflow-y:auto; }
+  </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid user session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('user');
   </script>
-
 
   <div class="dashboard-layout">
 
@@ -58,27 +61,22 @@
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">Appeals</span>
+            <span class="breadcrumb-current">My Appeals</span>
           </nav>
         </div>
         <div class="header-actions">
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+              <span class="notif-badge" id="notif-count" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
                 <button class="notif-mark-read">Mark all read</button>
               </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Report #RPT-001 updated</div>
-                  <div class="notif-item-body">Your report has moved to Under Review.</div>
-                  <div class="notif-item-time">2 hours ago</div>
-                </div>
+              <div class="notif-list" id="notif-list">
+                <div style="padding:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
               </div>
               <div class="notif-dropdown-footer">
                 <a href="notifications.html">View all notifications</a>
@@ -87,8 +85,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Loading...</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -102,63 +100,306 @@
       </header>
 
       <main class="dashboard-content">
-
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">My Appeals</h1>
-            <a href="submit-report.html" class="btn btn-accent">
+            <button class="btn btn-accent" id="new-appeal-btn">
               <i data-lucide="plus"></i> File New Appeal
-            </a>
+            </button>
+          </div>
+
+          <p style="color:var(--color-text-muted); font-size:var(--font-size-sm); margin-bottom:var(--spacing-lg);">
+            You can appeal a moderation decision on any of your resolved or rejected reports within 14 days of the decision.
+          </p>
+
+          <!-- Filter -->
+          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
+            <select id="filter-status" class="form-input" style="width:auto;">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="under_review">Under Review</option>
+              <option value="upheld">Upheld</option>
+              <option value="denied">Denied</option>
+              <option value="withdrawn">Withdrawn</option>
+            </select>
+            <button id="filter-btn" class="btn btn-outline">Apply</button>
           </div>
 
           <div class="table-card">
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="a-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="a-table" style="display:none;">
                 <thead>
                   <tr>
                     <th>Appeal ID</th>
-                    <th>Report ID</th>
-                    <th>Original Decision</th>
-                    <th>Date Appealed</th>
+                    <th>Report</th>
                     <th>Status</th>
+                    <th>Filed</th>
+                    <th>Deadline</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>#APL-003</td>
-                    <td><a href="report-details.html">#RPT-018</a></td>
-                    <td>Dismissed</td>
-                    <td>2024-05-28</td>
-                    <td><span class="badge badge-warning">Under Review</span></td>
-                  </tr>
-                  <tr>
-                    <td>#APL-002</td>
-                    <td><a href="report-details.html">#RPT-012</a></td>
-                    <td>No Action Taken</td>
-                    <td>2024-05-10</td>
-                    <td><span class="badge badge-success">Upheld</span></td>
-                  </tr>
-                  <tr>
-                    <td>#APL-001</td>
-                    <td><a href="report-details.html">#RPT-007</a></td>
-                    <td>Dismissed</td>
-                    <td>2024-04-20</td>
-                    <td><span class="badge badge-danger">Denied</span></td>
-                  </tr>
-                </tbody>
+                <tbody id="a-tbody"></tbody>
               </table>
+              <div id="a-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">
+                You haven't filed any appeals yet. You can appeal resolved or rejected reports.
+              </div>
+              <div id="a-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);"></div>
             </div>
           </div>
-        </div>
 
+          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+            <button id="page-prev" class="btn btn-outline" disabled>Previous</button>
+            <span id="page-info" style="display:flex; align-items:center; font-size:var(--font-size-sm); color:var(--color-text-muted);"></span>
+            <button id="page-next" class="btn btn-outline" disabled>Next</button>
+          </div>
+        </div>
       </main>
+    </div>
+  </div>
+
+  <!-- New appeal modal -->
+  <div class="modal-backdrop" id="appeal-modal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">File an Appeal</h3>
+      <p style="color:var(--color-text-muted); font-size:var(--font-size-sm); margin-bottom:var(--spacing-md);">
+        Appeals can only be filed on reports that were resolved or rejected. You may appeal each report once.
+      </p>
+      <div style="display:grid; gap:var(--spacing-md);">
+        <div>
+          <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Report to Appeal</label>
+          <select id="appeal-report" class="form-input">
+            <option value="">Loading your reports...</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Grounds for Appeal (required, 10+ characters)</label>
+          <textarea id="appeal-grounds" class="form-input" rows="5"
+            placeholder="Explain why you believe the decision was incorrect. Be specific about what was missed or misidentified."></textarea>
+        </div>
+        <div>
+          <label style="display:block; font-size:var(--font-size-xs); font-weight:600; color:var(--color-text-muted); margin-bottom:4px;">Additional Evidence (optional)</label>
+          <textarea id="appeal-evidence" class="form-input" rows="3"
+            placeholder="Paste any new links, screenshots, or context that supports your appeal."></textarea>
+        </div>
+        <div style="display:flex; gap:var(--spacing-sm); justify-content:flex-end;">
+          <button id="appeal-cancel" class="btn btn-outline">Cancel</button>
+          <button id="appeal-submit" class="btn btn-accent">Submit Appeal</button>
+        </div>
+        <div id="appeal-feedback" style="display:none; font-size:var(--font-size-sm);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail modal -->
+  <div class="modal-backdrop" id="detail-modal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;" id="detail-title">Appeal Details</h3>
+      <div id="detail-body"></div>
+      <div style="margin-top:var(--spacing-lg); display:flex; justify-content:flex-end; gap:var(--spacing-sm);">
+        <button id="detail-withdraw" class="btn btn-outline" style="display:none; color:var(--color-danger);">Withdraw Appeal</button>
+        <button id="detail-close" class="btn btn-outline">Close</button>
+      </div>
+      <div id="detail-feedback" style="display:none; font-size:var(--font-size-sm); margin-top:var(--spacing-sm);"></div>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
+  <script type="module">
+    import { fetchAppeals, createAppeal, withdrawAppeal, fetchAppeal } from '../../public/js/appeals.js';
+    import { fetchMyReports } from '../../public/js/reports.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'User';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    const LIMIT = 20;
+    let currentPage = 1;
+    let totalItems = 0;
+    let appeals = [];
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function statusBadge(status) {
+      const map = {
+        pending: 'badge-warning',
+        under_review: 'badge-info',
+        upheld: 'badge-success',
+        denied: 'badge-danger',
+        withdrawn: 'badge-neutral'
+      };
+      return `<span class="badge ${map[status] || 'badge-neutral'}">${esc(status).replace('_', ' ')}</span>`;
+    }
+
+    async function load(page) {
+      currentPage = page;
+      const status = document.getElementById('filter-status').value;
+
+      document.getElementById('a-loading').style.display = '';
+      document.getElementById('a-table').style.display = 'none';
+      document.getElementById('a-empty').style.display = 'none';
+      document.getElementById('a-error').style.display = 'none';
+
+      try {
+        const data = await fetchAppeals({ page, limit: LIMIT, status: status || undefined });
+        appeals = data.appeals || [];
+        totalItems = data.total ?? appeals.length;
+
+        document.getElementById('a-loading').style.display = 'none';
+
+        if (appeals.length === 0) {
+          document.getElementById('a-empty').style.display = '';
+        } else {
+          document.getElementById('a-tbody').innerHTML = appeals.map((a, i) => {
+            const ref = (a.reports && a.reports.reference_number) || '—';
+            const deadline = a.deadline ? new Date(a.deadline).toLocaleDateString() : '—';
+            const canWithdraw = a.status === 'pending';
+            return `<tr>
+              <td>${esc(a.reference_number)}</td>
+              <td><a href="report-details.html?id=${esc(a.report_id)}" style="color:var(--color-accent);">${esc(ref)}</a></td>
+              <td>${statusBadge(a.status)}</td>
+              <td>${new Date(a.created_at).toLocaleDateString()}</td>
+              <td>${deadline}</td>
+              <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;" data-view="${i}">View</button>
+                ${canWithdraw ? `<button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" data-withdraw="${i}">Withdraw</button>` : ''}
+              </td>
+            </tr>`;
+          }).join('');
+          document.getElementById('a-table').style.display = '';
+        }
+
+        const totalPages = Math.ceil(totalItems / LIMIT) || 1;
+        document.getElementById('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('page-prev').disabled = currentPage <= 1;
+        document.getElementById('page-next').disabled = currentPage >= totalPages;
+      } catch (e) {
+        document.getElementById('a-loading').style.display = 'none';
+        const errEl = document.getElementById('a-error');
+        errEl.textContent = e.message || 'Failed to load appeals.';
+        errEl.style.display = '';
+      }
+    }
+
+    // Table row actions
+    document.getElementById('a-tbody').addEventListener('click', async (e) => {
+      const viewBtn = e.target.closest('[data-view]');
+      const withdrawBtn = e.target.closest('[data-withdraw]');
+
+      if (viewBtn) {
+        const a = appeals[parseInt(viewBtn.dataset.view)];
+        if (!a) return;
+        const ref = (a.reports && a.reports.reference_number) || '—';
+        document.getElementById('detail-title').textContent = `${esc(a.reference_number)} — ${ref}`;
+        document.getElementById('detail-body').innerHTML = `
+          <div style="margin-bottom:var(--spacing-sm);"><strong>Status:</strong> ${statusBadge(a.status)}</div>
+          <div style="margin-bottom:var(--spacing-sm);"><strong>Filed:</strong> ${new Date(a.created_at).toLocaleString()}</div>
+          <div style="margin-bottom:var(--spacing-sm);"><strong>Deadline:</strong> ${a.deadline ? new Date(a.deadline).toLocaleString() : '—'}</div>
+          <div style="margin-bottom:var(--spacing-md);"><strong>Grounds:</strong><p style="color:var(--color-text-secondary); margin:4px 0 0;">${esc(a.grounds)}</p></div>
+          ${a.additional_evidence ? `<div style="margin-bottom:var(--spacing-md);"><strong>Additional evidence:</strong><p style="color:var(--color-text-secondary); margin:4px 0 0;">${esc(a.additional_evidence)}</p></div>` : ''}
+          ${a.reviewer_notes ? `<div style="margin-bottom:var(--spacing-md);"><strong>Reviewer notes:</strong><p style="color:var(--color-text-secondary); margin:4px 0 0;">${esc(a.reviewer_notes)}</p></div>` : ''}
+          ${a.resolved_at ? `<div><strong>Resolved:</strong> ${new Date(a.resolved_at).toLocaleString()}</div>` : ''}
+        `;
+        document.getElementById('detail-withdraw').style.display = a.status === 'pending' ? '' : 'none';
+        document.getElementById('detail-withdraw').dataset.id = a.id;
+        document.getElementById('detail-feedback').style.display = 'none';
+        document.getElementById('detail-modal').classList.add('open');
+      }
+
+      if (withdrawBtn) {
+        const a = appeals[parseInt(withdrawBtn.dataset.withdraw)];
+        if (!a || !confirm('Are you sure you want to withdraw this appeal?')) return;
+        try {
+          await withdrawAppeal(a.id);
+          load(currentPage);
+        } catch (e) {
+          alert(e.message || 'Failed to withdraw appeal.');
+        }
+      }
+    });
+
+    // Withdraw from detail modal
+    document.getElementById('detail-withdraw').addEventListener('click', async function() {
+      if (!confirm('Are you sure you want to withdraw this appeal?')) return;
+      try {
+        await withdrawAppeal(this.dataset.id);
+        document.getElementById('detail-modal').classList.remove('open');
+        load(currentPage);
+      } catch (e) {
+        const fb = document.getElementById('detail-feedback');
+        fb.textContent = e.message || 'Failed to withdraw.';
+        fb.style.color = '#dc2626';
+        fb.style.display = '';
+      }
+    });
+
+    document.getElementById('detail-close').addEventListener('click', () => document.getElementById('detail-modal').classList.remove('open'));
+    document.getElementById('detail-modal').addEventListener('click', (e) => { if (e.target === document.getElementById('detail-modal')) document.getElementById('detail-modal').classList.remove('open'); });
+
+    // New appeal modal
+    const appealModal = document.getElementById('appeal-modal');
+    document.getElementById('new-appeal-btn').addEventListener('click', async () => {
+      const preselect = new URLSearchParams(window.location.search).get('report_id');
+      // Load appealable reports
+      const sel = document.getElementById('appeal-report');
+      sel.innerHTML = '<option value="">Loading...</option>';
+      try {
+        const data = await fetchMyReports({ limit: 100 });
+        const appealable = (data.reports || []).filter(r => ['resolved', 'rejected'].includes(r.status));
+        if (appealable.length === 0) {
+          sel.innerHTML = '<option value="">No appealable reports found (need resolved or rejected status)</option>';
+        } else {
+          sel.innerHTML = '<option value="">Select a report...</option>' +
+            appealable.map(r => `<option value="${esc(r.id)}" ${preselect === r.id ? 'selected' : ''}>${esc(r.reference_number)} — ${esc(r.status)}</option>`).join('');
+        }
+      } catch (e) {
+        sel.innerHTML = '<option value="">Failed to load reports</option>';
+      }
+      document.getElementById('appeal-grounds').value = '';
+      document.getElementById('appeal-evidence').value = '';
+      document.getElementById('appeal-feedback').style.display = 'none';
+      appealModal.classList.add('open');
+    });
+
+    document.getElementById('appeal-cancel').addEventListener('click', () => appealModal.classList.remove('open'));
+    appealModal.addEventListener('click', (e) => { if (e.target === appealModal) appealModal.classList.remove('open'); });
+
+    document.getElementById('appeal-submit').addEventListener('click', async () => {
+      const reportId = document.getElementById('appeal-report').value;
+      const grounds = document.getElementById('appeal-grounds').value.trim();
+      const additionalEvidence = document.getElementById('appeal-evidence').value.trim();
+      const fb = document.getElementById('appeal-feedback');
+
+      if (!reportId) { fb.textContent = 'Please select a report.'; fb.style.color = '#dc2626'; fb.style.display = ''; return; }
+      if (grounds.length < 10) { fb.textContent = 'Grounds must be at least 10 characters.'; fb.style.color = '#dc2626'; fb.style.display = ''; return; }
+
+      document.getElementById('appeal-submit').disabled = true;
+      try {
+        await createAppeal({ report_id: reportId, grounds, additional_evidence: additionalEvidence || undefined });
+        fb.textContent = 'Appeal filed successfully!';
+        fb.style.color = '#16a34a';
+        fb.style.display = '';
+        setTimeout(() => { appealModal.classList.remove('open'); load(1); }, 1200);
+      } catch (e) {
+        fb.textContent = e.message || 'Failed to file appeal.';
+        fb.style.color = '#dc2626';
+        fb.style.display = '';
+      }
+      document.getElementById('appeal-submit').disabled = false;
+    });
+
+    document.getElementById('filter-btn').addEventListener('click', () => load(1));
+    document.getElementById('page-prev').addEventListener('click', () => load(currentPage - 1));
+    document.getElementById('page-next').addEventListener('click', () => load(currentPage + 1));
+
     document.getElementById('user-menu-btn').addEventListener('click', function(e) {
       e.stopPropagation();
       document.getElementById('user-dropdown').classList.toggle('open');
@@ -166,6 +407,13 @@
     document.addEventListener('click', function() {
       document.getElementById('user-dropdown').classList.remove('open');
     });
+
+    load(1);
+
+    // Auto-open new appeal modal if arriving from report-details
+    if (new URLSearchParams(window.location.search).get('report_id')) {
+      document.getElementById('new-appeal-btn').click();
+    }
   </script>
   <script>lucide.createIcons();</script>
 </body>

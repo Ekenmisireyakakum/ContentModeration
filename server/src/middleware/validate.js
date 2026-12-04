@@ -194,6 +194,38 @@ const validateProcessApplication = (req, res, next) => {
   next();
 };
 
+const validateCreateAppeal = (req, res, next) => {
+  const { report_id, grounds } = req.body || {};
+  const details = [];
+
+  if (typeof report_id !== 'string' || !UUID_REGEX.test(report_id)) {
+    details.push('report_id must be a valid UUID');
+  }
+  if (typeof grounds !== 'string' || grounds.trim().length < 10 || grounds.length > 3000) {
+    details.push('grounds is required and must be 10–3000 characters');
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
+const validateResolveAppeal = (req, res, next) => {
+  const { outcome, reviewer_notes } = req.body || {};
+  const details = [];
+
+  if (!['upheld', 'denied'].includes(outcome)) {
+    details.push('outcome must be "upheld" or "denied"');
+  }
+  if (reviewer_notes !== undefined && reviewer_notes !== null) {
+    if (typeof reviewer_notes !== 'string' || reviewer_notes.length > 3000) {
+      details.push('reviewer_notes must be a string of at most 3000 characters');
+    }
+  }
+
+  if (details.length > 0) return next(collect(details));
+  next();
+};
+
 const validateCreateDecision = (req, res, next) => {
   const { report_id, decision_type, reasoning, evidence_reviewed, action_taken, execute } = req.body || {};
   const details = [];
@@ -285,5 +317,7 @@ module.exports = {
   validateCreateDecision,
   validateExecuteDecision,
   validateEvidenceRequest,
-  validateRespondToRequest
+  validateRespondToRequest,
+  validateCreateAppeal,
+  validateResolveAppeal
 };

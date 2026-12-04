@@ -387,7 +387,10 @@
       const appealBtn = document.getElementById('file-appeal-btn');
 
       if (report.status === 'needs_evidence') uploadBtn.style.display = '';
-      if (report.status === 'resolved' || report.status === 'rejected') appealBtn.style.display = '';
+      if (report.status === 'resolved' || report.status === 'rejected') {
+        appealBtn.href = `appeals.html?report_id=${encodeURIComponent(report.id)}`;
+        appealBtn.style.display = '';
+      }
     }
 
     async function loadReport() {
