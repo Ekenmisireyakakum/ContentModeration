@@ -205,7 +205,7 @@
     // Load queue
     try {
       const data = await fetchReviewQueue({ limit: 5, page: 1 });
-      const reviews = data.reviews || data.queue || [];
+      const reviews = data.reports || data.reviews || data.queue || [];
 
       document.getElementById('stat-queue').textContent = data.total ?? reviews.length;
       document.getElementById('queue-loading').style.display = 'none';

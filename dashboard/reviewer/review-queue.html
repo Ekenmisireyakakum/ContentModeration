@@ -210,7 +210,7 @@
 
       try {
         const data = await fetchReviewQueue(filters);
-        const reviews = data.reviews || data.queue || [];
+        const reviews = data.reports || data.reviews || data.queue || [];
         totalItems = data.total ?? reviews.length;
 
         document.getElementById('queue-count').textContent = `${totalItems} item${totalItems !== 1 ? 's' : ''} waiting`;
