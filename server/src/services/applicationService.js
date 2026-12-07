@@ -73,10 +73,7 @@ const listApplications = async ({ page = 1, limit = 20, status } = {}) => {
 
   let query = supabaseAdmin
     .from('reviewer_applications')
-    .select(
-      'id, user_id, status, motivation, specializations, reviewed_by, reviewed_at, created_at, profiles(full_name, email)',
-      { count: 'exact' }
-    );
+    .select('id, user_id, status, motivation, specializations, reviewed_by, reviewed_at, created_at', { count: 'exact' });
 
   if (status) query = query.eq('status', status);
 
@@ -86,8 +83,27 @@ const listApplications = async ({ page = 1, limit = 20, status } = {}) => {
 
   if (error) throw internal(error.message || 'Failed to fetch applications');
 
+  // Enrich each application with the applicant's profile (full_name)
+  // by fetching profiles separately — reviewer_applications.user_id references
+  // auth.users, not public.profiles, so PostgREST cannot resolve the join directly.
+  const applications = data || [];
+  if (applications.length > 0) {
+    const userIds = [...new Set(applications.map(a => a.user_id))];
+    const { data: profiles } = await supabaseAdmin
+      .from('profiles')
+      .select('id, full_name')
+      .in('id', userIds);
+
+    const profileMap = {};
+    (profiles || []).forEach(p => { profileMap[p.id] = p; });
+
+    applications.forEach(app => {
+      app.profile = profileMap[app.user_id] || { full_name: 'Unknown' };
+    });
+  }
+
   return {
-    applications: data || [],
+    applications,
     total: count || 0,
     page: parsedPage,
     limit: parsedLimit
@@ -128,6 +144,17 @@ const processApplication = async (applicationId, adminId, decision, notes) => {
       .from('profiles')
       .update({ role: 'reviewer' })
       .eq('id', application.user_id);
+
+    // Audit log
+    const { writeAuditLog } = require('./adminService');
+    await writeAuditLog({
+      actorId: adminId,
+      actorRole: 'admin',
+      action: 'reviewer_approved',
+      targetType: 'user',
+      targetId: application.user_id,
+      details: { application_id: applicationId }
+    });
   }
 
   const notificationBody = decision === 'approved'

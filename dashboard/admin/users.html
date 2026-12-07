@@ -9,18 +9,19 @@
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.5); display:none; align-items:center; justify-content:center; z-index:200; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:#fff; border-radius:12px; padding:var(--spacing-lg); width:min(520px,92vw); max-height:90vh; overflow-y:auto; }
+  </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid admin session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('admin');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <a href="../../public/index.html" class="logo">
@@ -42,19 +43,14 @@
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="admin-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -63,36 +59,22 @@
         </div>
         <div class="header-actions">
           <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">5</span><!-- DEMO DATA -->
+            <button class="notif-bell" aria-label="Notifications"><i data-lucide="bell"></i>
+              <span class="notif-badge" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New reviewer application</div>
-                  <div class="notif-item-body">User #U-1104 applied to become a reviewer.</div>
-                  <div class="notif-item-time">1 hour ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
+              <div class="notif-dropdown-header"><h3>Notifications</h3><button class="notif-mark-read">Mark all read</button></div>
+              <div class="notif-list" id="notif-list"></div>
+              <div class="notif-dropdown-footer"><a href="notifications.html">View all notifications</a></div>
             </div>
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">SA</div><!-- DEMO DATA -->
-              <span class="user-menu-name">System Admin</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">SA</div>
+              <span class="user-menu-name" id="user-menu-name">Admin</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -104,136 +86,186 @@
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">User Management</h1>
-            <button class="btn btn-accent"><i data-lucide="user-plus"></i> Invite User</button>
+            <span id="user-count" style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</span>
           </div>
 
-          <!-- Search & Filter Bar -->
           <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
-            <input type="text" class="form-input" placeholder="Search by name, email, or ID..." style="flex:1; min-width:200px;">
-            <select class="form-input" style="width:auto;">
+            <input type="text" id="filter-search" class="form-input" placeholder="Search by name..." style="flex:1; min-width:200px;">
+            <select id="filter-role" class="form-input" style="width:auto;">
               <option value="">All Roles</option>
-              <option>User</option>
-              <option>Reviewer</option>
-              <option>Moderator</option>
-              <option>Admin</option>
-              <option>Platform</option>
+              <option value="user">User</option>
+              <option value="reviewer">Reviewer</option>
+              <option value="moderator">Moderator</option>
+              <option value="admin">Admin</option>
+              <option value="platform">Platform</option>
             </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Statuses</option>
-              <option>Active</option>
-              <option>Suspended</option>
-              <option>Pending</option>
-            </select>
+            <button id="filter-btn" class="btn btn-outline">Search</button>
           </div>
 
           <div class="table-card">
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="u-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
+              <table class="data-table" id="u-table" style="display:none;">
                 <thead>
-                  <tr>
-                    <th>User ID</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                    <th>Joined</th>
-                    <th>Actions</th>
-                  </tr>
+                  <tr><th>Name</th><th>Email</th><th>Role</th><th>Reputation</th><th>Joined</th><th>Actions</th></tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>#U-0001</td>
-                    <td>Jamie Chen</td>
-                    <td>jamie.chen@email.com<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-primary">User</span></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2023-09-12<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>#U-0012</td>
-                    <td>Alex Rivera</td>
-                    <td>a.rivera@email.com<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-warning">Reviewer</span></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2023-10-05<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>#U-0028</td>
-                    <td>Morgan Jensen</td>
-                    <td>m.jensen@email.com<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-danger">Moderator</span></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2023-08-20<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>#U-0821</td>
-                    <td>Taylor Brooks</td>
-                    <td>t.brooks@email.com<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-primary">User</span></td>
-                    <td><span class="badge badge-warning">Suspended</span></td>
-                    <td>2023-11-14<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);">Reinstate</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>#U-1051</td>
-                    <td>Sam Patel</td>
-                    <td>s.patel@email.com<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-warning">Reviewer</span></td>
-                    <td><span class="badge badge-info">Pending</span></td>
-                    <td>2024-01-10<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>#U-1104</td>
-                    <td>Casey Nguyen</td>
-                    <td>c.nguyen@email.com<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-primary">User</span></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2024-01-14<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="u-tbody"></tbody>
               </table>
+              <div id="u-empty" style="display:none; padding:var(--spacing-lg); color:var(--color-text-muted);">No users found.</div>
+              <div id="u-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);"></div>
             </div>
           </div>
 
+          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
+            <button id="page-prev" class="btn btn-outline" disabled>Previous</button>
+            <span id="page-info" style="display:flex; align-items:center; font-size:var(--font-size-sm); color:var(--color-text-muted);"></span>
+            <button id="page-next" class="btn btn-outline" disabled>Next</button>
+          </div>
         </div>
       </main>
     </div>
   </div>
 
+  <!-- User detail + role change modal -->
+  <div class="modal-backdrop" id="user-modal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;" id="modal-name">User</h3>
+      <div id="modal-body" style="margin-bottom:var(--spacing-lg);"></div>
+      <div style="border-top:1px solid var(--color-border); padding-top:var(--spacing-lg);">
+        <h4 style="margin:0 0 var(--spacing-md); font-size:var(--font-size-sm); font-weight:600; color:var(--color-text-muted); text-transform:uppercase;">Change Role</h4>
+        <div style="display:flex; gap:var(--spacing-sm); flex-wrap:wrap; align-items:center;">
+          <select id="modal-role" class="form-input" style="width:auto;">
+            <option value="user">User</option>
+            <option value="reviewer">Reviewer</option>
+            <option value="moderator">Moderator</option>
+            <option value="admin">Admin</option>
+            <option value="platform">Platform</option>
+          </select>
+          <button id="modal-save-role" class="btn btn-accent">Save Role</button>
+          <button id="modal-close" class="btn btn-outline">Cancel</button>
+        </div>
+        <div id="modal-feedback" style="display:none; font-size:var(--font-size-sm); margin-top:var(--spacing-sm);"></div>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
+  <script type="module">
+    import { fetchUsers, changeUserRole } from '../../public/js/admin.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Admin';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    const LIMIT = 20;
+    let currentPage = 1;
+    let totalItems = 0;
+    let users = [];
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function roleBadge(role) {
+      const map = { admin:'badge-danger', moderator:'badge-warning', reviewer:'badge-info', platform:'badge-success', user:'badge-neutral' };
+      return `<span class="badge ${map[role]||'badge-neutral'}">${esc(role)}</span>`;
+    }
+
+    async function load(page) {
+      currentPage = page;
+      const search = document.getElementById('filter-search').value.trim();
+      const role = document.getElementById('filter-role').value;
+
+      ['u-loading','u-table','u-empty','u-error'].forEach(id => document.getElementById(id).style.display = id === 'u-loading' ? '' : 'none');
+
+      try {
+        const data = await fetchUsers({ page, limit: LIMIT, search: search || undefined, role: role || undefined });
+        users = data.users || [];
+        totalItems = data.total ?? users.length;
+
+        document.getElementById('user-count').textContent = `${totalItems} user${totalItems !== 1 ? 's' : ''}`;
+        document.getElementById('u-loading').style.display = 'none';
+
+        if (users.length === 0) {
+          document.getElementById('u-empty').style.display = '';
+        } else {
+          document.getElementById('u-tbody').innerHTML = users.map((u, i) => `<tr>
+            <td>${esc(u.full_name || '—')}</td>
+            <td>${esc(u.email || '—')}</td>
+            <td>${roleBadge(u.role)}</td>
+            <td>${u.reputation_score ?? 0}</td>
+            <td>${new Date(u.created_at).toLocaleDateString()}</td>
+            <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;" data-idx="${i}">Manage</button></td>
+          </tr>`).join('');
+          document.getElementById('u-table').style.display = '';
+        }
+
+        const totalPages = Math.ceil(totalItems / LIMIT) || 1;
+        document.getElementById('page-info').textContent = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('page-prev').disabled = currentPage <= 1;
+        document.getElementById('page-next').disabled = currentPage >= totalPages;
+      } catch (e) {
+        document.getElementById('u-loading').style.display = 'none';
+        const el = document.getElementById('u-error');
+        el.textContent = e.message || 'Failed to load users.';
+        el.style.display = '';
+      }
+    }
+
+    let activeUser = null;
+
+    document.getElementById('u-tbody').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-idx]');
+      if (!btn) return;
+      activeUser = users[parseInt(btn.dataset.idx)];
+      if (!activeUser) return;
+
+      document.getElementById('modal-name').textContent = activeUser.full_name || activeUser.email || 'User';
+      document.getElementById('modal-body').innerHTML = `
+        <div style="display:grid; gap:8px; font-size:var(--font-size-sm);">
+          <div><strong>Email:</strong> ${esc(activeUser.email || '—')}</div>
+          <div><strong>Role:</strong> ${roleBadge(activeUser.role)}</div>
+          <div><strong>Reputation:</strong> ${activeUser.reputation_score ?? 0}</div>
+          <div><strong>Joined:</strong> ${new Date(activeUser.created_at).toLocaleString()}</div>
+        </div>`;
+      document.getElementById('modal-role').value = activeUser.role || 'user';
+      document.getElementById('modal-feedback').style.display = 'none';
+      document.getElementById('user-modal').classList.add('open');
     });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
+
+    document.getElementById('modal-save-role').addEventListener('click', async () => {
+      if (!activeUser) return;
+      const newRole = document.getElementById('modal-role').value;
+      const fb = document.getElementById('modal-feedback');
+      try {
+        await changeUserRole(activeUser.id, newRole);
+        fb.textContent = `Role changed to ${newRole} successfully.`;
+        fb.style.color = '#16a34a';
+        fb.style.display = '';
+        setTimeout(() => { document.getElementById('user-modal').classList.remove('open'); load(currentPage); }, 1000);
+      } catch (e) {
+        fb.textContent = e.message || 'Failed to change role.';
+        fb.style.color = '#dc2626';
+        fb.style.display = '';
+      }
     });
+
+    document.getElementById('modal-close').addEventListener('click', () => document.getElementById('user-modal').classList.remove('open'));
+    document.getElementById('user-modal').addEventListener('click', e => { if (e.target === document.getElementById('user-modal')) document.getElementById('user-modal').classList.remove('open'); });
+
+    document.getElementById('filter-btn').addEventListener('click', () => load(1));
+    document.getElementById('filter-search').addEventListener('keydown', e => { if (e.key === 'Enter') load(1); });
+    document.getElementById('page-prev').addEventListener('click', () => load(currentPage - 1));
+    document.getElementById('page-next').addEventListener('click', () => load(currentPage + 1));
+
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+
+    load(1);
   </script>
   <script>lucide.createIcons();</script>
 </body>

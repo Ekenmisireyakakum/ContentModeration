@@ -11,16 +11,12 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid admin session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('admin');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <a href="../../public/index.html" class="logo">
@@ -42,19 +38,14 @@
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="admin-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -63,36 +54,22 @@
         </div>
         <div class="header-actions">
           <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">5</span><!-- DEMO DATA -->
+            <button class="notif-bell" aria-label="Notifications"><i data-lucide="bell"></i>
+              <span class="notif-badge" style="display:none;"></span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">New reviewer application</div>
-                  <div class="notif-item-body">User #U-1104 applied to become a reviewer.</div>
-                  <div class="notif-item-time">1 hour ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
+              <div class="notif-dropdown-header"><h3>Notifications</h3><button class="notif-mark-read">Mark all read</button></div>
+              <div class="notif-list" id="notif-list"></div>
+              <div class="notif-dropdown-footer"><a href="notifications.html">View all notifications</a></div>
             </div>
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">SA</div><!-- DEMO DATA -->
-              <span class="user-menu-name">System Admin</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">SA</div>
+              <span class="user-menu-name" id="user-menu-name">Admin</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -106,87 +83,61 @@
             <h1 class="dashboard-section-title">System Settings</h1>
           </div>
 
-          <!-- General Settings -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">General Settings</h2>
-            <div class="form-group">
-              <label class="form-label" for="platform-name">Platform Name</label>
-              <input type="text" id="platform-name" class="form-input" value="ContentModeration" placeholder="Platform display name">
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="contact-email">Contact Email</label>
-              <input type="email" id="contact-email" class="form-input" value="admin@contentmoderation.example" placeholder="admin@example.com">
-            </div>
-            <div style="margin-top:var(--spacing-md);">
-              <div class="phase-banner" style="font-size:var(--font-size-sm); margin-bottom:var(--spacing-sm);">
-                <strong>Phase 2:</strong> Save will persist settings to the database when backend is connected.
-              </div>
-              <button class="btn btn-accent" onclick="alert('Phase 2: Settings will be saved in Phase 2.')">
-                <i data-lucide="save"></i> Save General Settings
-              </button>
-            </div>
-          </div>
+          <div id="s-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading settings...</div>
+          <div id="s-error" style="display:none; padding:var(--spacing-lg); color:var(--color-danger);"></div>
 
-          <!-- Moderation Settings -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Moderation Settings</h2>
-            <div class="form-group">
-              <label class="form-label" for="review-threshold">Review Consensus Threshold</label>
-              <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-xs);">Minimum number of reviewer votes required before a report moves to the moderation queue.</p>
-              <input type="number" id="review-threshold" class="form-input" value="3" min="1" max="10" style="width:120px;">
-            </div>
-            <div class="form-group">
-              <label class="form-label" style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                <input type="checkbox" id="auto-escalate" checked style="width:auto;">
-                Auto-escalation for CSAM reports
-              </label>
-              <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-top:var(--spacing-xs);">Reports categorised as CSAM are immediately escalated to the highest-priority queue.</p>
-            </div>
-            <div class="form-group">
-              <label class="form-label" style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                <input type="checkbox" id="auto-notify" checked style="width:auto;">
-                Notify reporter on decision
-              </label>
-              <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-top:var(--spacing-xs);">Send an email notification to the reporter when a decision is published.</p>
-            </div>
-            <div style="margin-top:var(--spacing-md);">
-              <div class="phase-banner" style="font-size:var(--font-size-sm); margin-bottom:var(--spacing-sm);">
-                <strong>Phase 2:</strong> Moderation logic will be wired to the backend in Phase 2.
-              </div>
-              <button class="btn btn-accent" onclick="alert('Phase 2: Moderation settings will be saved in Phase 2.')">
-                <i data-lucide="save"></i> Save Moderation Settings
-              </button>
-            </div>
-          </div>
+          <div id="s-content" style="display:none;">
 
-          <!-- Notification Settings -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Notification Settings</h2>
-            <div class="form-group">
-              <label class="form-label" style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                <input type="checkbox" checked style="width:auto;"> Email notifications enabled
-              </label>
-            </div>
-            <div class="form-group">
-              <label class="form-label" style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer;">
-                <input type="checkbox" style="width:auto;"> Slack webhook (Phase 2)
-              </label>
-              <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-top:var(--spacing-xs);">Configure a Slack webhook URL to receive real-time moderation alerts.</p>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="webhook-url">Webhook URL <span class="demo-label">Ã¢â‚¬â€ Phase 2: Backend wiring pending</span></label>
-              <input type="url" id="webhook-url" class="form-input" placeholder="https://hooks.slack.com/services/..." disabled>
-            </div>
-            <div style="margin-top:var(--spacing-md);">
-              <div class="phase-banner" style="font-size:var(--font-size-sm); margin-bottom:var(--spacing-sm);">
-                <strong>Phase 2:</strong> Notification dispatch will be implemented with the backend.
+            <!-- General -->
+            <div class="card" style="margin-bottom:var(--spacing-lg);">
+              <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">General</h2>
+              <div class="form-group">
+                <label class="form-label">Platform Name</label>
+                <input type="text" id="s-platform-name" class="form-input" style="max-width:400px;">
               </div>
-              <button class="btn btn-accent" onclick="alert('Phase 2: Notification settings will be saved in Phase 2.')">
-                <i data-lucide="save"></i> Save Notification Settings
-              </button>
+              <div class="form-group">
+                <label class="form-label">Contact Email</label>
+                <input type="email" id="s-contact-email" class="form-input" style="max-width:400px;">
+              </div>
+              <button class="btn btn-accent" id="save-general"><i data-lucide="save"></i> Save General</button>
+              <div id="fb-general" style="display:none; font-size:var(--font-size-sm); margin-top:var(--spacing-sm);"></div>
             </div>
-          </div>
 
+            <!-- Moderation -->
+            <div class="card" style="margin-bottom:var(--spacing-lg);">
+              <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Moderation</h2>
+              <div class="form-group">
+                <label class="form-label">Review Threshold</label>
+                <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:4px;">Number of community reviews required before a report escalates to the moderation queue.</p>
+                <input type="number" id="s-review-threshold" class="form-input" min="1" max="20" style="width:120px;">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Appeal Deadline (days)</label>
+                <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:4px;">Days reporters have to file an appeal after a decision.</p>
+                <input type="number" id="s-appeal-deadline" class="form-input" min="1" max="90" style="width:120px;">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Evidence Request Expiry (days)</label>
+                <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:4px;">Days before an unanswered evidence request expires.</p>
+                <input type="number" id="s-evidence-expiry" class="form-input" min="1" max="30" style="width:120px;">
+              </div>
+              <div class="form-group">
+                <label style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer; font-weight:500;">
+                  <input type="checkbox" id="s-auto-escalate" style="width:auto;">
+                  Auto-escalate CSAM reports immediately
+                </label>
+              </div>
+              <div class="form-group">
+                <label style="display:flex; align-items:center; gap:var(--spacing-sm); cursor:pointer; font-weight:500;">
+                  <input type="checkbox" id="s-notify-reporter" style="width:auto;">
+                  Send in-app notification to reporter on decision
+                </label>
+              </div>
+              <button class="btn btn-accent" id="save-moderation"><i data-lucide="save"></i> Save Moderation Settings</button>
+              <div id="fb-moderation" style="display:none; font-size:var(--font-size-sm); margin-top:var(--spacing-sm);"></div>
+            </div>
+
+          </div>
         </div>
       </main>
     </div>
@@ -194,14 +145,86 @@
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
+  <script type="module">
+    import { fetchSettings, saveSettings } from '../../public/js/admin.js';
+    import { getStoredSession } from '../../public/js/auth.js';
+
+    const session = getStoredSession();
+    if (session && session.user) {
+      const name = session.user.full_name || session.user.email || 'Admin';
+      const initials = name.split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2);
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = name;
+    }
+
+    function byKey(settings) {
+      const map = {};
+      (settings || []).forEach(s => { map[s.key] = s.value; });
+      return map;
+    }
+
+    function showFeedback(id, msg, ok) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.color = ok ? '#16a34a' : '#dc2626';
+      el.style.display = '';
+      setTimeout(() => { el.style.display = 'none'; }, 3000);
+    }
+
+    async function loadSettings() {
+      try {
+        const data = await fetchSettings();
+        const s = byKey(data.settings);
+
+        document.getElementById('s-platform-name').value = s.platform_name ?? 'ContentModeration';
+        document.getElementById('s-contact-email').value = s.contact_email ?? '';
+        document.getElementById('s-review-threshold').value = s.review_threshold ?? 5;
+        document.getElementById('s-appeal-deadline').value = s.appeal_deadline_days ?? 14;
+        document.getElementById('s-evidence-expiry').value = s.evidence_request_expiry_days ?? 7;
+        document.getElementById('s-auto-escalate').checked = s.auto_escalate_on_csam === true || s.auto_escalate_on_csam === 'true';
+        document.getElementById('s-notify-reporter').checked = s.notify_reporter === true || s.notify_reporter === 'true';
+
+        document.getElementById('s-loading').style.display = 'none';
+        document.getElementById('s-content').style.display = '';
+      } catch (e) {
+        document.getElementById('s-loading').style.display = 'none';
+        const el = document.getElementById('s-error');
+        el.textContent = e.message || 'Failed to load settings.';
+        el.style.display = '';
+      }
+    }
+
+    document.getElementById('save-general').addEventListener('click', async () => {
+      try {
+        await saveSettings({
+          platform_name: JSON.stringify(document.getElementById('s-platform-name').value.trim()),
+          contact_email: JSON.stringify(document.getElementById('s-contact-email').value.trim())
+        });
+        showFeedback('fb-general', 'General settings saved.', true);
+      } catch (e) {
+        showFeedback('fb-general', e.message || 'Failed to save.', false);
+      }
     });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
+
+    document.getElementById('save-moderation').addEventListener('click', async () => {
+      try {
+        await saveSettings({
+          review_threshold: String(parseInt(document.getElementById('s-review-threshold').value, 10)),
+          appeal_deadline_days: String(parseInt(document.getElementById('s-appeal-deadline').value, 10)),
+          evidence_request_expiry_days: String(parseInt(document.getElementById('s-evidence-expiry').value, 10)),
+          auto_escalate_on_csam: document.getElementById('s-auto-escalate').checked ? 'true' : 'false',
+          notify_reporter: document.getElementById('s-notify-reporter').checked ? 'true' : 'false'
+        });
+        showFeedback('fb-moderation', 'Moderation settings saved.', true);
+      } catch (e) {
+        showFeedback('fb-moderation', e.message || 'Failed to save.', false);
+      }
     });
+
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+
+    loadSettings();
   </script>
   <script>lucide.createIcons();</script>
 </body>

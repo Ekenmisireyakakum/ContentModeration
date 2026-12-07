@@ -18,6 +18,7 @@ const applicationsRouter = require('./routes/applications');
 const moderationRouter = require('./routes/moderation');
 const appealsRouter = require('./routes/appeals');
 const platformRouter = require('./routes/platform');
+const adminRouter = require('./routes/admin');
 const { error } = require('./utils/response');
 
 const app = express();
@@ -60,9 +61,10 @@ app.use('/api/v1/applications', applicationsRouter);
 app.use('/api/v1/moderation', moderationRouter);
 app.use('/api/v1/appeals', appealsRouter);
 app.use('/api/v1/platform', platformRouter);
+app.use('/api/v1/admin', adminRouter);
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', phase: 9 });
+  res.json({ status: 'ok', phase: 10 });
 });
 
 // Global error handler
@@ -72,5 +74,5 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`ContentModeration API running on port ${PORT}`);
-  console.log('Phase 9 — notifications fully wired');
+  console.log('Phase 10 — admin tools API active');
 });
