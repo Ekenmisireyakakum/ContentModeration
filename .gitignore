@@ -19,3 +19,8 @@ Thumbs.db
 # Editor
 .vscode/
 *.swp
+
+# Temporary agent working files
+_tmp_*.json
+_tmp_*.mjs
+_check_inline.js
