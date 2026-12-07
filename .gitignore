@@ -1,0 +1,21 @@
+# Environment variables — NEVER commit these
+.env
+.env.*
+!.env.example
+server/.env
+
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp
