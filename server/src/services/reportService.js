@@ -455,6 +455,75 @@ const getCategories = async () => {
   return data || [];
 };
 
+// ---------------------------------------------------------------
+// Public transparency statistics — no auth required.
+// Returns aggregate counts suitable for the transparency page.
+// ---------------------------------------------------------------
+const getTransparencyStats = async () => {
+  // Totals by status
+  const { data: statusRows, error: sErr } = await supabaseAdmin
+    .from('reports')
+    .select('status');
+  if (sErr) throw internal(sErr.message);
+
+  const byStatus = {};
+  let total = 0;
+  (statusRows || []).forEach((r) => {
+    byStatus[r.status] = (byStatus[r.status] || 0) + 1;
+    total++;
+  });
+
+  // Totals by category (resolved only)
+  const { data: catRows, error: cErr } = await supabaseAdmin
+    .from('reports')
+    .select('report_categories(name, slug)')
+    .in('status', ['resolved', 'rejected']);
+  if (cErr) throw internal(cErr.message);
+
+  const byCategory = {};
+  (catRows || []).forEach((r) => {
+    if (r.report_categories) {
+      const name = r.report_categories.name;
+      byCategory[name] = (byCategory[name] || 0) + 1;
+    }
+  });
+
+  // Monthly resolved counts for the last 12 months
+  const { data: monthRows, error: mErr } = await supabaseAdmin
+    .from('reports')
+    .select('resolved_at')
+    .in('status', ['resolved', 'rejected'])
+    .not('resolved_at', 'is', null)
+    .gte('resolved_at', new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString());
+  if (mErr) throw internal(mErr.message);
+
+  const byMonth = {};
+  (monthRows || []).forEach((r) => {
+    const month = r.resolved_at.slice(0, 7); // YYYY-MM
+    byMonth[month] = (byMonth[month] || 0) + 1;
+  });
+
+  // Reviews & decisions counts
+  const [reviewsRes, decisionsRes, appealsRes] = await Promise.all([
+    supabaseAdmin.from('reviews').select('id', { count: 'exact', head: true }),
+    supabaseAdmin.from('moderation_decisions').select('id', { count: 'exact', head: true }),
+    supabaseAdmin.from('appeals').select('id', { count: 'exact', head: true })
+  ]);
+
+  return {
+    total_reports: total,
+    by_status: byStatus,
+    by_category: byCategory,
+    by_month: byMonth,
+    total_reviews: reviewsRes.count || 0,
+    total_decisions: decisionsRes.count || 0,
+    total_appeals: appealsRes.count || 0,
+    resolved: byStatus.resolved || 0,
+    rejected: byStatus.rejected || 0,
+    pending: (byStatus.pending_review || 0) + (byStatus.under_review || 0) + (byStatus.awaiting_moderator || 0)
+  };
+};
+
 module.exports = {
   normalizeUrl,
   generateReferenceNumber,
@@ -462,6 +531,7 @@ module.exports = {
   getReportsByUser,
   getAllReports,
   getPublicReports,
+  getTransparencyStats,
   getReportById,
   updateReportStatus,
   uploadEvidenceToStorage,

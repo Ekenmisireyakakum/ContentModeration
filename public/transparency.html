@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transparency Report | ContentModeration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/public.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .stats-hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--spacing-md);
+      margin: var(--spacing-xl) 0;
+    }
+    .stat-tile {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: var(--spacing-lg);
+      text-align: center;
+    }
+    .stat-tile .num {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--color-primary);
+    }
+    .stat-tile .lbl {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+      margin-top: 6px;
+    }
+    .chart-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: var(--spacing-md);
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      font-size: var(--font-size-sm);
+    }
+    .bar-label {
+      width: 160px;
+      flex-shrink: 0;
+      color: var(--color-text-secondary);
+      text-align: right;
+    }
+    .bar-track {
+      flex: 1;
+      background: var(--color-border);
+      border-radius: 6px;
+      height: 14px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: var(--color-primary, #1e3a5f);
+      transition: width 0.6s ease;
+    }
+    .bar-count {
+      width: 40px;
+      flex-shrink: 0;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+    .month-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 120px;
+      margin-top: var(--spacing-md);
+    }
+    .month-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .month-bar {
+      width: 100%;
+      background: var(--color-primary, #1e3a5f);
+      border-radius: 4px 4px 0 0;
+      min-height: 2px;
+      transition: height 0.4s ease;
+    }
+    .month-label {
+      font-size: 10px;
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+    .section-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: var(--spacing-xl);
+      margin-bottom: var(--spacing-xl);
+    }
+    .section-card h2 {
+      margin: 0 0 var(--spacing-md);
+      font-size: var(--font-size-xl);
+    }
+    .loading-pulse {
+      height: 20px;
+      background: var(--color-border);
+      border-radius: 4px;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="public-nav" id="main-nav">
+    <a href="index.html" class="nav-brand">
+      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
+      <li><a href="guidelines.html" class="nav-link">Guidelines</a></li>
+      <li><a href="public-reports.html" class="nav-link">Public Reports</a></li>
+      <li><a href="transparency.html" class="nav-link active">Transparency</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline" style="color:var(--color-text-secondary); border-color:var(--color-border);">Login</a>
+      <a href="register.html" class="btn btn-primary">Register</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Transparency Report</h1>
+      <p class="hero-subtitle">Live statistics on every report, review, and moderation decision made on the platform. Updated in real time.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div id="stats-error" style="display:none; padding:var(--spacing-lg); color:#dc2626; border:1px solid #dc2626; border-radius:8px; margin-bottom:var(--spacing-lg);"></div>
+
+      <!-- Key numbers -->
+      <div class="stats-hero" id="stats-hero">
+        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Total Reports</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Resolved</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">In Progress</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Community Reviews</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Decisions Made</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Appeals Filed</div></div>
+      </div>
+
+      <!-- Reports by category -->
+      <div class="section-card">
+        <h2>Reports by Category</h2>
+        <p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Resolved and rejected reports only.</p>
+        <div class="chart-bar-wrap" id="category-chart">
+          <div class="loading-pulse" style="height:14px; border-radius:6px;"></div>
+          <div class="loading-pulse" style="height:14px; border-radius:6px; width:80%;"></div>
+          <div class="loading-pulse" style="height:14px; border-radius:6px; width:60%;"></div>
+        </div>
+      </div>
+
+      <!-- Reports by status -->
+      <div class="section-card">
+        <h2>Reports by Status</h2>
+        <div class="chart-bar-wrap" id="status-chart">
+          <div class="loading-pulse" style="height:14px; border-radius:6px;"></div>
+          <div class="loading-pulse" style="height:14px; border-radius:6px; width:70%;"></div>
+        </div>
+      </div>
+
+      <!-- Monthly trend -->
+      <div class="section-card">
+        <h2>Monthly Decisions — Last 12 Months</h2>
+        <div class="month-chart" id="month-chart">
+          <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
+        </div>
+      </div>
+
+      <!-- Methodology note -->
+      <div class="section-card" style="background:var(--color-bg-alt, #f8fafc);">
+        <h2>Methodology</h2>
+        <ul style="color:var(--color-text-secondary); font-size:var(--font-size-sm); line-height:1.8; padding-left:var(--spacing-lg); margin:0;">
+          <li>All statistics are computed from live database counts — no sampling.</li>
+          <li>Reports with status <em>resolved</em> or <em>rejected</em> are counted as decided.</li>
+          <li>Reports <em>pending_review</em>, <em>under_review</em>, and <em>awaiting_moderator</em> are counted as in progress.</li>
+          <li>Community reviews are individual assessments submitted by approved reviewers.</li>
+          <li>Moderation decisions are final determinations made by moderators after community review.</li>
+          <li>Personally identifying information is never included in public statistics.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/logo.svg" alt="ContentModeration" height="32">
+          <p>A shared, transparent content moderation system for the open web.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="about.html">About</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="guidelines.html">Guidelines</a></li>
+            <li><a href="public-reports.html">Public Reports</a></li>
+            <li><a href="transparency.html">Transparency</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module">
+    const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    const API_BASE = isDev ? 'http://localhost:3000' : 'https://contentmoderation-api.onrender.com';
+
+    function fmt(n) { return Number(n || 0).toLocaleString(); }
+
+    function renderBarChart(containerId, data, maxVal) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      if (!data || Object.keys(data).length === 0) {
+        container.innerHTML = '<p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">No data yet.</p>';
+        return;
+      }
+      const sorted = Object.entries(data).sort((a, b) => b[1] - a[1]);
+      const max = maxVal || Math.max(...sorted.map(([, v]) => v), 1);
+
+      sorted.forEach(([label, count]) => {
+        const pct = Math.round((count / max) * 100);
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `
+          <div class="bar-label">${label.replace(/_/g, ' ')}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div class="bar-count">${fmt(count)}</div>`;
+        container.appendChild(row);
+      });
+    }
+
+    function renderMonthChart(data) {
+      const container = document.getElementById('month-chart');
+      container.innerHTML = '';
+      if (!data || Object.keys(data).length === 0) {
+        container.innerHTML = '<p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">No data yet.</p>';
+        return;
+      }
+
+      // Build 12-month window
+      const months = [];
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(1);
+        d.setMonth(d.getMonth() - i);
+        months.push(d.toISOString().slice(0, 7));
+      }
+
+      const max = Math.max(...months.map(m => data[m] || 0), 1);
+
+      months.forEach(month => {
+        const count = data[month] || 0;
+        const pct = Math.round((count / max) * 100);
+        const col = document.createElement('div');
+        col.className = 'month-col';
+        col.innerHTML = `
+          <div style="flex:1; display:flex; align-items:flex-end; width:100%;">
+            <div class="month-bar" style="height:${Math.max(pct, 2)}%;"></div>
+          </div>
+          <div class="month-label">${month.slice(5)}</div>`;
+        col.title = `${month}: ${count} resolved`;
+        container.appendChild(col);
+      });
+    }
+
+    async function load() {
+      try {
+        const res = await fetch(`${API_BASE}/api/v1/reports/stats`);
+        const body = await res.json().catch(() => null);
+        if (!res.ok) throw new Error((body && body.message) || 'Failed to load stats');
+        const stats = body.data && body.data.stats;
+        if (!stats) throw new Error('No stats data returned');
+
+        // Key numbers
+        const hero = document.getElementById('stats-hero');
+        hero.innerHTML = `
+          <div class="stat-tile"><div class="num">${fmt(stats.total_reports)}</div><div class="lbl">Total Reports</div></div>
+          <div class="stat-tile"><div class="num">${fmt(stats.resolved)}</div><div class="lbl">Resolved</div></div>
+          <div class="stat-tile"><div class="num">${fmt(stats.pending)}</div><div class="lbl">In Progress</div></div>
+          <div class="stat-tile"><div class="num">${fmt(stats.total_reviews)}</div><div class="lbl">Community Reviews</div></div>
+          <div class="stat-tile"><div class="num">${fmt(stats.total_decisions)}</div><div class="lbl">Decisions Made</div></div>
+          <div class="stat-tile"><div class="num">${fmt(stats.total_appeals)}</div><div class="lbl">Appeals Filed</div></div>`;
+
+        renderBarChart('category-chart', stats.by_category);
+        renderBarChart('status-chart', stats.by_status, stats.total_reports);
+        renderMonthChart(stats.by_month);
+
+      } catch (e) {
+        const el = document.getElementById('stats-error');
+        el.textContent = e.message || 'Failed to load transparency statistics.';
+        el.style.display = '';
+      }
+    }
+
+    load();
+  </script>
+  <script>
+    // Nav toggle for mobile
+    const navToggle = document.getElementById('nav-toggle');
+    const mainNav = document.getElementById('main-nav');
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', String(!expanded));
+        mainNav.classList.toggle('nav-open');
+      });
+    }
+    lucide.createIcons();
+  </script>
+</body>
+</html>

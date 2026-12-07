@@ -25,6 +25,9 @@ const upload = multer({
 // Public category list — must be registered BEFORE /:id
 router.get('/categories', reportController.getCategories);
 
+// Public transparency stats — no auth required
+router.get('/stats', reportController.getTransparencyStats);
+
 // Submit a report (auth + rate limited + validated)
 router.post('/', [verifyToken, reportLimiter, validateSubmitReport], reportController.submitReport);
 

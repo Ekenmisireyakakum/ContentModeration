@@ -212,9 +212,19 @@ const uploadEvidence = async (req, res, next) => {
   }
 };
 
+const getTransparencyStats = async (req, res, next) => {
+  try {
+    const stats = await reportService.getTransparencyStats();
+    return success(res, { stats });
+  } catch (err) {
+    next(err);
+  }
+};
+
 module.exports = {
   submitReport,
   getReports,
+  getTransparencyStats,
   getReportById,
   updateReportStatus,
   getCategories,
