@@ -1,23 +1,24 @@
 {
-  "cleanUrls": false,
-  "trailingSlash": false,
-  "rewrites": [
+  "version": 2,
+  "builds": [
     {
-      "source": "/dashboard/:path*",
-      "destination": "/dashboard/:path*"
+      "src": "**/*.html",
+      "use": "@vercel/static"
     },
     {
-      "source": "/public/:path*",
-      "destination": "/public/:path*"
+      "src": "**/*.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "**/*.js",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/assets/**",
+      "use": "@vercel/static"
     }
   ],
-  "headers": [
-    {
-      "source": "/(.*)\\.html",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-cache" },
-        { "key": "Content-Type", "value": "text/html; charset=utf-8" }
-      ]
-    }
+  "routes": [
+    { "src": "/(.*)", "dest": "/$1" }
   ]
 }
