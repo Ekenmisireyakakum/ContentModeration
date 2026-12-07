@@ -28,10 +28,15 @@ const RENDER_URL = process.env.RENDER_URL || 'https://contentmoderation-api.onre
 
 // Allow the production frontend, plus any localhost/127.0.0.1 origin
 // in development (Live Server, VS Code preview, etc. use varying ports).
+// Browsers send Origin as scheme+host only (no path), so we strip any
+// path from FRONTEND_URL before comparing.
 function corsOrigin(origin, callback) {
   if (!origin) return callback(null, true); // same-origin / non-browser clients
   const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-  if (isLocal || origin === FRONTEND_URL || origin === RENDER_URL) {
+  // Strip path from FRONTEND_URL so "https://host/path" matches origin "https://host"
+  let frontendOrigin = FRONTEND_URL;
+  try { frontendOrigin = new URL(FRONTEND_URL).origin; } catch (e) { /* use as-is */ }
+  if (isLocal || origin === frontendOrigin || origin === RENDER_URL) {
     return callback(null, true);
   }
   callback(new Error('Not allowed by CORS'));
