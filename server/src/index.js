@@ -62,7 +62,7 @@ app.use('/api/v1/appeals', appealsRouter);
 app.use('/api/v1/platform', platformRouter);
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', phase: 8 });
+  res.json({ status: 'ok', phase: 9 });
 });
 
 // Global error handler
@@ -72,5 +72,5 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`ContentModeration API running on port ${PORT}`);
-  console.log('Phase 8 — public transparency API active');
+  console.log('Phase 9 — notifications fully wired');
 });

@@ -63,6 +63,26 @@ const markAllRead = async (userId) => {
   return { updated: (data || []).length };
 };
 
+const deleteNotification = async (notificationId, userId) => {
+  const { error } = await supabaseAdmin
+    .from('notifications')
+    .delete()
+    .eq('id', notificationId)
+    .eq('user_id', userId);
+  if (error) throw internal(error.message || 'Failed to delete notification');
+};
+
+const deleteAllRead = async (userId) => {
+  const { data, error } = await supabaseAdmin
+    .from('notifications')
+    .delete()
+    .eq('user_id', userId)
+    .eq('is_read', true)
+    .select('id');
+  if (error) throw internal(error.message || 'Failed to clear notifications');
+  return { deleted: (data || []).length };
+};
+
 // Fire-and-forget: a notification failure must never fail the
 // API call that triggered it.
 const createNotification = async (userId, title, body, type = 'info') => {
@@ -78,4 +98,4 @@ const createNotification = async (userId, title, body, type = 'info') => {
   }
 };
 
-module.exports = { getNotifications, markRead, markAllRead, createNotification };
+module.exports = { getNotifications, markRead, markAllRead, deleteNotification, deleteAllRead, createNotification };

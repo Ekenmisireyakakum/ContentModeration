@@ -28,4 +28,22 @@ const markAllRead = async (req, res, next) => {
   }
 };
 
-module.exports = { getNotifications, markRead, markAllRead };
+const deleteNotification = async (req, res, next) => {
+  try {
+    await notificationService.deleteNotification(req.params.id, req.user.id);
+    return success(res, null, 200, 'Notification deleted');
+  } catch (err) {
+    next(err);
+  }
+};
+
+const deleteAllRead = async (req, res, next) => {
+  try {
+    const result = await notificationService.deleteAllRead(req.user.id);
+    return success(res, result, 200, 'Read notifications cleared');
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { getNotifications, markRead, markAllRead, deleteNotification, deleteAllRead };
