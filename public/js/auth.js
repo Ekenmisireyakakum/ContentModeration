@@ -99,12 +99,7 @@ export async function logout() {
     // Fire and forget — local session is cleared regardless
   }
   clearSession();
-  // Use a relative path so this works both on localhost and GitHub Pages
-  // auth.js lives in public/js/, so ../login.html resolves to public/login.html
-  const base = window.location.pathname.includes('/ContentModeration/')
-    ? '/ContentModeration/public/login.html'
-    : '/public/login.html';
-  window.location.href = base;
+  window.location.href = '/public/login.html';
 }
 
 /**
