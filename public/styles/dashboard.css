@@ -3,6 +3,22 @@
    Deep navy sidebar + teal gradient active tab + ice-gray workspace
    ============================================================ */
 
+/* Keep scrolling functional while hiding visible scrollbars on admin & dashboard views */
+html:has(body.dashboard-body),
+body.dashboard-body,
+body.dashboard-body * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:has(body.dashboard-body)::-webkit-scrollbar,
+body.dashboard-body::-webkit-scrollbar,
+body.dashboard-body *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 .dashboard-layout {
   display: grid;
   grid-template-columns: 248px 1fr;
