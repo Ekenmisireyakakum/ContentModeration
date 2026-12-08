@@ -16,6 +16,8 @@ const register = async (req, res, next) => {
   }
 };
 
+const { supabaseAdmin } = require('../config/supabase');
+
 const login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -23,14 +25,29 @@ const login = async (req, res, next) => {
     const user = result.user;
     const session = result.session;
 
-    // Pull the role from app_metadata (set during sign-up via options.data)
+    let profile = null;
+    try {
+      const { data } = await supabaseAdmin
+        .from('profiles')
+        .select('role, full_name')
+        .eq('id', user.id)
+        .single();
+      profile = data || null;
+    } catch (e) { /* fall back to metadata */ }
+
     const role =
+      (profile && profile.role) ||
       (user.app_metadata && user.app_metadata.role) ||
       (user.user_metadata && user.user_metadata.role) ||
       'user';
 
+    const full_name =
+      (profile && profile.full_name) ||
+      (user.user_metadata && user.user_metadata.full_name) ||
+      null;
+
     return success(res, {
-      user: { id: user.id, email: user.email, role },
+      user: { id: user.id, email: user.email, role, full_name },
       session: {
         access_token: session.access_token,
         refresh_token: session.refresh_token,

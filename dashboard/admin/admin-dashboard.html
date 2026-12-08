@@ -22,25 +22,43 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
-          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt="ContentModeration"></span>
           <span class="brand-wordmark">ContentModeration</span>
         </a>
-        <div class="sidebar-role-label">Admin</div>
+        <div class="sidebar-tagline">Safer. Fairer. Together.</div>
       </div>
-      <nav class="sidebar-nav">
+
+      <nav class="sidebar-nav" aria-label="Admin navigation">
         <ul class="sidebar-nav-list">
-          <li><a href="admin-dashboard.html" class="sidebar-nav-link active"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
-          <li><a href="users.html" class="sidebar-nav-link"><i data-lucide="users"></i> Users</a></li>
+          <li><a href="admin-dashboard.html" class="sidebar-nav-link active"><i data-lucide="layout-dashboard"></i> Admin Dashboard</a></li>
+          <li><a href="users.html" class="sidebar-nav-link"><i data-lucide="users"></i> User Management</a></li>
           <li><a href="reviewers.html" class="sidebar-nav-link"><i data-lucide="user-check"></i> Reviewers</a></li>
-          <li><a href="moderators.html" class="sidebar-nav-link"><i data-lucide="shield"></i> Moderators</a></li>
-          <li><a href="reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> Reports</a></li>
-          <li><a href="platforms.html" class="sidebar-nav-link"><i data-lucide="globe"></i> Platforms</a></li>
-          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
-          <li><a href="audit-logs.html" class="sidebar-nav-link"><i data-lucide="activity"></i> Audit Logs</a></li>
+          <li><a href="moderators.html" class="sidebar-nav-link"><i data-lucide="shield-check"></i> Moderators</a></li>
+          <li><a href="platforms.html" class="sidebar-nav-link"><i data-lucide="layers"></i> Platform Management</a></li>
+          <li><a href="reports.html" class="sidebar-nav-link"><i data-lucide="file-text"></i> Reports Overview</a></li>
+          <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="scale"></i> Appeals</a></li>
+          <li><a href="audit-logs.html" class="sidebar-nav-link"><i data-lucide="history"></i> Audit Logs</a></li>
           <li><a href="system-settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> System Settings</a></li>
+          <li><a href="../../public/guidelines.html" class="sidebar-nav-link"><i data-lucide="help-circle"></i> Help &amp; Support</a></li>
         </ul>
       </nav>
+
+      <div class="sidebar-promo-card">
+        <div class="sidebar-promo-shield">
+          <img src="../../public/assets/shield-mark.svg" alt="">
+        </div>
+        <p class="sidebar-promo-text">Keep the community safe and trustworthy.</p>
+        <a href="../../public/public-reports.html" class="btn btn-accent sidebar-promo-btn">View Platform</a>
+      </div>
+
       <div class="sidebar-footer">
+        <div class="sidebar-user-card">
+          <div class="sidebar-user-avatar" id="sidebar-user-avatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebar-user-name">Admin User</div>
+            <div class="sidebar-user-role">Super Administrator</div>
+          </div>
+        </div>
         <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
@@ -49,22 +67,30 @@
       <header class="dashboard-header">
         <div class="dashboard-header-left">
           <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <span class="breadcrumb-item"><a href="admin-dashboard.html">Home</a></span>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">Dashboard</span>
-          </nav>
+          <div class="header-search-wrap" id="header-search-wrap">
+            <span class="header-search-icon"><i data-lucide="search" width="16" height="16"></i></span>
+            <input
+              type="search"
+              id="admin-global-search"
+              class="header-search-input"
+              placeholder="Search users, reports, or content..."
+              autocomplete="off"
+              aria-label="Search users, reports, or content"
+            >
+            <div class="header-search-results" id="admin-search-results" role="listbox"></div>
+          </div>
         </div>
+
         <div class="header-actions">
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
+              <i data-lucide="bell" width="18" height="18"></i>
               <span class="notif-badge" style="display:none;">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
                 <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
+                <button class="notif-mark-read" type="button">Mark all read</button>
               </div>
               <div class="notif-list"></div>
               <div class="notif-dropdown-footer">
@@ -72,89 +98,263 @@
               </div>
             </div>
           </div>
+
           <div class="user-menu">
-            <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar" id="user-avatar">--</div>
-              <span class="user-menu-name" id="user-menu-name">Account</span>
-              <i data-lucide="chevron-down"></i>
+            <button class="user-menu-btn" id="user-menu-btn" type="button">
+              <div class="user-avatar" id="user-avatar">A</div>
+              <span class="user-menu-name" id="user-menu-name">Admin</span>
+              <i data-lucide="chevron-down" width="15" height="15"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="system-settings.html" class="user-dropdown-item"><i data-lucide="settings"></i> Settings</a>
+              <a href="system-settings.html" class="user-dropdown-item"><i data-lucide="settings" width="15" height="15"></i> Settings</a>
+              <a href="audit-logs.html" class="user-dropdown-item"><i data-lucide="history" width="15" height="15"></i> Audit Logs</a>
               <div class="user-dropdown-divider"></div>
-              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
+              <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out" width="15" height="15"></i> Logout</a>
             </div>
           </div>
         </div>
       </header>
 
       <main class="dashboard-content">
-        <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Admin Dashboard</h1>
-            <a href="reports.html" class="btn btn-outline btn-sm">Inspect Reports</a>
-          </div>
-
-          <!-- Live Stat Cards -->
-          <div class="stat-cards-grid">
-            <div class="stat-card">
-              <div class="stat-card-header"><div class="stat-card-icon"><i data-lucide="users"></i></div></div>
-              <div class="stat-value" id="stat-users">—</div>
-              <div class="stat-label">Total Users</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-header"><div class="stat-card-icon warning"><i data-lucide="file-text"></i></div></div>
-              <div class="stat-value" id="stat-reports">—</div>
-              <div class="stat-label">Total Reports</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-header"><div class="stat-card-icon success"><i data-lucide="user-check"></i></div></div>
-              <div class="stat-value" id="stat-reviewers">—</div>
-              <div class="stat-label">Active Reviewers</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-header"><div class="stat-card-icon accent"><i data-lucide="shield"></i></div></div>
-              <div class="stat-value" id="stat-pending-mod">—</div>
-              <div class="stat-label">Awaiting Moderation</div>
+        <!-- Hero Greeting Row -->
+        <div class="admin-hero-bar">
+          <div class="admin-hero-title-wrap">
+            <div class="admin-hero-emblem"><i data-lucide="shield" width="22" height="22"></i></div>
+            <div>
+              <h1 class="admin-hero-title">Admin Dashboard</h1>
+              <p class="admin-hero-subtitle" id="admin-welcome-text">Welcome back! Here's what's happening on your platform.</p>
             </div>
           </div>
 
-          <!-- Live Report Breakdown Chart -->
-          <div class="card mb-lg">
-            <div class="flex items-center justify-between mb-md">
-              <h2 style="font-size:var(--font-size-lg);">Reports by Status (Live Breakdown)</h2>
-              <a href="reports.html" class="text-accent" style="font-size:var(--font-size-sm); font-weight:600;">Manage Queue &rarr;</a>
+          <label class="admin-range-control" for="time-range-select">
+            <i data-lucide="calendar" width="15" height="15"></i>
+            <select id="time-range-select" class="admin-range-select" aria-label="Select date range">
+              <option value="7">Last 7 Days</option>
+              <option value="30" selected>Last 30 Days</option>
+              <option value="90">Last 90 Days</option>
+              <option value="all">All Time</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- 5-Card KPI Strip -->
+        <section class="admin-kpi-grid" aria-label="Platform summary metrics">
+          <div class="admin-kpi-card admin-kpi-card--blue">
+            <div class="admin-kpi-top">
+              <div class="admin-kpi-icon"><i data-lucide="users" width="20" height="20"></i></div>
+              <div style="min-width:0;">
+                <div class="admin-kpi-value" id="kpi-users">—</div>
+                <div class="admin-kpi-label">Total Users</div>
+              </div>
             </div>
-            <div class="mini-bar-list" id="admin-status-bars">
-              <p class="text-muted" style="font-size:var(--font-size-sm);">Loading live breakdown…</p>
+            <div class="admin-kpi-delta" id="kpi-users-delta">Loading…</div>
+          </div>
+
+          <div class="admin-kpi-card admin-kpi-card--mint">
+            <div class="admin-kpi-top">
+              <div class="admin-kpi-icon"><i data-lucide="file-text" width="20" height="20"></i></div>
+              <div style="min-width:0;">
+                <div class="admin-kpi-value" id="kpi-reports">—</div>
+                <div class="admin-kpi-label">Total Reports</div>
+              </div>
+            </div>
+            <div class="admin-kpi-delta" id="kpi-reports-delta">Loading…</div>
+          </div>
+
+          <div class="admin-kpi-card admin-kpi-card--amber">
+            <div class="admin-kpi-top">
+              <div class="admin-kpi-icon"><i data-lucide="check-circle-2" width="20" height="20"></i></div>
+              <div style="min-width:0;">
+                <div class="admin-kpi-value" id="kpi-resolved">—</div>
+                <div class="admin-kpi-label">Resolved Reports</div>
+              </div>
+            </div>
+            <div class="admin-kpi-delta" id="kpi-resolved-delta">Loading…</div>
+          </div>
+
+          <div class="admin-kpi-card admin-kpi-card--violet">
+            <div class="admin-kpi-top">
+              <div class="admin-kpi-icon"><i data-lucide="alert-triangle" width="20" height="20"></i></div>
+              <div style="min-width:0;">
+                <div class="admin-kpi-value" id="kpi-pending">—</div>
+                <div class="admin-kpi-label">Pending Review</div>
+              </div>
+            </div>
+            <div class="admin-kpi-delta admin-kpi-delta--warn" id="kpi-pending-delta">Loading…</div>
+          </div>
+
+          <div class="admin-kpi-card admin-kpi-card--emerald">
+            <div class="admin-kpi-top">
+              <div class="admin-kpi-icon"><i data-lucide="shield-check" width="20" height="20"></i></div>
+              <div style="min-width:0;">
+                <div class="admin-kpi-value" id="kpi-safety">—</div>
+                <div class="admin-kpi-label">Platform Safety</div>
+              </div>
+            </div>
+            <div class="admin-kpi-delta" id="kpi-safety-delta">Loading…</div>
+          </div>
+        </section>
+
+        <!-- Middle Bento Row: Analytics + Category Donut + System Status -->
+        <section class="admin-mid-grid">
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title-wrap">
+                <span class="admin-panel-icon"><i data-lucide="bar-chart-2" width="18" height="18"></i></span>
+                <h2 class="admin-panel-title">Platform Analytics</h2>
+              </div>
+              <a href="reports.html" class="admin-panel-link">View Details <i data-lucide="arrow-right" width="14" height="14"></i></a>
+            </div>
+
+            <div class="analytics-tabs" role="tablist" aria-label="Analytics view">
+              <button type="button" class="analytics-tab active" data-tab="reports" role="tab" aria-selected="true">Reports Trend</button>
+              <button type="button" class="analytics-tab" data-tab="users" role="tab" aria-selected="false">User Growth</button>
+              <button type="button" class="analytics-tab" data-tab="actions" role="tab" aria-selected="false">Moderation Actions</button>
+            </div>
+
+            <div class="chart-legend-inline" id="analytics-legend"></div>
+
+            <div class="analytics-chart-wrap" id="analytics-chart-wrap">
+              <div class="chart-tooltip" id="analytics-tooltip"></div>
+              <svg class="analytics-svg" id="analytics-svg" viewBox="0 0 640 215" preserveAspectRatio="none" aria-label="Platform analytics trend chart"></svg>
             </div>
           </div>
 
-          <!-- Recent System Audit Events -->
-          <div class="table-card">
-            <div class="table-card-header">
-              <span class="table-card-title">Recent System Events</span>
-              <a href="audit-logs.html" class="btn btn-outline btn-sm">View All Logs</a>
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title-wrap">
+                <span class="admin-panel-icon"><i data-lucide="file-bar-chart" width="18" height="18"></i></span>
+                <h2 class="admin-panel-title">Reports by Category</h2>
+              </div>
             </div>
-            <div class="table-card-body">
-              <div id="events-loading" style="padding:var(--spacing-lg);" class="text-muted">Loading recent events…</div>
-              <table class="data-table" id="events-table" style="display:none;">
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>Actor</th>
-                    <th>Action</th>
-                    <th>Target</th>
-                  </tr>
-                </thead>
-                <tbody id="events-tbody"></tbody>
-              </table>
-              <div id="events-empty" class="empty-state" style="display:none;">
-                <i data-lucide="activity" width="32" height="32"></i>
-                <p>No audit log events recorded yet.</p>
+
+            <div class="admin-donut-wrap">
+              <div class="admin-donut-svg-box">
+                <svg id="category-donut-svg" viewBox="0 0 120 120" aria-label="Reports by category breakdown"></svg>
+                <div class="admin-donut-center">
+                  <div class="admin-donut-total" id="category-donut-total">—</div>
+                  <div class="admin-donut-sub">Total</div>
+                </div>
+              </div>
+              <div class="admin-donut-legend" id="category-donut-legend">
+                <div class="text-muted" style="font-size:13px;">Loading categories…</div>
               </div>
             </div>
           </div>
-        </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title-wrap">
+                <h2 class="admin-panel-title">System Status</h2>
+              </div>
+            </div>
+
+            <div class="status-banner" id="system-status-banner">
+              <i data-lucide="check-circle-2" width="16" height="16"></i>
+              <span id="system-status-text">Checking Systems…</span>
+            </div>
+
+            <div class="status-service-list" id="system-service-list">
+              <div class="status-service-row">
+                <span class="status-service-name"><i data-lucide="database" width="15" height="15"></i> Database (Supabase)</span>
+                <span class="status-service-state muted" id="svc-db">Checking</span>
+              </div>
+              <div class="status-service-row">
+                <span class="status-service-name"><i data-lucide="server" width="15" height="15"></i> Backend API</span>
+                <span class="status-service-state muted" id="svc-api">Checking</span>
+              </div>
+              <div class="status-service-row">
+                <span class="status-service-name"><i data-lucide="lock" width="15" height="15"></i> Auth Session</span>
+                <span class="status-service-state muted" id="svc-auth">Checking</span>
+              </div>
+              <div class="status-service-row">
+                <span class="status-service-name"><i data-lucide="inbox" width="15" height="15"></i> Moderation Queue</span>
+                <span class="status-service-state muted" id="svc-queue">Checking</span>
+              </div>
+              <div class="status-service-row">
+                <span class="status-service-name"><i data-lucide="activity" width="15" height="15"></i> Audit Logging</span>
+                <span class="status-service-state muted" id="svc-audit">Checking</span>
+              </div>
+            </div>
+
+            <a href="system-settings.html" class="btn btn-outline btn-sm w-full" style="justify-content:center;">
+              View System Details <i data-lucide="arrow-right" width="14" height="14"></i>
+            </a>
+          </div>
+        </section>
+
+        <!-- Bottom Row: Recent Activities + User Management Overview + Quick Actions -->
+        <section class="admin-bottom-grid">
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title-wrap">
+                <span class="admin-panel-icon"><i data-lucide="zap" width="18" height="18"></i></span>
+                <h2 class="admin-panel-title">Recent Activities</h2>
+              </div>
+              <a href="audit-logs.html" class="admin-panel-link">View All <i data-lucide="arrow-right" width="14" height="14"></i></a>
+            </div>
+
+            <div class="activity-list" id="recent-activities-list">
+              <div class="text-muted" style="font-size:13px; padding:12px 0;">Loading recent activity…</div>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title-wrap">
+                <span class="admin-panel-icon"><i data-lucide="users" width="18" height="18"></i></span>
+                <h2 class="admin-panel-title">User Management Overview</h2>
+              </div>
+              <a href="users.html" class="admin-panel-link">View All <i data-lucide="arrow-right" width="14" height="14"></i></a>
+            </div>
+
+            <div class="admin-donut-wrap">
+              <div class="admin-donut-svg-box">
+                <svg id="user-donut-svg" viewBox="0 0 120 120" aria-label="Users by role breakdown"></svg>
+                <div class="admin-donut-center">
+                  <div class="admin-donut-total" id="user-donut-total">—</div>
+                  <div class="admin-donut-sub">Total Users</div>
+                </div>
+              </div>
+              <div class="admin-donut-legend" id="user-donut-legend">
+                <div class="text-muted" style="font-size:13px;">Loading role breakdown…</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel-header">
+              <div class="admin-panel-title-wrap">
+                <span class="admin-panel-icon"><i data-lucide="zap" width="18" height="18"></i></span>
+                <h2 class="admin-panel-title">Quick Actions</h2>
+              </div>
+            </div>
+
+            <div class="quick-actions-grid">
+              <a href="users.html" class="quick-action-tile">
+                <i data-lucide="users" width="20" height="20"></i>
+                <span>Manage Users</span>
+              </a>
+              <a href="reports.html" class="quick-action-tile">
+                <i data-lucide="file-text" width="20" height="20"></i>
+                <span>Review Reports</span>
+              </a>
+              <a href="system-settings.html" class="quick-action-tile">
+                <i data-lucide="settings" width="20" height="20"></i>
+                <span>Update Settings</span>
+              </a>
+              <a href="audit-logs.html" class="quick-action-tile">
+                <i data-lucide="history" width="20" height="20"></i>
+                <span>View Logs</span>
+              </a>
+            </div>
+
+            <button type="button" id="generate-report-btn" class="btn btn-accent quick-action-cta">
+              <i data-lucide="bar-chart-3" width="17" height="17"></i>
+              Generate Report
+            </button>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -162,74 +362,617 @@
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
   <script type="module">
-    import { fetchAdminStats, fetchAuditLogs } from '../../public/js/admin.js';
+    import { fetchAdminStats, fetchAuditLogs, fetchUsers } from '../../public/js/admin.js';
+    import { getStoredSession } from '../../public/js/auth.js';
     import { apiFetch } from '../../public/js/config.js';
 
-    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
 
-    // 1. Admin KPI stats
-    try {
-      const data = await fetchAdminStats();
-      const stats = data.stats || {};
-      document.getElementById('stat-users').textContent = (stats.total_users || 0).toLocaleString();
-      document.getElementById('stat-reports').textContent = (stats.total_reports || 0).toLocaleString();
-      document.getElementById('stat-reviewers').textContent = (stats.total_reviewers || 0).toLocaleString();
-      document.getElementById('stat-pending-mod').textContent = (stats.pending_moderation || 0).toLocaleString();
-    } catch {}
+    const state = {
+      adminStats: {},
+      transparencyStats: {},
+      reports: [],
+      users: [],
+      auditLogs: [],
+      activeTab: 'reports',
+      rangeDays: 30
+    };
 
-    // 2. Live status breakdown bars from /api/v1/reports/stats
-    try {
-      const res = await apiFetch('/api/v1/reports/stats');
-      const body = await res.json().catch(() => null);
-      const byStatus = body && body.data && body.data.stats && body.data.stats.by_status;
-      const barHost = document.getElementById('admin-status-bars');
-      if (byStatus && Object.keys(byStatus).length > 0) {
-        const entries = Object.entries(byStatus).sort((a, b) => b[1] - a[1]);
-        const maxVal = Math.max(...entries.map(([, v]) => v), 1);
-        barHost.innerHTML = entries.map(([label, count]) => {
-          const pct = Math.round((count / maxVal) * 100);
-          return `<div class="mini-bar-row">
-            <span class="mini-bar-label">${esc(label.replace(/_/g, ' '))}</span>
-            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
-            <span class="mini-bar-val">${Number(count).toLocaleString()}</span>
-          </div>`;
-        }).join('');
-      } else {
-        barHost.innerHTML = '<p class="text-muted" style="font-size:var(--font-size-sm);">No report status metrics available yet.</p>';
-      }
-    } catch {
-      document.getElementById('admin-status-bars').innerHTML = '<p class="text-muted" style="font-size:var(--font-size-sm);">Unable to load status breakdown.</p>';
+    // Hydrate admin profile labels
+    const session = getStoredSession();
+    if (session && session.user) {
+      const displayName = session.user.full_name || session.user.email || 'Admin';
+      const firstName = displayName.split(' ')[0];
+      const initials = displayName.split(/\s+/).map((p) => p[0] || '').join('').toUpperCase().slice(0, 2) || 'A';
+
+      document.getElementById('user-avatar').textContent = initials;
+      document.getElementById('user-menu-name').textContent = firstName;
+      document.getElementById('sidebar-user-avatar').textContent = initials;
+      document.getElementById('sidebar-user-name').textContent = displayName;
+      document.getElementById('admin-welcome-text').textContent =
+        `Welcome back, ${firstName}! Here's what's happening on your platform.`;
     }
 
-    // 3. Recent audit events
-    try {
-      const logData = await fetchAuditLogs({ limit: 8 });
-      const logs = logData.logs || [];
-      document.getElementById('events-loading').style.display = 'none';
-      if (logs.length === 0) {
-        document.getElementById('events-empty').style.display = '';
-      } else {
-        document.getElementById('events-tbody').innerHTML = logs.map((l) => `<tr>
-          <td>${new Date(l.created_at).toLocaleString()}</td>
-          <td>${esc(l.actor_name || l.actor_role || 'System')}</td>
-          <td><span class="badge badge-primary">${esc(String(l.action || '—').replace(/_/g, ' '))}</span></td>
-          <td><code>${esc(l.target_type || '')}${l.target_id ? ` #${esc(String(l.target_id).slice(0, 8))}` : ''}</code></td>
-        </tr>`).join('');
-        document.getElementById('events-table').style.display = '';
-      }
-    } catch {
-      document.getElementById('events-loading').textContent = 'Failed to load recent audit logs.';
+    // Relative time helper
+    function relativeTime(iso) {
+      const ts = new Date(iso).getTime();
+      if (Number.isNaN(ts)) return '—';
+      const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (sec < 60) return 'just now';
+      if (sec < 3600) return `${Math.floor(sec / 60)} min ago`;
+      if (sec < 86400) return `${Math.floor(sec / 3600)}h ago`;
+      if (sec < 604800) return `${Math.floor(sec / 86400)}d ago`;
+      return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
     }
-  </script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
+
+    // SVG Donut renderer
+    function renderDonut(svgId, legendId, totalElId, items, totalValue) {
+      const svg = document.getElementById(svgId);
+      const legend = document.getElementById(legendId);
+      document.getElementById(totalElId).textContent = Number(totalValue || 0).toLocaleString();
+
+      const radius = 44;
+      const circumference = 2 * Math.PI * radius;
+      const sum = items.reduce((acc, it) => acc + it.value, 0);
+
+      if (sum === 0) {
+        svg.innerHTML = `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="#e2e8f2" stroke-width="16"></circle>`;
+        legend.innerHTML = '<div class="text-muted" style="font-size:13px;">No records in this breakdown yet.</div>';
+        return;
+      }
+
+      let offset = 0;
+      const circles = items.filter((it) => it.value > 0).map((it) => {
+        const frac = it.value / sum;
+        const dash = frac * circumference;
+        const gap = circumference - dash;
+        const seg = `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="${it.color}" stroke-width="16" stroke-dasharray="${dash.toFixed(2)} ${gap.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"></circle>`;
+        offset += dash;
+        return seg;
+      }).join('');
+
+      svg.innerHTML = `<circle cx="60" cy="60" r="${radius}" fill="none" stroke="#f1f5f9" stroke-width="16"></circle>${circles}`;
+
+      legend.innerHTML = items.map((it) => {
+        const pct = Math.round((it.value / sum) * 100);
+        return `<div class="admin-donut-row">
+          <div class="admin-donut-key">
+            <span class="donut-dot" style="background:${it.color}"></span>
+            <span>${esc(it.label)}</span>
+          </div>
+          <div class="admin-donut-val">${pct}% <span class="text-muted" style="font-weight:500;">(${it.value})</span></div>
+        </div>`;
+      }).join('');
+    }
+
+    // Build daily buckets for analytics chart
+    function buildBuckets(days) {
+      const bucketCount = days === 'all' ? 12 : (days <= 7 ? 7 : 7);
+      const spanDays = days === 'all' ? 180 : Number(days);
+      const stepMs = (spanDays * 86400 * 1000) / bucketCount;
+      const now = Date.now();
+      const start = now - spanDays * 86400 * 1000;
+      const buckets = [];
+      for (let i = 0; i < bucketCount; i++) {
+        const bStart = start + i * stepMs;
+        const bEnd = start + (i + 1) * stepMs;
+        const d = new Date(bEnd);
+        const label = d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+        buckets.push({ start: bStart, end: bEnd, label });
+      }
+      return buckets;
+    }
+
+    function renderAnalyticsChart() {
+      const svg = document.getElementById('analytics-svg');
+      const legendEl = document.getElementById('analytics-legend');
+      const tooltip = document.getElementById('analytics-tooltip');
+      const wrap = document.getElementById('analytics-chart-wrap');
+      const buckets = buildBuckets(state.rangeDays);
+
+      let series = [];
+      if (state.activeTab === 'reports') {
+        series = [
+          {
+            name: 'Total Reports',
+            color: '#2563eb',
+            fill: 'rgba(37, 99, 235, 0.12)',
+            values: buckets.map((b) => state.reports.filter((r) => {
+              const t = new Date(r.created_at).getTime();
+              return t >= b.start && t <= b.end;
+            }).length)
+          },
+          {
+            name: 'Resolved',
+            color: '#0a9b75',
+            fill: 'rgba(10, 155, 117, 0.10)',
+            values: buckets.map((b) => state.reports.filter((r) => {
+              const t = new Date(r.resolved_at || r.updated_at || r.created_at).getTime();
+              return r.status === 'resolved' && t >= b.start && t <= b.end;
+            }).length)
+          },
+          {
+            name: 'Pending',
+            color: '#f59e0b',
+            fill: 'rgba(245, 158, 11, 0.08)',
+            values: buckets.map((b) => state.reports.filter((r) => {
+              const t = new Date(r.created_at).getTime();
+              return ['pending_review', 'under_review', 'awaiting_moderator', 'needs_evidence', 'submitted'].includes(r.status) && t >= b.start && t <= b.end;
+            }).length)
+          }
+        ];
+      } else if (state.activeTab === 'users') {
+        series = [
+          {
+            name: 'New Registrations',
+            color: '#2563eb',
+            fill: 'rgba(37, 99, 235, 0.14)',
+            values: buckets.map((b) => state.users.filter((u) => {
+              const t = new Date(u.created_at).getTime();
+              return t >= b.start && t <= b.end;
+            }).length)
+          },
+          {
+            name: 'Reviewers & Moderators',
+            color: '#0a9b75',
+            fill: 'rgba(10, 155, 117, 0.10)',
+            values: buckets.map((b) => state.users.filter((u) => {
+              const t = new Date(u.created_at).getTime();
+              return ['reviewer', 'moderator'].includes(u.role) && t >= b.start && t <= b.end;
+            }).length)
+          }
+        ];
+      } else {
+        series = [
+          {
+            name: 'Audit Events',
+            color: '#2563eb',
+            fill: 'rgba(37, 99, 235, 0.13)',
+            values: buckets.map((b) => state.auditLogs.filter((l) => {
+              const t = new Date(l.created_at).getTime();
+              return t >= b.start && t <= b.end;
+            }).length)
+          },
+          {
+            name: 'Resolved Cases',
+            color: '#0a9b75',
+            fill: 'rgba(10, 155, 117, 0.10)',
+            values: buckets.map((b) => state.reports.filter((r) => {
+              const t = new Date(r.resolved_at || r.updated_at || r.created_at).getTime();
+              return ['resolved', 'rejected'].includes(r.status) && t >= b.start && t <= b.end;
+            }).length)
+          }
+        ];
+      }
+
+      legendEl.innerHTML = series.map((s) => `
+        <span class="chart-legend-item">
+          <span class="chart-legend-dot" style="background:${s.color}"></span>
+          <span>${esc(s.name)}</span>
+        </span>
+      `).join('');
+
+      const W = 640;
+      const H = 215;
+      const padL = 34;
+      const padR = 16;
+      const padT = 16;
+      const padB = 30;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const allVals = series.flatMap((s) => s.values);
+      const rawMax = Math.max(...allVals, 1);
+      const yMax = Math.max(4, Math.ceil(rawMax / 4) * 4);
+      const ticks = 4;
+
+      const xFor = (i) => padL + (buckets.length <= 1 ? plotW / 2 : (i / (buckets.length - 1)) * plotW);
+      const yFor = (v) => padT + plotH - (v / yMax) * plotH;
+
+      let gridSvg = '';
+      for (let t = 0; t <= ticks; t++) {
+        const val = Math.round((yMax / ticks) * t);
+        const y = yFor(val);
+        gridSvg += `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f2" stroke-width="1"/>
+          <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748b">${val}</text>
+        `;
+      }
+
+      const xLabelsSvg = buckets.map((b, i) => `
+        <text x="${xFor(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#64748b">${esc(b.label)}</text>
+      `).join('');
+
+      const smoothPath = (pts) => {
+        if (pts.length === 0) return '';
+        if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+        let d = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[i];
+          const p1 = pts[i + 1];
+          const cx = (p0.x + p1.x) / 2;
+          d += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+        }
+        return d;
+      };
+
+      const seriesSvg = series.map((s) => {
+        const pts = s.values.map((v, i) => ({ x: xFor(i), y: yFor(v), v }));
+        const lineD = smoothPath(pts);
+        const areaD = `${lineD} L ${pts[pts.length - 1].x} ${padT + plotH} L ${pts[0].x} ${padT + plotH} Z`;
+        const dots = pts.map((p) =>
+          `<circle cx="${p.x}" cy="${p.y}" r="4" fill="#ffffff" stroke="${s.color}" stroke-width="2.2"></circle>`
+        ).join('');
+        return `<path d="${areaD}" fill="${s.fill}"></path><path d="${lineD}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round"></path>${dots}`;
+      }).join('');
+
+      const hoverCols = buckets.map((b, i) => {
+        const x = xFor(i);
+        const colW = plotW / Math.max(buckets.length - 1, 1);
+        return `<rect x="${Math.max(padL, x - colW / 2)}" y="${padT}" width="${colW}" height="${plotH}" fill="transparent" data-bucket="${i}" style="cursor:pointer;"></rect>`;
+      }).join('');
+
+      svg.innerHTML = `${gridSvg}${xLabelsSvg}${seriesSvg}${hoverCols}`;
+
+      svg.querySelectorAll('rect[data-bucket]').forEach((rect) => {
+        rect.addEventListener('mouseenter', () => {
+          const idx = Number(rect.dataset.bucket);
+          const b = buckets[idx];
+          const rows = series.map((s) => `<div>${esc(s.name)}: <strong>${s.values[idx]}</strong></div>`).join('');
+          tooltip.innerHTML = `<div style="font-weight:700; margin-bottom:2px;">${esc(b.label)}</div>${rows}`;
+          const svgRect = svg.getBoundingClientRect();
+          const wrapRect = wrap.getBoundingClientRect();
+          const xPct = xFor(idx) / W;
+          tooltip.style.left = `${(svgRect.left - wrapRect.left) + svgRect.width * xPct}px`;
+          tooltip.style.top = `${Math.max(36, svgRect.height * 0.35)}px`;
+          tooltip.classList.add('visible');
+        });
+        rect.addEventListener('mouseleave', () => {
+          tooltip.classList.remove('visible');
+        });
+      });
+    }
+
+    function renderKpis() {
+      const s = state.adminStats;
+      const t = state.transparencyStats;
+      const totalUsers = s.total_users ?? state.users.length ?? 0;
+      const totalReports = s.total_reports ?? t.total_reports ?? state.reports.length ?? 0;
+      const resolvedCount = t.resolved ?? state.reports.filter((r) => r.status === 'resolved').length;
+      const pendingCount = t.pending ?? s.pending_moderation ?? 0;
+
+      const resolvedBase = resolvedCount + (t.rejected || 0);
+      const safetyPct = totalReports > 0
+        ? Math.round(((resolvedCount > 0 ? resolvedCount : (totalReports - pendingCount)) / totalReports) * 1000) / 10
+        : 100;
+
+      document.getElementById('kpi-users').textContent = Number(totalUsers).toLocaleString();
+      document.getElementById('kpi-reports').textContent = Number(totalReports).toLocaleString();
+      document.getElementById('kpi-resolved').textContent = Number(resolvedCount).toLocaleString();
+      document.getElementById('kpi-pending').textContent = Number(pendingCount).toLocaleString();
+      document.getElementById('kpi-safety').textContent = `${Math.max(0, Math.min(100, safetyPct)).toFixed(1)}%`;
+
+      const days = state.rangeDays === 'all' ? null : Number(state.rangeDays);
+      const cutoff = days ? Date.now() - days * 86400 * 1000 : 0;
+
+      const recentUsers = state.users.filter((u) => new Date(u.created_at).getTime() >= cutoff).length;
+      const recentReports = state.reports.filter((r) => new Date(r.created_at).getTime() >= cutoff).length;
+
+      document.getElementById('kpi-users-delta').textContent =
+        days ? `+${recentUsers} in last ${days}d` : `${totalUsers} total accounts`;
+      document.getElementById('kpi-reports-delta').textContent =
+        days ? `${recentReports} in last ${days}d` : `${totalReports} all time`;
+      document.getElementById('kpi-resolved-delta').textContent =
+        totalReports > 0 ? `${Math.round((resolvedCount / totalReports) * 100)}% of reports` : 'No reports yet';
+      document.getElementById('kpi-pending-delta').textContent =
+        pendingCount > 0 ? `${s.pending_moderation || 0} awaiting mod` : 'Queue clear';
+      document.getElementById('kpi-safety-delta').textContent =
+        `${resolvedBase} closed cases`;
+    }
+
+    function renderCategoryDonut() {
+      const palette = ['#2563eb', '#0a9b75', '#f59e0b', '#7c3aed', '#64748b', '#0891b2'];
+      const counts = {};
+      state.reports.forEach((r) => {
+        const name = (r.report_categories && r.report_categories.name) || 'Other';
+        counts[name] = (counts[name] || 0) + 1;
+      });
+
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const top = entries.slice(0, 4);
+      const restSum = entries.slice(4).reduce((sum, [, v]) => sum + v, 0);
+      if (restSum > 0) top.push(['Other', restSum]);
+
+      const items = top.map(([label, value], idx) => ({
+        label,
+        value,
+        color: palette[idx % palette.length]
+      }));
+
+      const total = state.reports.length || state.adminStats.total_reports || 0;
+      renderDonut('category-donut-svg', 'category-donut-legend', 'category-donut-total', items, total);
+    }
+
+    function renderUserDonut() {
+      const roleCounts = { user: 0, reviewer: 0, moderator: 0, admin: 0, platform: 0 };
+      state.users.forEach((u) => {
+        const role = u.role || 'user';
+        roleCounts[role] = (roleCounts[role] || 0) + 1;
+      });
+
+      const items = [
+        { label: 'Regular Users', value: roleCounts.user, color: '#2563eb' },
+        { label: 'Reviewers', value: roleCounts.reviewer, color: '#0a9b75' },
+        { label: 'Moderators', value: roleCounts.moderator, color: '#f59e0b' },
+        { label: 'Admins', value: roleCounts.admin, color: '#7c3aed' },
+        { label: 'Platforms', value: roleCounts.platform, color: '#64748b' }
+      ].filter((i) => i.value > 0 || i.label !== 'Platforms');
+
+      const total = state.adminStats.total_users ?? state.users.length;
+      renderDonut('user-donut-svg', 'user-donut-legend', 'user-donut-total', items, total);
+    }
+
+    function renderRecentActivities() {
+      const host = document.getElementById('recent-activities-list');
+      const items = [];
+
+      state.auditLogs.forEach((l) => {
+        const actionLabel = String(l.action || 'system_event').replace(/_/g, ' ');
+        const actor = l.actor_name || l.actor_role || 'System';
+        const target = l.target_type ? `${l.target_type}${l.target_id ? ` #${String(l.target_id).slice(0, 8)}` : ''}` : '';
+        items.push({
+          ts: new Date(l.created_at).getTime(),
+          iso: l.created_at,
+          tone: 'info',
+          icon: 'shield',
+          title: actionLabel.charAt(0).toUpperCase() + actionLabel.slice(1),
+          meta: `${actor}${target ? ` · ${target}` : ''}`,
+          href: 'audit-logs.html'
+        });
+      });
+
+      state.reports.slice(0, 5).forEach((r) => {
+        const cat = (r.report_categories && r.report_categories.name) || 'Report';
+        const isResolved = r.status === 'resolved';
+        items.push({
+          ts: new Date(r.created_at).getTime(),
+          iso: r.created_at,
+          tone: isResolved ? 'success' : 'warning',
+          icon: isResolved ? 'check' : 'flag',
+          title: r.title || `Report ${r.reference_number}`,
+          meta: `${r.reference_number || ''} · ${cat}${r.reporter_name ? ` · ${r.reporter_name}` : ''}`,
+          href: `report-details.html?id=${encodeURIComponent(r.id)}`
+        });
+      });
+
+      items.sort((a, b) => b.ts - a.ts);
+      const top = items.slice(0, 5);
+
+      if (top.length === 0) {
+        host.innerHTML = `<div class="empty-state" style="padding:24px 12px;">
+          <i data-lucide="activity" width="28" height="28"></i>
+          <p style="font-size:13px;">No recent activity recorded yet.</p>
+        </div>`;
+        return;
+      }
+
+      host.innerHTML = top.map((it) => `
+        <a href="${it.href}" class="admin-activity-item" style="text-decoration:none;">
+          <div class="admin-activity-left">
+            <span class="activity-icon activity-icon--${it.tone}">
+              <i data-lucide="${it.icon}" width="15" height="15"></i>
+            </span>
+            <div style="min-width:0;">
+              <div class="activity-title" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(it.title)}</div>
+              <div class="activity-meta">${esc(it.meta)}</div>
+            </div>
+          </div>
+          <span class="admin-activity-time">${esc(relativeTime(it.iso))}</span>
+        </a>
+      `).join('');
+    }
+
+    async function runHealthChecks(dbOk, queueCount, auditOk) {
+      let apiOk = false;
+      try {
+        const res = await fetch('/health');
+        apiOk = res.ok;
+      } catch {
+        apiOk = false;
+      }
+
+      const setSvc = (id, text, cls) => {
+        const el = document.getElementById(id);
+        el.textContent = text;
+        el.className = `status-service-state ${cls || ''}`.trim();
+      };
+
+      setSvc('svc-db', dbOk ? 'Healthy' : 'Degraded', dbOk ? '' : 'warn');
+      setSvc('svc-api', apiOk ? 'Healthy' : 'Unavailable', apiOk ? '' : 'warn');
+      setSvc('svc-auth', session && session.access_token ? 'Healthy' : 'Unverified', session ? '' : 'warn');
+      setSvc('svc-queue', queueCount > 0 ? `${queueCount} Awaiting` : 'Healthy', queueCount > 10 ? 'warn' : '');
+      setSvc('svc-audit', auditOk ? 'Healthy' : 'Degraded', auditOk ? '' : 'warn');
+
+      const banner = document.getElementById('system-status-banner');
+      const bannerText = document.getElementById('system-status-text');
+      if (dbOk && apiOk) {
+        banner.classList.remove('degraded');
+        bannerText.textContent = 'All Systems Online';
+      } else {
+        banner.classList.add('degraded');
+        bannerText.textContent = 'Partial Service Degradation';
+      }
+    }
+
+    // Global Search handler
+    function initSearch() {
+      const input = document.getElementById('admin-global-search');
+      const box = document.getElementById('admin-search-results');
+
+      const renderResults = (q) => {
+        const term = q.trim().toLowerCase();
+        if (!term) {
+          box.classList.remove('open');
+          box.innerHTML = '';
+          return;
+        }
+
+        const matchedUsers = state.users.filter((u) =>
+          (u.full_name || '').toLowerCase().includes(term) ||
+          (u.email || '').toLowerCase().includes(term) ||
+          (u.role || '').toLowerCase().includes(term)
+        ).slice(0, 4);
+
+        const matchedReports = state.reports.filter((r) =>
+          (r.title || '').toLowerCase().includes(term) ||
+          (r.reference_number || '').toLowerCase().includes(term) ||
+          (r.content_url || '').toLowerCase().includes(term)
+        ).slice(0, 4);
+
+        if (matchedUsers.length === 0 && matchedReports.length === 0) {
+          box.innerHTML = '<div class="notif-empty">No matching users or reports</div>';
+          box.classList.add('open');
+          return;
+        }
+
+        let html = '';
+        if (matchedUsers.length > 0) {
+          html += '<div class="search-result-group">Users</div>';
+          html += matchedUsers.map((u) => `
+            <a href="users.html" class="search-result-item">
+              <span>${esc(u.full_name || u.email || 'User')}</span>
+              <span class="search-result-sub">${esc(u.role || 'user')}</span>
+            </a>
+          `).join('');
+        }
+        if (matchedReports.length > 0) {
+          html += '<div class="search-result-group">Reports</div>';
+          html += matchedReports.map((r) => `
+            <a href="report-details.html?id=${encodeURIComponent(r.id)}" class="search-result-item">
+              <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(r.title || r.reference_number)}</span>
+              <span class="search-result-sub">${esc(r.reference_number || '')}</span>
+            </a>
+          `).join('');
+        }
+
+        box.innerHTML = html;
+        box.classList.add('open');
+      };
+
+      input.addEventListener('input', () => renderResults(input.value));
+      input.addEventListener('focus', () => { if (input.value.trim()) renderResults(input.value); });
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('header-search-wrap').contains(e.target)) {
+          box.classList.remove('open');
+        }
+      });
+    }
+
+    // Export live CSV summary report
+    document.getElementById('generate-report-btn').addEventListener('click', () => {
+      const s = state.adminStats;
+      const t = state.transparencyStats;
+      const rows = [
+        ['Metric', 'Value'],
+        ['Generated At', new Date().toISOString()],
+        ['Total Users', s.total_users ?? state.users.length],
+        ['Total Reports', s.total_reports ?? t.total_reports ?? state.reports.length],
+        ['Resolved Reports', t.resolved ?? 0],
+        ['Rejected Reports', t.rejected ?? 0],
+        ['Pending Review', t.pending ?? 0],
+        ['Awaiting Moderation', s.pending_moderation ?? 0],
+        ['Active Reviewers', s.total_reviewers ?? 0],
+        ['Active Moderators', s.total_moderators ?? 0],
+        ['Pending Appeals', s.pending_appeals ?? 0],
+        ['Pending Takedowns', s.pending_takedowns ?? 0]
+      ];
+      const csv = rows.map((r) => r.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `contentmoderation-admin-summary-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (window.showToast) window.showToast('Admin summary report downloaded', 'success');
+    });
+
+    // Interactive tabs & range selector
+    document.querySelectorAll('.analytics-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.analytics-tab').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        state.activeTab = btn.dataset.tab;
+        renderAnalyticsChart();
+      });
+    });
+
+    document.getElementById('time-range-select').addEventListener('change', (e) => {
+      state.rangeDays = e.target.value;
+      renderKpis();
+      renderAnalyticsChart();
+    });
+
+    // User menu dropdown
+    document.getElementById('user-menu-btn').addEventListener('click', (e) => {
       e.stopPropagation();
       document.getElementById('user-dropdown').classList.toggle('open');
     });
-    document.addEventListener('click', function() {
+    document.addEventListener('click', () => {
       document.getElementById('user-dropdown').classList.remove('open');
     });
-    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // Load all live dashboard data
+    async function loadDashboard() {
+      let dbOk = false;
+      let auditOk = false;
+
+      const [adminRes, tStatsRes, reportsRes, usersRes, logsRes] = await Promise.allSettled([
+        fetchAdminStats(),
+        apiFetch('/api/v1/reports/stats').then((r) => r.json()),
+        apiFetch('/api/v1/reports?limit=100').then((r) => r.json()),
+        fetchUsers({ limit: 100 }),
+        fetchAuditLogs({ limit: 15 })
+      ]);
+
+      if (adminRes.status === 'fulfilled' && adminRes.value) {
+        state.adminStats = adminRes.value.stats || {};
+        dbOk = true;
+      }
+      if (tStatsRes.status === 'fulfilled' && tStatsRes.value && tStatsRes.value.data) {
+        state.transparencyStats = tStatsRes.value.data.stats || {};
+      }
+      if (reportsRes.status === 'fulfilled' && reportsRes.value && reportsRes.value.data) {
+        state.reports = reportsRes.value.data.reports || [];
+      }
+      if (usersRes.status === 'fulfilled' && usersRes.value) {
+        state.users = usersRes.value.users || [];
+      }
+      if (logsRes.status === 'fulfilled' && logsRes.value) {
+        state.auditLogs = logsRes.value.logs || [];
+        auditOk = true;
+      }
+
+      renderKpis();
+      renderAnalyticsChart();
+      renderCategoryDonut();
+      renderUserDonut();
+      renderRecentActivities();
+      await runHealthChecks(dbOk, state.adminStats.pending_moderation || 0, auditOk);
+      initSearch();
+
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    loadDashboard();
   </script>
 </body>
 </html>

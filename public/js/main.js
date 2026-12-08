@@ -105,12 +105,28 @@ function initSidebarToggle() {
     layout.appendChild(overlay);
   }
 
+  const setOpen = (open) => {
+    layout.classList.toggle('sidebar-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
   toggle.addEventListener('click', () => {
-    layout.classList.toggle('sidebar-open');
+    setOpen(!layout.classList.contains('sidebar-open'));
   });
 
-  overlay.addEventListener('click', () => {
-    layout.classList.remove('sidebar-open');
+  overlay.addEventListener('click', () => setOpen(false));
+
+  layout.querySelectorAll('.sidebar-nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth <= 1024) setOpen(false);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && layout.classList.contains('sidebar-open')) {
+      setOpen(false);
+    }
   });
 }
 

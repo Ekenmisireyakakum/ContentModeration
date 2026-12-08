@@ -1,19 +1,20 @@
 const { supabaseAdmin } = require('../config/supabase');
 const { unauthorized, forbidden } = require('../utils/errors');
 
-// Resolve the user's role from app_metadata, falling back to the profiles table
+// Resolve the user's role from the profiles table, falling back to app_metadata
 const resolveRole = async (user) => {
-  const metaRole = user.app_metadata && user.app_metadata.role;
-  if (metaRole) return metaRole;
-
   const { data, error: profileError } = await supabaseAdmin
     .from('profiles')
     .select('role')
     .eq('id', user.id)
     .single();
 
-  if (profileError || !data) return 'user';
-  return data.role || 'user';
+  if (!profileError && data && data.role) return data.role;
+
+  const metaRole = user.app_metadata && user.app_metadata.role;
+  if (metaRole) return metaRole;
+
+  return 'user';
 };
 
 // Verify the Bearer token against Supabase Auth
