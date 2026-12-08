@@ -1,11 +1,12 @@
 require('dotenv').config();
 
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 
-// Fail fast if the Supabase configuration is missing
+// Initialize Supabase (falls back to in-memory stub if env vars are missing)
 require('./config/supabase');
 
 const authRouter = require('./routes/auth');
@@ -22,40 +23,28 @@ const adminRouter = require('./routes/admin');
 const { error } = require('./utils/response');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5500';
-const RENDER_URL = process.env.RENDER_URL || 'https://contentmoderation-api.onrender.com';
+const PORT = 3000;
 
-// Allow the production frontend, plus any localhost/127.0.0.1 origin
-// in development (Live Server, VS Code preview, etc. use varying ports).
-// Browsers send Origin as scheme+host only (no path), so we strip any
-// path from FRONTEND_URL before comparing.
-function corsOrigin(origin, callback) {
-  if (!origin) return callback(null, true); // same-origin / non-browser clients
-  const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
-  // Strip path from FRONTEND_URL so "https://host/path" matches origin "https://host"
-  let frontendOrigin = FRONTEND_URL;
-  try { frontendOrigin = new URL(FRONTEND_URL).origin; } catch (e) { /* use as-is */ }
-  if (isLocal || origin === frontendOrigin || origin === RENDER_URL) {
-    return callback(null, true);
-  }
-  callback(new Error('Not allowed by CORS'));
-}
+app.set('trust proxy', 1);
 
-app.use(helmet());
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginEmbedderPolicy: false,
+  xFrameOptions: false
+}));
 app.use(cors({
-  origin: corsOrigin,
+  origin: true,
   credentials: true
 }));
 app.use(express.json());
 
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100
+  max: 500
 });
-app.use(limiter);
+app.use('/api/', limiter);
 
-// Routes
+// API Routes
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/users', usersRouter);
@@ -72,12 +61,27 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', phase: 10 });
 });
 
+// Block direct static access to server, database, and hidden files
+app.use(['/server', '/database', '/node_modules'], (req, res) => {
+  res.status(404).end();
+});
+app.use((req, res, next) => {
+  if (/\/\./.test(req.path)) {
+    return res.status(404).end();
+  }
+  next();
+});
+
+// Serve static frontend (root index.html, /public/*, /dashboard/*)
+const projectRoot = path.resolve(__dirname, '../..');
+app.use(express.static(projectRoot));
+
 // Global error handler
 app.use((err, req, res, next) => {
   error(res, err);
 });
 
-app.listen(PORT, () => {
-  console.log(`ContentModeration API running on port ${PORT}`);
-  console.log('Phase 10 — admin tools API active');
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`ContentModeration server running on http://0.0.0.0:${PORT}`);
+  console.log('Phase 10 — admin tools API & static frontend active');
 });

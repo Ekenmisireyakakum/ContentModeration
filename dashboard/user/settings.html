@@ -4,40 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Settings | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <style>
-    .settings-section { margin-bottom: var(--spacing-2xl); }
-    .settings-section h2 { font-size: var(--font-size-lg); font-weight: 600; margin-bottom: var(--spacing-lg); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-border); }
-    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-sm) 0; }
-    .setting-row label { font-weight: 500; color: var(--color-text-primary); }
-    .setting-row p { font-size: var(--font-size-sm); color: var(--color-text-muted); margin-top: 2px; }
-    .toggle { position: relative; display: inline-block; width: 44px; height: 24px; }
+    .settings-section { margin-bottom: var(--spacing-lg); }
+    .settings-section h2 { font-size: var(--font-size-lg); margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-sm); border-bottom: 1px solid var(--color-border); display:flex; align-items:center; gap:8px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--color-bg-alt); gap:16px; }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-row label { font-weight: 600; color: var(--color-text-primary); font-size:var(--font-size-sm); }
+    .setting-row p { font-size: var(--font-size-xs); color: var(--color-text-muted); margin-top: 2px; margin-bottom:0; }
+    .toggle { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink:0; }
     .toggle input { opacity: 0; width: 0; height: 0; }
-    .toggle-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--color-border); border-radius: 24px; transition: 0.3s; }
-    .toggle-slider::before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: #fff; border-radius: 50%; transition: 0.3s; }
+    .toggle-slider { position: absolute; cursor: pointer; inset: 0; background-color: var(--color-border-strong); border-radius: 24px; transition: 0.25s; }
+    .toggle-slider::before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: #fff; border-radius: 50%; transition: 0.25s; }
     .toggle input:checked + .toggle-slider { background-color: var(--color-accent); }
     .toggle input:checked + .toggle-slider::before { transform: translateX(20px); }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.5); display:none; align-items:center; justify-content:center; z-index:400; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:#fff; border-radius:14px; padding:var(--spacing-lg); width:min(460px,100%); box-shadow:var(--shadow-lg); border:1px solid var(--color-border); }
   </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid user session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('user');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">User</div>
       </div>
@@ -55,19 +58,14 @@
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -76,32 +74,19 @@
         </div>
         <div class="header-actions">
           <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            <button class="notif-bell" aria-label="Notifications"><i data-lucide="bell"></i>
+              <span class="notif-badge" style="display:none;">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Report #RPT-001 updated</div>
-                  <div class="notif-item-body">Your report has moved to Under Review.</div>
-                  <div class="notif-item-time">2 hours ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="notifications.html">View all notifications</a>
-              </div>
+              <div class="notif-dropdown-header"><h3>Notifications</h3><button class="notif-mark-read">Mark all read</button></div>
+              <div class="notif-list"></div>
+              <div class="notif-dropdown-footer"><a href="notifications.html">View all notifications</a></div>
             </div>
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -115,158 +100,135 @@
       </header>
 
       <main class="dashboard-content">
-
-        <div class="dashboard-section" style="max-width:640px;">
+        <div class="dashboard-section" style="max-width:660px;">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Settings</h1>
+            <h1 class="dashboard-section-title">Account Settings</h1>
+            <button type="button" id="save-prefs-btn" class="btn btn-accent btn-sm">
+              <i data-lucide="save" width="15" height="15"></i> Save Preferences
+            </button>
           </div>
 
-          <!-- Notification Preferences -->
           <div class="card settings-section">
-            <h2><i data-lucide="bell" style="width:18px;height:18px; vertical-align:middle; margin-right:6px;"></i> Notification Preferences</h2>
+            <h2><i data-lucide="bell" width="18" height="18"></i> Notification Preferences</h2>
             <div class="setting-row">
               <div>
                 <label for="notif-report-updates">Report status updates</label>
                 <p>Get notified when your report status changes.</p>
               </div>
-              <input type="checkbox" id="notif-report-updates" checked>
+              <label class="toggle"><input type="checkbox" id="notif-report-updates" checked><span class="toggle-slider"></span></label>
             </div>
             <div class="setting-row">
               <div>
                 <label for="notif-decisions">Decision notifications</label>
-                <p>Be alerted when a final decision is made on your report.</p>
+                <p>Be alerted when a moderator issues a ruling on your report.</p>
               </div>
-              <input type="checkbox" id="notif-decisions" checked>
+              <label class="toggle"><input type="checkbox" id="notif-decisions" checked><span class="toggle-slider"></span></label>
             </div>
             <div class="setting-row">
               <div>
                 <label for="notif-community">Community note activity</label>
-                <p>Notify me when someone votes on my community notes.</p>
+                <p>Notify me when community members vote on my notes.</p>
               </div>
-              <input type="checkbox" id="notif-community">
+              <label class="toggle"><input type="checkbox" id="notif-community"><span class="toggle-slider"></span></label>
             </div>
             <div class="setting-row">
               <div>
-                <label for="notif-email">Email notifications</label>
-                <p>Send notification summaries to your email address.</p>
+                <label for="notif-email">Email summaries</label>
+                <p>Receive digest alerts at your registered email address.</p>
               </div>
-              <input type="checkbox" id="notif-email" checked>
+              <label class="toggle"><input type="checkbox" id="notif-email" checked><span class="toggle-slider"></span></label>
             </div>
-            <p class="demo-label" style="margin-top:var(--spacing-sm);">Preference saving requires Phase 2.</p>
           </div>
 
-          <!-- Privacy Settings -->
           <div class="card settings-section">
-            <h2><i data-lucide="shield" style="width:18px;height:18px; vertical-align:middle; margin-right:6px;"></i> Privacy Settings</h2>
+            <h2><i data-lucide="shield" width="18" height="18"></i> Privacy Preferences</h2>
             <div class="setting-row">
               <div>
                 <label>Profile visibility</label>
-                <p>Control who can view your profile.</p>
+                <p>Control who can view your contributor summary.</p>
               </div>
-              <div>
+              <div class="flex gap-md" style="font-size:var(--font-size-sm);">
                 <label><input type="radio" name="profile-visibility" value="public" checked> Public</label>
-                &nbsp;&nbsp;
                 <label><input type="radio" name="profile-visibility" value="private"> Private</label>
               </div>
             </div>
             <div class="setting-row">
               <div>
-                <label>Show contribution history</label>
-                <p>Display your contributions on your public profile.</p>
+                <label for="priv-contrib">Show contribution history</label>
+                <p>Display approved community notes on your profile.</p>
               </div>
-              <label class="toggle">
-                <input type="checkbox" checked>
-                <span class="toggle-slider"></span>
-              </label>
+              <label class="toggle"><input type="checkbox" id="priv-contrib" checked><span class="toggle-slider"></span></label>
             </div>
             <div class="setting-row">
               <div>
-                <label>Show reputation score</label>
-                <p>Allow others to see your reputation score.</p>
+                <label for="priv-rep">Show reputation score</label>
+                <p>Allow other community members to view your score.</p>
               </div>
-              <label class="toggle">
-                <input type="checkbox" checked>
-                <span class="toggle-slider"></span>
-              </label>
+              <label class="toggle"><input type="checkbox" id="priv-rep" checked><span class="toggle-slider"></span></label>
             </div>
-            <p class="demo-label" style="margin-top:var(--spacing-sm);">Privacy settings require Phase 2.</p>
           </div>
 
-          <!-- Account Actions -->
           <div class="card settings-section">
-            <h2><i data-lucide="user-cog" style="width:18px;height:18px; vertical-align:middle; margin-right:6px;"></i> Account</h2>
-            <div style="display:flex; flex-direction:column; gap:var(--spacing-md);">
-              <div>
-                <a class="btn btn-outline" href="../../public/login.html#forgot">
-                  <i data-lucide="key"></i> Change Password
-                </a>
-                <p class="demo-label" style="margin-top:4px;">Password management requires Phase 2.</p>
-              </div>
-              <div>
-                <button type="button" class="btn btn-outline" style="color:var(--color-danger); border-color:var(--color-danger);">
-                  <i data-lucide="trash-2"></i> Delete Account
-                </button>
-                <p class="demo-label" style="margin-top:4px;">Account deletion requires Phase 2.</p>
-              </div>
+            <h2><i data-lucide="lock" width="18" height="18"></i> Security &amp; Access</h2>
+            <div class="flex gap-md" style="flex-wrap:wrap;">
+              <a class="btn btn-outline" href="../../public/login.html#forgot">
+                <i data-lucide="key" width="15" height="15"></i> Reset Password
+              </a>
+              <button type="button" id="close-account-btn" class="btn btn-outline" style="color:var(--color-danger); border-color:#fecaca;">
+                <i data-lucide="log-out" width="15" height="15"></i> Sign Out of Session
+              </button>
             </div>
           </div>
-
         </div>
-
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    });
-  </script>
   <script type="module">
     import { getCurrentUser, logout } from '../../public/js/auth.js';
-    import { apiFetch } from '../../public/js/config.js';
+    import { showToast } from '../../public/js/main.js';
 
     const user = getCurrentUser();
-    if (user) {
-      (async () => {
-        let fullName = user.email || 'User';
-        try {
-          const res = await apiFetch('/api/v1/profile/' + user.id);
-          const body = await res.json();
-          if (res.ok && body.success && body.data.profile) {
-            fullName = body.data.profile.full_name || fullName;
-          }
-        } catch (e) { /* fall back to email */ }
+    const storageKey = `cm_prefs_${(user && user.id) || 'guest'}`;
 
-        const initials = fullName.split(/\s+/)
-          .map(w => w[0] || '')
-          .join('')
-          .slice(0, 2)
-          .toUpperCase();
-
-        const avatar = document.querySelector('.user-avatar');
-        if (avatar) avatar.textContent = initials;
-        const menuName = document.querySelector('.user-menu-name');
-        if (menuName) menuName.textContent = fullName;
-      })();
+    function loadPrefs() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+        if (!saved) return;
+        document.getElementById('notif-report-updates').checked = !!saved.reportUpdates;
+        document.getElementById('notif-decisions').checked = !!saved.decisions;
+        document.getElementById('notif-community').checked = !!saved.communityNotes;
+        document.getElementById('notif-email').checked = !!saved.emailDigest;
+        document.getElementById('priv-contrib').checked = !!saved.showContrib;
+        document.getElementById('priv-rep').checked = !!saved.showRep;
+        const radio = document.querySelector(`input[name="profile-visibility"][value="${saved.visibility || 'public'}"]`);
+        if (radio) radio.checked = true;
+      } catch {}
     }
 
-    // Wire logout links
-    document.querySelectorAll('a[href$="login.html"], a[href$="login.html#forgot"]').forEach((a) => {
-      if (/logout|log-out/i.test(a.textContent) || a.querySelector('[data-lucide="log-out"]')) {
-        a.addEventListener('click', (e) => {
-          e.preventDefault();
-          logout();
-        });
-      }
+    document.getElementById('save-prefs-btn').addEventListener('click', () => {
+      const prefs = {
+        reportUpdates: document.getElementById('notif-report-updates').checked,
+        decisions: document.getElementById('notif-decisions').checked,
+        communityNotes: document.getElementById('notif-community').checked,
+        emailDigest: document.getElementById('notif-email').checked,
+        showContrib: document.getElementById('priv-contrib').checked,
+        showRep: document.getElementById('priv-rep').checked,
+        visibility: (document.querySelector('input[name="profile-visibility"]:checked') || {}).value || 'public'
+      };
+      localStorage.setItem(storageKey, JSON.stringify(prefs));
+      showToast('Settings saved', 'success');
     });
+
+    document.getElementById('close-account-btn').addEventListener('click', () => logout());
+    loadPrefs();
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

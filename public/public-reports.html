@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Public Reports | ContentModeration</title>
+  <meta name="description" content="Search and inspect published moderation decisions, categories, content types, and official resolutions.">
+  <link rel="icon" type="image/png" href="assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/public.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
@@ -20,36 +23,48 @@
       border: 1px solid var(--color-border);
       border-radius: var(--radius-md);
       background-color: var(--color-surface);
+      box-shadow: var(--shadow-sm);
     }
-    .data-table th:first-child,
-    .data-table td:first-child {
-      padding-left: var(--spacing-lg);
+    .data-table tbody tr {
+      cursor: pointer;
     }
-    .data-table th:last-child,
-    .data-table td:last-child {
-      padding-right: var(--spacing-lg);
+    .skeleton-bar {
+      height: 14px;
+      border-radius: 4px;
+      background: var(--color-bg-alt);
+      animation: pulse 1.3s ease-in-out infinite;
     }
-    .filter-panel {
-      background-color: var(--color-surface);
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .detail-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--spacing-md);
+      z-index: 2000;
+    }
+    .detail-backdrop.open { display: flex; }
+    .detail-modal {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: var(--spacing-xl);
+      box-shadow: var(--shadow-lg);
       border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: var(--spacing-lg);
-      margin-bottom: var(--spacing-lg);
     }
-    .filter-panel .filter-bar {
-      margin-bottom: 0;
-    }
-    .pagination {
-      justify-content: flex-start;
-    }
-    .pagination .btn {
-      padding: 6px 14px;
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: var(--spacing-md) 0;
+      padding: var(--spacing-md);
+      background: var(--color-background);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
       font-size: var(--font-size-sm);
-    }
-    .pagination .page-info {
-      font-size: var(--font-size-sm);
-      color: var(--color-text-muted);
-      padding: 6px var(--spacing-sm);
     }
   </style>
 </head>
@@ -57,8 +72,9 @@
 
   <!-- NAV -->
   <nav class="public-nav" id="main-nav">
-    <a href="index.html" class="nav-brand">
-      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    <a href="index.html" class="brand-lockup">
+      <span class="brand-mark"><img src="assets/shield-mark.svg" alt=""></span>
+      <span class="brand-wordmark">ContentModeration</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link">Home</a></li>
@@ -69,37 +85,47 @@
       <li><a href="transparency.html" class="nav-link">Transparency</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="login.html" class="btn btn-outline" style="color: var(--color-text-secondary); border-color: var(--color-border);">Login</a>
-      <a href="register.html" class="btn btn-primary">Register</a>
+      <a href="login.html" class="nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-accent">Register</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <i data-lucide="menu"></i>
     </button>
   </nav>
 
-  <!-- PAGE HERO -->
-  <section class="hero">
+  <!-- HERO -->
+  <section class="hero hero--compact">
     <div class="container">
+      <div class="hero-eyebrow" style="justify-content:center;">
+        <i data-lucide="database" width="15" height="15"></i>
+        Open Moderation Ledger
+      </div>
       <h1>Public Moderation Records</h1>
-      <p class="hero-subtitle">Every final moderation decision is published here within 24 hours. The full record is open to anyone — no account required.</p>
+      <p class="hero-subtitle">Every published moderation decision with anonymized reporter information. Click any row to inspect the full resolution summary.</p>
     </div>
   </section>
 
-  <!-- INTRO -->
+  <!-- DIRECTORY -->
   <section class="section">
     <div class="container">
-      <p style="max-width: 720px; margin: 0 auto var(--spacing-xl); text-align: center; font-size: var(--font-size-lg); color: var(--color-text-secondary);">This transparency log contains all published moderation decisions. Personally identifying information about submitters is redacted before publication. Each record links to the version of the community guidelines that was current when the decision was made.</p>
+      <!-- Interactive Filter Bar -->
+      <div class="card mb-lg" style="padding: 16px 20px;">
+        <div class="filter-bar" style="margin-bottom:0;">
+          <input type="search" id="public-search" class="form-input" placeholder="Search reference, category, or resolution…" style="flex:1; min-width:220px;">
+          <select id="category-filter" class="form-select">
+            <option value="">All Categories</option>
+          </select>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-filters">Reset</button>
+        </div>
+      </div>
 
-      <!-- RESULTS SUMMARY -->
       <p class="results-summary" id="results-summary"></p>
 
-      <!-- Error state -->
-      <div id="reports-error" style="display:none; margin-bottom:var(--spacing-lg);" class="alert alert-danger" role="alert">
-        <i data-lucide="alert-triangle" style="width:18px; height:18px;"></i>
+      <div id="reports-error" style="display:none;" class="alert alert-danger" role="alert">
+        <i data-lucide="alert-triangle" width="18" height="18"></i>
         <span id="reports-error-message">Failed to load reports.</span>
       </div>
 
-      <!-- RESULTS TABLE -->
       <div class="table-wrapper" id="table-wrapper">
         <table class="data-table">
           <thead>
@@ -115,33 +141,54 @@
         </table>
       </div>
 
-      <!-- Empty state -->
-      <div id="reports-empty" style="display:none; margin:var(--spacing-xl) 0; text-align:center; color:var(--color-text-muted);">
-        <i data-lucide="file-text" style="width:40px; height:40px;"></i>
-        <p style="font-size:var(--font-size-lg); margin-top:var(--spacing-sm);">No resolved reports yet.</p>
+      <div id="reports-empty" class="empty-state" style="display:none;">
+        <i data-lucide="file-text" width="36" height="36"></i>
+        <p style="font-size:var(--font-size-lg);">No matching resolved reports found.</p>
       </div>
 
-      <!-- PAGINATION -->
-      <div class="pagination" style="margin-top: var(--spacing-lg);" id="pagination">
-        <button class="btn btn-outline btn-sm" id="prev-page" disabled style="color: var(--color-text-muted); border-color: var(--color-border);">
+      <div class="pagination" style="justify-content:flex-start;" id="pagination">
+        <button class="btn btn-outline btn-sm" id="prev-page" disabled>
           <i data-lucide="chevron-left" width="14" height="14"></i> Previous
         </button>
-        <span class="page-info" id="page-info">Page 1 of 1</span>
-        <button class="btn btn-outline btn-sm" id="next-page" disabled style="color: var(--color-primary); border-color: var(--color-border);">
+        <span class="page-info text-muted" id="page-info" style="font-size:var(--font-size-sm); padding: 0 8px;">Page 1 of 1</span>
+        <button class="btn btn-outline btn-sm" id="next-page" disabled>
           Next <i data-lucide="chevron-right" width="14" height="14"></i>
         </button>
       </div>
-
     </div>
   </section>
+
+  <!-- RECORD DETAIL MODAL -->
+  <div class="detail-backdrop" id="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-ref">
+    <div class="detail-modal">
+      <div class="flex items-center justify-between mb-sm">
+        <span class="badge badge-success">Resolved Public Record</span>
+        <button type="button" class="btn btn-outline btn-sm" id="detail-close" aria-label="Close modal">Close</button>
+      </div>
+      <h3 id="detail-ref" style="font-family:var(--font-mono);">—</h3>
+      <div class="detail-meta-grid">
+        <div><span class="text-muted">Category</span><div class="font-semibold" id="detail-cat">—</div></div>
+        <div><span class="text-muted">Content Type</span><div class="font-semibold" id="detail-type">—</div></div>
+        <div><span class="text-muted">Date Resolved</span><div class="font-semibold" id="detail-date">—</div></div>
+        <div><span class="text-muted">Status</span><div class="font-semibold" id="detail-status">Resolved</div></div>
+      </div>
+      <div>
+        <div class="form-label">Published Resolution</div>
+        <p id="detail-resolution" style="color:var(--color-text-primary);"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo.svg" alt="ContentModeration" height="32">
-          <p>A shared, transparent content moderation system for the open web.</p>
+          <a href="index.html" class="brand-lockup brand-lockup--inverse">
+            <span class="brand-mark"><img src="assets/shield-mark.svg" alt=""></span>
+            <span class="brand-wordmark">ContentModeration</span>
+          </a>
+          <p>A shared, transparent content moderation system built for clarity, fairness, and public accountability.</p>
         </div>
         <div class="footer-col">
           <h4>Platform</h4>
@@ -150,37 +197,54 @@
             <li><a href="how-it-works.html">How It Works</a></li>
             <li><a href="guidelines.html">Guidelines</a></li>
             <li><a href="public-reports.html">Public Reports</a></li>
+            <li><a href="transparency.html">Transparency</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Account</h4>
           <ul>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Legal</h4>
+          <h4>Resources</h4>
           <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
+            <li><a href="guidelines.html">Policy Standards</a></li>
+            <li><a href="transparency.html">Live Metrics</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+        <p>&copy; 2025 ContentModeration. Open moderation infrastructure.</p>
       </div>
     </div>
   </footer>
 
   <script type="module" src="js/main.js"></script>
   <script type="module">
-    const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const API_BASE = isDev ? 'http://localhost:3000' : 'https://contentmoderation-api.onrender.com';
+    const tbody = document.getElementById('reports-body');
+    const tableWrapper = document.getElementById('table-wrapper');
+    const emptyState = document.getElementById('reports-empty');
+    const errorEl = document.getElementById('reports-error');
+    const errorMsg = document.getElementById('reports-error-message');
+    const resultsSummary = document.getElementById('results-summary');
+    const prevBtn = document.getElementById('prev-page');
+    const nextBtn = document.getElementById('next-page');
+    const pageInfo = document.getElementById('page-info');
+    const searchInput = document.getElementById('public-search');
+    const categorySelect = document.getElementById('category-filter');
+    const resetBtn = document.getElementById('reset-filters');
+    const backdrop = document.getElementById('detail-backdrop');
+
+    const PAGE_LIMIT = 20;
+    let currentPage = 1;
+    let totalCount = 0;
+    let loadedReports = [];
 
     function toTitleCase(str) {
       if (!str) return '—';
-      return str.replace(/_/g, ' ').replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+      return str.replace(/_/g, ' ').replace(/\w\S*/g, (w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
     }
 
     function formatDate(iso) {
@@ -191,20 +255,6 @@
         return iso;
       }
     }
-
-    const tbody = document.getElementById('reports-body');
-    const tableWrapper = document.getElementById('table-wrapper');
-    const emptyState = document.getElementById('reports-empty');
-    const errorEl = document.getElementById('reports-error');
-    const errorMsg = document.getElementById('reports-error-message');
-    const resultsSummary = document.getElementById('results-summary');
-    const prevBtn = document.getElementById('prev-page');
-    const nextBtn = document.getElementById('next-page');
-    const pageInfo = document.getElementById('page-info');
-
-    const PAGE_LIMIT = 20;
-    let currentPage = 1;
-    let totalCount = 0;
 
     function showState(state) {
       tableWrapper.style.display = state === 'table' ? '' : 'none';
@@ -218,7 +268,7 @@
         const tr = document.createElement('tr');
         for (let c = 0; c < 5; c++) {
           const td = document.createElement('td');
-          td.innerHTML = '<div class="skeleton" style="height:16px; width:80%; border-radius:4px; background:var(--color-border);"></div>';
+          td.innerHTML = '<div class="skeleton-bar" style="width:80%;"></div>';
           tr.appendChild(td);
         }
         tbody.appendChild(tr);
@@ -226,22 +276,104 @@
       showState('table');
     }
 
+    function openDetail(report) {
+      document.getElementById('detail-ref').textContent = report.reference_number || '—';
+      document.getElementById('detail-cat').textContent = toTitleCase(report.category || (report.report_categories && report.report_categories.name));
+      document.getElementById('detail-type').textContent = toTitleCase(report.content_type);
+      document.getElementById('detail-date').textContent = formatDate(report.resolved_at || report.updated_at || report.created_at);
+      document.getElementById('detail-status').textContent = toTitleCase(report.status || 'resolved');
+      document.getElementById('detail-resolution').textContent = report.resolution || report.resolution_notes || 'Resolved under published community guidelines.';
+      backdrop.classList.add('open');
+    }
+
+    document.getElementById('detail-close').addEventListener('click', () => backdrop.classList.remove('open'));
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
+
+    function renderRows() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const cat = categorySelect.value;
+
+      const filtered = loadedReports.filter((r) => {
+        const catName = (r.category || (r.report_categories && r.report_categories.name) || '').toLowerCase();
+        const catMatch = !cat || catName === cat.toLowerCase();
+        const text = `${r.reference_number || ''} ${catName} ${r.content_type || ''} ${r.resolution || ''} ${r.resolution_notes || ''}`.toLowerCase();
+        const qMatch = !q || text.includes(q);
+        return catMatch && qMatch;
+      });
+
+      if (filtered.length === 0) {
+        showState('empty');
+        resultsSummary.textContent = 'Showing 0 matching records';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+        return;
+      }
+
+      tbody.innerHTML = '';
+      filtered.forEach((report) => {
+        const tr = document.createElement('tr');
+        tr.addEventListener('click', () => openDetail(report));
+
+        const refCell = document.createElement('td');
+        const refCode = document.createElement('code');
+        refCode.textContent = report.reference_number || '—';
+        refCell.appendChild(refCode);
+
+        const catCell = document.createElement('td');
+        catCell.textContent = toTitleCase(report.category || (report.report_categories && report.report_categories.name));
+
+        const typeCell = document.createElement('td');
+        typeCell.textContent = toTitleCase(report.content_type);
+
+        const resCell = document.createElement('td');
+        resCell.textContent = report.resolution || report.resolution_notes || 'Resolved';
+        resCell.style.maxWidth = '320px';
+        resCell.style.overflow = 'hidden';
+        resCell.style.textOverflow = 'ellipsis';
+        resCell.style.whiteSpace = 'nowrap';
+
+        const dateCell = document.createElement('td');
+        dateCell.textContent = formatDate(report.resolved_at || report.updated_at || report.created_at);
+
+        tr.append(refCell, catCell, typeCell, resCell, dateCell);
+        tbody.appendChild(tr);
+      });
+
+      showState('table');
+      const start = (currentPage - 1) * PAGE_LIMIT + 1;
+      const end = Math.min(currentPage * PAGE_LIMIT, totalCount);
+      resultsSummary.textContent = q || cat
+        ? `Showing ${filtered.length} filtered record${filtered.length === 1 ? '' : 's'} on this page`
+        : `Showing ${start}–${end} of ${totalCount} records`;
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    async function loadCategories() {
+      try {
+        const res = await fetch('/api/v1/reports/categories');
+        const body = await res.json().catch(() => null);
+        const cats = (body && body.data && (body.data.categories || body.data)) || [];
+        if (Array.isArray(cats)) {
+          cats.forEach((c) => {
+            const name = typeof c === 'string' ? c : (c.name || c.slug || '');
+            if (!name) return;
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = toTitleCase(name);
+            categorySelect.appendChild(opt);
+          });
+        }
+      } catch {}
+    }
+
     async function fetchPublicReports() {
       renderSkeleton();
       resultsSummary.textContent = '';
 
-      const params = new URLSearchParams();
-      params.set('status', 'resolved');
-      params.set('page', currentPage);
-      params.set('limit', PAGE_LIMIT);
-
+      const params = new URLSearchParams({ status: 'resolved', page: String(currentPage), limit: String(PAGE_LIMIT) });
       try {
-        const res = await fetch(`${API_BASE}/api/v1/reports?${params.toString()}`);
+        const res = await fetch(`/api/v1/reports?${params.toString()}`);
         const body = await res.json().catch(() => null);
-
-        if (!res.ok) {
-          throw new Error((body && body.message) || `Request failed (${res.status})`);
-        }
+        if (!res.ok) throw new Error((body && body.message) || `Request failed (${res.status})`);
 
         let reports = [];
         let total = 0;
@@ -254,56 +386,14 @@
             total = body.data.total || reports.length;
           }
         }
-
+        loadedReports = reports;
         totalCount = total;
-
-        if (reports.length === 0) {
-          showState('empty');
-          updatePagination();
-          lucide.createIcons();
-          return;
-        }
-
-        tbody.innerHTML = '';
-        reports.forEach(report => {
-          const tr = document.createElement('tr');
-
-          const refCell = document.createElement('td');
-          const refCode = document.createElement('code');
-          refCode.textContent = report.reference_number || '—';
-          refCell.appendChild(refCode);
-
-          const catCell = document.createElement('td');
-          catCell.textContent = toTitleCase(report.category || (report.report_categories && report.report_categories.name));
-
-          const typeCell = document.createElement('td');
-          typeCell.textContent = toTitleCase(report.content_type);
-
-          const resCell = document.createElement('td');
-          resCell.textContent = report.resolution || report.resolution_notes || 'Resolved';
-          resCell.style.maxWidth = '300px';
-          resCell.style.overflow = 'hidden';
-          resCell.style.textOverflow = 'ellipsis';
-          resCell.style.whiteSpace = 'nowrap';
-          resCell.title = report.resolution || report.resolution_notes || '';
-
-          const dateCell = document.createElement('td');
-          dateCell.textContent = formatDate(report.resolved_at || report.updated_at || report.created_at);
-
-          tr.append(refCell, catCell, typeCell, resCell, dateCell);
-          tbody.appendChild(tr);
-        });
-
-        showState('table');
         updatePagination();
-        const start = (currentPage - 1) * PAGE_LIMIT + 1;
-        const end = Math.min(currentPage * PAGE_LIMIT, totalCount);
-        resultsSummary.textContent = `Showing ${start}–${end} of ${totalCount} records`;
-        lucide.createIcons();
+        renderRows();
       } catch (err) {
         errorMsg.textContent = err.message || 'Failed to load reports.';
         showState('error');
-        lucide.createIcons();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
       }
     }
 
@@ -314,15 +404,16 @@
       nextBtn.disabled = currentPage >= totalPages;
     }
 
-    prevBtn.addEventListener('click', () => {
-      if (currentPage > 1) { currentPage--; fetchPublicReports(); }
-    });
-    nextBtn.addEventListener('click', () => {
-      if (currentPage * PAGE_LIMIT < totalCount) { currentPage++; fetchPublicReports(); }
-    });
+    prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; fetchPublicReports(); } });
+    nextBtn.addEventListener('click', () => { if (currentPage * PAGE_LIMIT < totalCount) { currentPage++; fetchPublicReports(); } });
+    searchInput.addEventListener('input', renderRows);
+    categorySelect.addEventListener('change', renderRows);
+    resetBtn.addEventListener('click', () => { searchInput.value = ''; categorySelect.value = ''; renderRows(); });
 
-    document.addEventListener('DOMContentLoaded', fetchPublicReports);
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCategories();
+      fetchPublicReports();
+    });
   </script>
-  <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
 </body>
 </html>

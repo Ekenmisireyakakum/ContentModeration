@@ -4,8 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About | ContentModeration</title>
+  <meta name="description" content="Learn about ContentModeration's mission, multi-stakeholder governance model, and binding transparency commitments.">
+  <link rel="icon" type="image/png" href="assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/public.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
@@ -14,8 +17,9 @@
 
   <!-- NAV -->
   <nav class="public-nav" id="main-nav">
-    <a href="index.html" class="nav-brand">
-      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    <a href="index.html" class="brand-lockup">
+      <span class="brand-mark"><img src="assets/shield-mark.svg" alt=""></span>
+      <span class="brand-wordmark">ContentModeration</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link">Home</a></li>
@@ -26,112 +30,114 @@
       <li><a href="transparency.html" class="nav-link">Transparency</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="login.html" class="btn btn-outline" style="color: var(--color-text-secondary); border-color: var(--color-border);">Login</a>
-      <a href="register.html" class="btn btn-primary">Register</a>
+      <a href="login.html" class="nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-accent">Register</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <i data-lucide="menu"></i>
     </button>
   </nav>
 
-  <!-- PAGE HERO -->
-  <section class="hero">
+  <!-- COMPACT HERO -->
+  <section class="hero hero--compact">
     <div class="container">
+      <div class="hero-eyebrow" style="justify-content:center;">
+        <i data-lucide="compass" width="15" height="15"></i>
+        Our Mission &amp; Governance
+      </div>
       <h1>About ContentModeration</h1>
-      <p class="hero-subtitle">We're building the infrastructure for content moderation that the internet can actually trust — open, verifiable, and driven by community participation.</p>
+      <p class="hero-subtitle">We build open moderation infrastructure that any platform can integrate and any person can independently verify.</p>
     </div>
   </section>
 
   <!-- MISSION SECTION -->
   <section class="section">
-    <div class="container" style="max-width: 800px;">
-      <h2 class="section-title">Our Mission</h2>
-      <p style="font-size: var(--font-size-lg); color: var(--color-text-secondary); text-align: center; margin-bottom: var(--spacing-xl);">To build transparent, accountable content moderation infrastructure that any platform can use and any person can verify.</p>
-      <p>Content moderation at scale is one of the hardest problems on the internet. It requires fast decisions, consistent application of complex rules, and meaningful recourse for people who believe decisions were wrong. Almost no platform achieves all three. ContentModeration is designed from the ground up to do exactly that.</p>
-      <p>We are not a platform. We are infrastructure. Our role is to provide a shared, auditable process that platforms can integrate and that users can trust — because every decision is public and every step of the process is recorded.</p>
+    <div class="container">
+      <div class="bento-grid">
+        <div class="bento-card bento-span-8">
+          <div class="section-eyebrow">Purpose</div>
+          <h2 class="section-title" style="font-size: var(--font-size-2xl);">Shared trust infrastructure, not another closed platform</h2>
+          <p>Content moderation at scale demands rapid assessment, consistent rule enforcement, and meaningful recourse when decisions are disputed. ContentModeration separates intake, peer review, final decision-making, and public archiving so no single party operates without checks.</p>
+          <p>Every decision links directly to published guidelines and produces an immutable audit trail accessible through our web directory and partner API.</p>
+        </div>
+        <div class="bento-card bento-span-4" style="background: var(--color-background);">
+          <div class="icon-square">
+            <i data-lucide="shield-check" width="20" height="20"></i>
+          </div>
+          <h3 class="card-title">Core Safeguard</h3>
+          <p class="card-body" style="margin-bottom: 16px;">No individual moderator or reviewer can silently alter a public ruling. Every appeal routes automatically to an independent moderator.</p>
+          <a href="transparency.html" class="btn btn-outline btn-sm">Inspect Live Metrics</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- VALUES SECTION -->
   <section class="section-alt">
     <div class="container">
-      <h2 class="section-title">Our Values</h2>
-      <p class="section-subtitle">Four principles guide every design decision we make.</p>
-      <div class="problem-grid" style="grid-template-columns: repeat(4, 1fr);">
-        <div class="card" style="text-align: center;">
-          <div class="card-icon" style="background-color: #dbeafe; color: #1d4ed8;">
-            <i data-lucide="eye" width="24" height="24"></i>
-          </div>
+      <div class="section-header section-header--center">
+        <div class="section-eyebrow">Principles</div>
+        <h2 class="section-title">Four standards behind every decision</h2>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card bento-span-6">
+          <div class="icon-square icon-square--navy"><i data-lucide="eye" width="20" height="20"></i></div>
           <h3 class="card-title">Transparency</h3>
-          <p class="card-body">Every report, every review, every decision — all of it is in the public record. We build in the open because secrecy erodes trust.</p>
+          <p class="card-body">Every report summary, anonymized reviewer vote count, and final decision rationale enters the public record.</p>
         </div>
-        <div class="card" style="text-align: center;">
-          <div class="card-icon" style="background-color: #fef3c7; color: var(--color-warning);">
-            <i data-lucide="shield" width="24" height="24"></i>
-          </div>
+        <div class="bento-card bento-span-6">
+          <div class="icon-square icon-square--amber"><i data-lucide="shield" width="20" height="20"></i></div>
           <h3 class="card-title">Accountability</h3>
-          <p class="card-body">Decisions are attributed to roles and recorded permanently. No decision disappears into a system without a trace of who made it and why.</p>
+          <p class="card-body">Actions are attributed by role and permanently logged with timestamps, preventing quiet overrides or silent deletions.</p>
         </div>
-        <div class="card" style="text-align: center;">
-          <div class="card-icon" style="background-color: #dcfce7; color: var(--color-success);">
-            <i data-lucide="scale" width="24" height="24"></i>
-          </div>
+        <div class="bento-card bento-span-6">
+          <div class="icon-square icon-square--green"><i data-lucide="scale" width="20" height="20"></i></div>
           <h3 class="card-title">Fairness</h3>
-          <p class="card-body">The same guidelines apply to every piece of content, regardless of who submitted it or who it involves. Appeals are a right, not a courtesy.</p>
+          <p class="card-body">Identical policy criteria apply regardless of submitter or target. Formal appeals are an explicit right, not an afterthought.</p>
         </div>
-        <div class="card" style="text-align: center;">
-          <div class="card-icon" style="background-color: #f3e8ff; color: #7c3aed;">
-            <i data-lucide="users" width="24" height="24"></i>
-          </div>
-          <h3 class="card-title">Community</h3>
-          <p class="card-body">The people who participate in moderation shape its quality. We invest in reviewer training, reputation systems, and community feedback loops.</p>
+        <div class="bento-card bento-span-6">
+          <div class="icon-square icon-square--teal"><i data-lucide="users" width="20" height="20"></i></div>
+          <h3 class="card-title">Community Oversight</h3>
+          <p class="card-body">Blind peer evaluation ensures multiple trained perspectives inform every ruling before a moderator closes the case.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HOW WE WORK SECTION -->
+  <!-- TRANSPARENCY COMMITMENTS -->
   <section class="section">
-    <div class="container" style="max-width: 800px;">
-      <h2 class="section-title">How We Work</h2>
-      <p>ContentModeration uses a multi-stakeholder model that distributes responsibility across four participant types: users who submit reports, community reviewers who evaluate them, moderators who make final decisions, and platform partners who integrate the outcomes. No single group has unchecked authority over any decision.</p>
-      <p>Community reviewers are approved through an application process and trained on current guidelines. Their reviews are anonymous to other reviewers to prevent groupthink. A moderator sees the aggregated reviewer consensus before making a final call, but is not bound by it — they must record the reasoning for any divergence from consensus.</p>
-      <p>Platform partners access decisions through our API and can configure how outcomes are applied in their own systems. They agree to our integration terms, which include respecting appeal outcomes and maintaining records of how they applied decisions.</p>
-    </div>
-  </section>
-
-  <!-- TRANSPARENCY COMMITMENT SECTION -->
-  <section class="section-alt">
-    <div class="container" style="max-width: 800px;">
-      <h2 class="section-title">Our Transparency Commitment</h2>
-      <p>We make specific, binding commitments about what will always be public:</p>
-      <div style="display: flex; flex-direction: column; gap: var(--spacing-md); margin-top: var(--spacing-lg);">
-        <div class="card" style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
-          <i data-lucide="check-circle" width="20" height="20" style="color: var(--color-success); flex-shrink: 0; margin-top: 2px;"></i>
+    <div class="container" style="max-width: 860px;">
+      <div class="section-header">
+        <div class="section-eyebrow">Commitments</div>
+        <h2 class="section-title">What remains permanently public</h2>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="card flex gap-md items-center">
+          <div class="icon-square icon-square--green" style="margin-bottom:0;"><i data-lucide="check-circle" width="20" height="20"></i></div>
           <div>
-            <strong>All decisions are public.</strong>
-            <p style="margin: var(--spacing-xs) 0 0;" class="card-body">Every final moderation decision — including the full reasoning — is published to the <a href="public-reports.html">public record</a> within 24 hours of being made.</p>
+            <strong>Published Decision Records</strong>
+            <p class="card-body">Resolved and rejected cases are published to the <a href="public-reports.html">public reports directory</a> with redacted personal details.</p>
           </div>
         </div>
-        <div class="card" style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
-          <i data-lucide="check-circle" width="20" height="20" style="color: var(--color-success); flex-shrink: 0; margin-top: 2px;"></i>
+        <div class="card flex gap-md items-center">
+          <div class="icon-square icon-square--teal" style="margin-bottom:0;"><i data-lucide="file-clock" width="20" height="20"></i></div>
           <div>
-            <strong>Full audit trails are preserved.</strong>
-            <p style="margin: var(--spacing-xs) 0 0;" class="card-body">Every action taken on a report — submission, assignment, each reviewer vote, the moderator decision, and any appeals — is recorded and cannot be deleted.</p>
+            <strong>Immutable Audit Trails</strong>
+            <p class="card-body">Intake, reviewer votes, evidence requests, moderator decisions, and appeals are preserved sequentially.</p>
           </div>
         </div>
-        <div class="card" style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
-          <i data-lucide="check-circle" width="20" height="20" style="color: var(--color-success); flex-shrink: 0; margin-top: 2px;"></i>
+        <div class="card flex gap-md items-center">
+          <div class="icon-square icon-square--navy" style="margin-bottom:0;"><i data-lucide="rotate-ccw" width="20" height="20"></i></div>
           <div>
-            <strong>Appeals are a right.</strong>
-            <p style="margin: var(--spacing-xs) 0 0;" class="card-body">Anyone affected by a decision has a 30-day window to file an appeal. Appeals are reviewed by a different moderator and their outcome is also public.</p>
+            <strong>30-Day Appeal Window</strong>
+            <p class="card-body">Anyone impacted by a decision can appeal within 30 days, reviewed independently by a different moderator.</p>
           </div>
         </div>
-        <div class="card" style="display: flex; gap: var(--spacing-md); align-items: flex-start;">
-          <i data-lucide="check-circle" width="20" height="20" style="color: var(--color-success); flex-shrink: 0; margin-top: 2px;"></i>
+        <div class="card flex gap-md items-center">
+          <div class="icon-square icon-square--amber" style="margin-bottom:0;"><i data-lucide="book-marked" width="20" height="20"></i></div>
           <div>
-            <strong>Guidelines are versioned and public.</strong>
-            <p style="margin: var(--spacing-xs) 0 0;" class="card-body">Every version of the community guidelines is archived. Decisions reference the version in effect at the time — it is always possible to verify which rules applied.</p>
+            <strong>Versioned Community Guidelines</strong>
+            <p class="card-body">All guideline revisions are archived and referenced by rulings so policy enforcement remains verifiable over time.</p>
           </div>
         </div>
       </div>
@@ -143,8 +149,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo.svg" alt="ContentModeration" height="32">
-          <p>A shared, transparent content moderation system for the open web.</p>
+          <a href="index.html" class="brand-lockup brand-lockup--inverse">
+            <span class="brand-mark"><img src="assets/shield-mark.svg" alt=""></span>
+            <span class="brand-wordmark">ContentModeration</span>
+          </a>
+          <p>A shared, transparent content moderation system built for clarity, fairness, and public accountability.</p>
         </div>
         <div class="footer-col">
           <h4>Platform</h4>
@@ -153,25 +162,26 @@
             <li><a href="how-it-works.html">How It Works</a></li>
             <li><a href="guidelines.html">Guidelines</a></li>
             <li><a href="public-reports.html">Public Reports</a></li>
+            <li><a href="transparency.html">Transparency</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Account</h4>
           <ul>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Legal</h4>
+          <h4>Resources</h4>
           <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
+            <li><a href="guidelines.html">Policy Standards</a></li>
+            <li><a href="transparency.html">Live Metrics</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+        <p>&copy; 2025 ContentModeration. Open moderation infrastructure.</p>
       </div>
     </div>
   </footer>

@@ -8,10 +8,7 @@
 
 const SESSION_KEY = 'cm_session';
 
-const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-const API_BASE_URL = isDev
-  ? 'http://localhost:3000'
-  : 'https://contentmoderation.onrender.com';
+const API_BASE_URL = '';
 
 /**
  * Read the stored session (if any) from localStorage.

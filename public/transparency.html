@@ -4,119 +4,134 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Transparency Report | ContentModeration</title>
+  <meta name="description" content="Real-time moderation statistics computed directly from live ContentModeration database records.">
+  <link rel="icon" type="image/png" href="assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/public.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
   <style>
     .stats-hero {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: var(--spacing-md);
-      margin: var(--spacing-xl) 0;
+      margin-bottom: var(--spacing-xl);
     }
     .stat-tile {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: var(--spacing-lg);
-      text-align: center;
+      box-shadow: var(--shadow-sm);
     }
     .stat-tile .num {
-      font-size: 36px;
-      font-weight: 700;
-      line-height: 1.1;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
       color: var(--color-primary);
     }
     .stat-tile .lbl {
-      font-size: var(--font-size-sm);
+      font-size: var(--font-size-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
       color: var(--color-text-muted);
       margin-top: 6px;
     }
     .chart-bar-wrap {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       margin-top: var(--spacing-md);
     }
     .bar-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: 160px 1fr 48px;
       align-items: center;
       gap: var(--spacing-md);
       font-size: var(--font-size-sm);
     }
     .bar-label {
-      width: 160px;
-      flex-shrink: 0;
       color: var(--color-text-secondary);
-      text-align: right;
+      text-transform: capitalize;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
     .bar-track {
-      flex: 1;
-      background: var(--color-border);
+      background: var(--color-bg-alt);
       border-radius: 6px;
-      height: 14px;
+      height: 12px;
       overflow: hidden;
     }
     .bar-fill {
       height: 100%;
-      border-radius: 6px;
-      background: var(--color-primary, #1e3a5f);
-      transition: width 0.6s ease;
+      border-radius: 4px;
+      background: var(--color-primary);
+      transition: width 0.5s ease;
     }
     .bar-count {
-      width: 40px;
-      flex-shrink: 0;
-      font-weight: 600;
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--color-text-primary);
     }
     .month-chart {
       display: flex;
       align-items: flex-end;
-      gap: 6px;
-      height: 120px;
+      gap: 8px;
+      height: 140px;
       margin-top: var(--spacing-md);
+      padding-top: 12px;
     }
     .month-col {
       flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      height: 100%;
     }
     .month-bar {
       width: 100%;
-      background: var(--color-primary, #1e3a5f);
-      border-radius: 4px 4px 0 0;
-      min-height: 2px;
-      transition: height 0.4s ease;
+      background: var(--color-primary);
+      border-radius: 5px 5px 0 0;
+      min-height: 3px;
+      transition: height 0.4s ease, background-color 0.2s ease;
+    }
+    .month-col:hover .month-bar {
+      background: var(--color-accent);
     }
     .month-label {
-      font-size: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       color: var(--color-text-muted);
-      text-align: center;
     }
     .section-card {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: var(--spacing-xl);
-      margin-bottom: var(--spacing-xl);
+      margin-bottom: var(--spacing-lg);
+      box-shadow: var(--shadow-sm);
     }
     .section-card h2 {
-      margin: 0 0 var(--spacing-md);
+      margin: 0 0 6px;
       font-size: var(--font-size-xl);
     }
     .loading-pulse {
-      height: 20px;
-      background: var(--color-border);
+      height: 16px;
+      background: var(--color-bg-alt);
       border-radius: 4px;
-      animation: pulse 1.4s ease-in-out infinite;
+      animation: pulse 1.3s ease-in-out infinite;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @media (max-width: 640px) {
+      .bar-row { grid-template-columns: 110px 1fr 40px; gap: 8px; }
     }
   </style>
 </head>
@@ -124,8 +139,9 @@
 
   <!-- NAV -->
   <nav class="public-nav" id="main-nav">
-    <a href="index.html" class="nav-brand">
-      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    <a href="index.html" class="brand-lockup">
+      <span class="brand-mark"><img src="assets/shield-mark.svg" alt=""></span>
+      <span class="brand-wordmark">ContentModeration</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html" class="nav-link">Home</a></li>
@@ -136,8 +152,8 @@
       <li><a href="transparency.html" class="nav-link active">Transparency</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="login.html" class="btn btn-outline" style="color:var(--color-text-secondary); border-color:var(--color-border);">Login</a>
-      <a href="register.html" class="btn btn-primary">Register</a>
+      <a href="login.html" class="nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-accent">Register</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <i data-lucide="menu"></i>
@@ -145,69 +161,67 @@
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero hero--compact">
     <div class="container">
+      <div class="hero-eyebrow" style="justify-content:center;">
+        <i data-lucide="bar-chart-3" width="15" height="15"></i>
+        Live Database Telemetry
+      </div>
       <h1>Transparency Report</h1>
-      <p class="hero-subtitle">Live statistics on every report, review, and moderation decision made on the platform. Updated in real time.</p>
+      <p class="hero-subtitle">Unfiltered counts across all submitted reports, community reviews, moderation outcomes, and formal appeals.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
+      <div id="stats-error" style="display:none;" class="alert alert-danger"></div>
 
-      <div id="stats-error" style="display:none; padding:var(--spacing-lg); color:#dc2626; border:1px solid #dc2626; border-radius:8px; margin-bottom:var(--spacing-lg);"></div>
-
-      <!-- Key numbers -->
       <div class="stats-hero" id="stats-hero">
-        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Total Reports</div></div>
-        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Resolved</div></div>
-        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">In Progress</div></div>
-        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Community Reviews</div></div>
-        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Decisions Made</div></div>
-        <div class="stat-tile"><div class="num loading-pulse" style="width:60%; margin:0 auto 6px;">&nbsp;</div><div class="lbl">Appeals Filed</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:55%;">&nbsp;</div><div class="lbl">Total Reports</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:55%;">&nbsp;</div><div class="lbl">Resolved</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:55%;">&nbsp;</div><div class="lbl">In Progress</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:55%;">&nbsp;</div><div class="lbl">Community Reviews</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:55%;">&nbsp;</div><div class="lbl">Decisions Made</div></div>
+        <div class="stat-tile"><div class="num loading-pulse" style="width:55%;">&nbsp;</div><div class="lbl">Appeals Filed</div></div>
       </div>
 
-      <!-- Reports by category -->
-      <div class="section-card">
-        <h2>Reports by Category</h2>
-        <p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Resolved and rejected reports only.</p>
-        <div class="chart-bar-wrap" id="category-chart">
-          <div class="loading-pulse" style="height:14px; border-radius:6px;"></div>
-          <div class="loading-pulse" style="height:14px; border-radius:6px; width:80%;"></div>
-          <div class="loading-pulse" style="height:14px; border-radius:6px; width:60%;"></div>
+      <div class="bento-grid mb-lg">
+        <div class="section-card bento-span-6" style="margin-bottom:0;">
+          <h2>Reports by Category</h2>
+          <p class="text-muted" style="font-size:var(--font-size-sm);">Resolved and rejected cases grouped by violation category.</p>
+          <div class="chart-bar-wrap" id="category-chart">
+            <div class="loading-pulse"></div>
+            <div class="loading-pulse" style="width:80%;"></div>
+            <div class="loading-pulse" style="width:60%;"></div>
+          </div>
+        </div>
+
+        <div class="section-card bento-span-6" style="margin-bottom:0;">
+          <h2>Reports by Status</h2>
+          <p class="text-muted" style="font-size:var(--font-size-sm);">Live distribution across active workflow queues.</p>
+          <div class="chart-bar-wrap" id="status-chart">
+            <div class="loading-pulse"></div>
+            <div class="loading-pulse" style="width:70%;"></div>
+          </div>
         </div>
       </div>
 
-      <!-- Reports by status -->
-      <div class="section-card">
-        <h2>Reports by Status</h2>
-        <div class="chart-bar-wrap" id="status-chart">
-          <div class="loading-pulse" style="height:14px; border-radius:6px;"></div>
-          <div class="loading-pulse" style="height:14px; border-radius:6px; width:70%;"></div>
-        </div>
-      </div>
-
-      <!-- Monthly trend -->
       <div class="section-card">
         <h2>Monthly Decisions — Last 12 Months</h2>
         <div class="month-chart" id="month-chart">
-          <div style="color:var(--color-text-muted); font-size:var(--font-size-sm);">Loading...</div>
+          <div class="text-muted" style="font-size:var(--font-size-sm);">Loading monthly breakdown…</div>
         </div>
       </div>
 
-      <!-- Methodology note -->
-      <div class="section-card" style="background:var(--color-bg-alt, #f8fafc);">
+      <div class="section-card" style="background: var(--color-bg-alt);">
         <h2>Methodology</h2>
-        <ul style="color:var(--color-text-secondary); font-size:var(--font-size-sm); line-height:1.8; padding-left:var(--spacing-lg); margin:0;">
-          <li>All statistics are computed from live database counts — no sampling.</li>
+        <ul style="color:var(--color-text-secondary); font-size:var(--font-size-sm); line-height:1.85; padding-left:20px; list-style:disc;">
+          <li>All statistics are computed from live database counts — no sampling or synthetic padding.</li>
           <li>Reports with status <em>resolved</em> or <em>rejected</em> are counted as decided.</li>
           <li>Reports <em>pending_review</em>, <em>under_review</em>, and <em>awaiting_moderator</em> are counted as in progress.</li>
-          <li>Community reviews are individual assessments submitted by approved reviewers.</li>
-          <li>Moderation decisions are final determinations made by moderators after community review.</li>
-          <li>Personally identifying information is never included in public statistics.</li>
+          <li>Personally identifying information is never included in public analytics.</li>
         </ul>
       </div>
-
     </div>
   </section>
 
@@ -216,8 +230,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo.svg" alt="ContentModeration" height="32">
-          <p>A shared, transparent content moderation system for the open web.</p>
+          <a href="index.html" class="brand-lockup brand-lockup--inverse">
+            <span class="brand-mark"><img src="assets/shield-mark.svg" alt=""></span>
+            <span class="brand-wordmark">ContentModeration</span>
+          </a>
+          <p>A shared, transparent content moderation system built for clarity, fairness, and public accountability.</p>
         </div>
         <div class="footer-col">
           <h4>Platform</h4>
@@ -232,36 +249,33 @@
         <div class="footer-col">
           <h4>Account</h4>
           <ul>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="register.html">Register</a></li>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Legal</h4>
+          <h4>Resources</h4>
           <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
+            <li><a href="guidelines.html">Policy Standards</a></li>
+            <li><a href="public-reports.html">Public Ledger</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+        <p>&copy; 2025 ContentModeration. Open moderation infrastructure.</p>
       </div>
     </div>
   </footer>
 
   <script type="module" src="js/main.js"></script>
   <script type="module">
-    const isDev = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    const API_BASE = isDev ? 'http://localhost:3000' : 'https://contentmoderation-api.onrender.com';
-
     function fmt(n) { return Number(n || 0).toLocaleString(); }
 
     function renderBarChart(containerId, data, maxVal) {
       const container = document.getElementById(containerId);
       container.innerHTML = '';
       if (!data || Object.keys(data).length === 0) {
-        container.innerHTML = '<p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">No data yet.</p>';
+        container.innerHTML = '<p class="text-muted" style="font-size:var(--font-size-sm);">No records available yet.</p>';
         return;
       }
       const sorted = Object.entries(data).sort((a, b) => b[1] - a[1]);
@@ -283,11 +297,10 @@
       const container = document.getElementById('month-chart');
       container.innerHTML = '';
       if (!data || Object.keys(data).length === 0) {
-        container.innerHTML = '<p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">No data yet.</p>';
+        container.innerHTML = '<p class="text-muted" style="font-size:var(--font-size-sm);">No monthly decision data yet.</p>';
         return;
       }
 
-      // Build 12-month window
       const months = [];
       for (let i = 11; i >= 0; i--) {
         const d = new Date();
@@ -296,16 +309,16 @@
         months.push(d.toISOString().slice(0, 7));
       }
 
-      const max = Math.max(...months.map(m => data[m] || 0), 1);
+      const max = Math.max(...months.map((m) => data[m] || 0), 1);
 
-      months.forEach(month => {
+      months.forEach((month) => {
         const count = data[month] || 0;
         const pct = Math.round((count / max) * 100);
         const col = document.createElement('div');
         col.className = 'month-col';
         col.innerHTML = `
           <div style="flex:1; display:flex; align-items:flex-end; width:100%;">
-            <div class="month-bar" style="height:${Math.max(pct, 2)}%;"></div>
+            <div class="month-bar" style="height:${Math.max(pct, 3)}%;"></div>
           </div>
           <div class="month-label">${month.slice(5)}</div>`;
         col.title = `${month}: ${count} resolved`;
@@ -315,15 +328,13 @@
 
     async function load() {
       try {
-        const res = await fetch(`${API_BASE}/api/v1/reports/stats`);
+        const res = await fetch('/api/v1/reports/stats');
         const body = await res.json().catch(() => null);
         if (!res.ok) throw new Error((body && body.message) || 'Failed to load stats');
         const stats = body.data && body.data.stats;
         if (!stats) throw new Error('No stats data returned');
 
-        // Key numbers
-        const hero = document.getElementById('stats-hero');
-        hero.innerHTML = `
+        document.getElementById('stats-hero').innerHTML = `
           <div class="stat-tile"><div class="num">${fmt(stats.total_reports)}</div><div class="lbl">Total Reports</div></div>
           <div class="stat-tile"><div class="num">${fmt(stats.resolved)}</div><div class="lbl">Resolved</div></div>
           <div class="stat-tile"><div class="num">${fmt(stats.pending)}</div><div class="lbl">In Progress</div></div>
@@ -334,7 +345,6 @@
         renderBarChart('category-chart', stats.by_category);
         renderBarChart('status-chart', stats.by_status, stats.total_reports);
         renderMonthChart(stats.by_month);
-
       } catch (e) {
         const el = document.getElementById('stats-error');
         el.textContent = e.message || 'Failed to load transparency statistics.';
@@ -343,19 +353,7 @@
     }
 
     load();
-  </script>
-  <script>
-    // Nav toggle for mobile
-    const navToggle = document.getElementById('nav-toggle');
-    const mainNav = document.getElementById('main-nav');
-    if (navToggle) {
-      navToggle.addEventListener('click', () => {
-        const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', String(!expanded));
-        mainNav.classList.toggle('nav-open');
-      });
-    }
-    lucide.createIcons();
+    if (typeof lucide !== 'undefined') lucide.createIcons();
   </script>
 </body>
 </html>

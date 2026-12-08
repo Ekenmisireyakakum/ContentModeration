@@ -3,95 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Applications | ContentModeration Platform</title>
+  <title>Partner Integrations | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid platform session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('platform');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">Platform</div>
       </div>
       <nav class="sidebar-nav">
         <ul class="sidebar-nav-list">
           <li><a href="platform-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
-          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organizations</a></li>
-          <li><a href="applications.html" class="sidebar-nav-link active"><i data-lucide="app-window"></i> Applications</a></li>
-          <li><a href="api-management.html" class="sidebar-nav-link"><i data-lucide="key"></i> API Management</a></li>
-          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
+          <li><a href="takedowns.html" class="sidebar-nav-link"><i data-lucide="shield-off"></i> Takedown Requests</a></li>
           <li><a href="moderation-lookup.html" class="sidebar-nav-link"><i data-lucide="search"></i> Moderation Lookup</a></li>
-          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart"></i> API Usage</a></li>
-          <li><a href="integration-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Integration History</a></li>
+          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organisation Profile</a></li>
+          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart-3"></i> Usage &amp; Metrics</a></li>
+          <li><a href="integration-history.html" class="sidebar-nav-link"><i data-lucide="history"></i> Request History</a></li>
+          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="platform-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">Applications</span>
+            <span class="breadcrumb-current">Integrations</span>
           </nav>
         </div>
         <div class="header-actions">
-          <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">1</span><!-- DEMO DATA -->
-            </button>
-            <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">API key expiring soon</div>
-                  <div class="notif-item-body">Your primary API key expires in 7 days.</div>
-                  <div class="notif-item-time">Today</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
-            </div>
-          </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">NG</div><!-- DEMO DATA -->
-              <span class="user-menu-name">NewsGuard Pro</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organization</a>
+              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organisation Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -100,94 +70,60 @@
       </header>
 
       <main class="dashboard-content">
-        <div class="dashboard-section">
+        <div class="dashboard-section" style="max-width:860px;">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Applications</h1>
-            <button class="btn btn-accent" onclick="alert('Phase 2: Application creation will be available when the backend is connected.')">
-              <i data-lucide="plus"></i> Add Application
-            </button>
+            <h1 class="dashboard-section-title">Connected Organisation</h1>
+            <a href="organizations.html" class="btn btn-primary btn-sm">Manage Profile</a>
           </div>
 
-          <div class="table-card">
-            <div class="table-card-body">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>App Name</th>
-                    <th>App ID</th>
-                    <th>API Key</th>
-                    <th>Status</th>
-                    <th>Created</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>NG Browser Extension<!-- DEMO DATA --></td>
-                    <td><code>app_a1b2c3<!-- DEMO DATA --></code></td>
-                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢7f3a<!-- DEMO DATA --></code></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2023-11-05<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Disable</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>NG Backend Service<!-- DEMO DATA --></td>
-                    <td><code>app_d4e5f6<!-- DEMO DATA --></code></td>
-                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢2b9c<!-- DEMO DATA --></code></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2023-11-12<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Disable</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>NG Staging<!-- DEMO DATA --></td>
-                    <td><code>app_g7h8i9<!-- DEMO DATA --></code></td>
-                    <td><code>cm_test_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢d41e<!-- DEMO DATA --></code></td>
-                    <td><span class="badge badge-warning">Inactive</span></td>
-                    <td>2023-12-01<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);">Enable</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>NG Mobile App<!-- DEMO DATA --></td>
-                    <td><code>app_j0k1l2<!-- DEMO DATA --></code></td>
-                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢88ab<!-- DEMO DATA --></code></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>2024-01-08<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Disable</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+          <div class="card mb-lg" id="org-summary-card">
+            <p class="text-muted">Loading organisation integration details…</p>
           </div>
 
+          <div class="card">
+            <h2 style="font-size:var(--font-size-lg); margin-bottom:10px;">Active Moderation Workflows</h2>
+            <p class="text-secondary" style="font-size:var(--font-size-sm);">Use <a href="moderation-lookup.html">Moderation Lookup</a> to query public report decisions by URL or submit enforcement actions from <a href="takedowns.html">Takedown Requests</a>.</p>
+          </div>
         </div>
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
-  <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    });
+  <script type="module">
+    import { fetchPlatformProfile } from '../../public/js/platform.js';
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    try {
+      const data = await fetchPlatformProfile();
+      const org = data.profile;
+      const host = document.getElementById('org-summary-card');
+      if (!org || !org.organization_name) {
+        host.innerHTML = `
+          <h3 style="margin-bottom:6px;">No Organisation Profile Configured</h3>
+          <p class="text-secondary" style="font-size:var(--font-size-sm); margin-bottom:14px;">Set up your platform partner organisation profile so moderation teams can verify takedown submissions.</p>
+          <a href="organizations.html" class="btn btn-accent btn-sm">Configure Organisation Profile</a>`;
+      } else {
+        host.innerHTML = `
+          <div class="flex items-center justify-between mb-sm" style="flex-wrap:wrap; gap:8px;">
+            <h3>${esc(org.organization_name)}</h3>
+            <span class="badge badge-success">Active Partner</span>
+          </div>
+          <p class="text-secondary" style="font-size:var(--font-size-sm);">${esc(org.description || 'Verified platform partner integration.')}</p>
+          <div class="flex gap-lg mt-md" style="font-size:var(--font-size-xs); color:var(--color-text-muted); flex-wrap:wrap;">
+            ${org.website_url ? `<span>Website: ${esc(org.website_url)}</span>` : ''}
+            ${org.contact_email ? `<span>Contact: ${esc(org.contact_email)}</span>` : ''}
+          </div>`;
+      }
+    } catch {
+      document.getElementById('org-summary-card').innerHTML = '<p class="text-danger">Failed to load organisation details.</p>';
+    }
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

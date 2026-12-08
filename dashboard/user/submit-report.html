@@ -4,27 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Submit Report | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid user session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('user');
   </script>
 
-
   <div class="dashboard-layout">
-
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">User</div>
       </div>
@@ -37,35 +37,36 @@
           <li><a href="appeals.html" class="sidebar-nav-link"><i data-lucide="alert-circle"></i> Appeals</a></li>
           <li><a href="my-contributions.html" class="sidebar-nav-link"><i data-lucide="award"></i> My Contributions</a></li>
           <li><a href="reputation.html" class="sidebar-nav-link"><i data-lucide="star"></i> Reputation</a></li>
+          <li class="sidebar-divider" aria-hidden="true"></li>
           <li><a href="profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> Profile</a></li>
           <li><a href="settings.html" class="sidebar-nav-link"><i data-lucide="settings"></i> Settings</a></li>
+          <li><a href="notifications.html" class="sidebar-nav-link"><i data-lucide="bell"></i> Notifications</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
         <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
+          <i data-lucide="log-out"></i> Log Out
         </a>
       </div>
     </aside>
 
     <!-- MAIN -->
     <div class="dashboard-main">
-      <header class="dashboard-header">
+      <header class="dashboard-header dashboard-header--minimal">
         <div class="dashboard-header-left">
           <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
             <i data-lucide="menu"></i>
           </button>
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">Submit Report</span>
-          </nav>
+          <div>
+            <h1 class="dashboard-section-title">Submit a Report</h1>
+            <p class="dashboard-section-subtitle">Help keep our community safe by reporting suspicious content.</p>
+          </div>
         </div>
         <div class="header-actions">
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
-              <span class="notif-badge">0</span>
+              <span class="notif-badge" style="display:none;">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
               <div class="notif-dropdown-header">
@@ -79,10 +80,9 @@
             </div>
           </div>
           <div class="user-menu">
-            <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div>
-              <span class="user-menu-name">Jane Doe</span>
-              <i data-lucide="chevron-down"></i>
+            <button class="user-menu-btn user-menu-btn--circle" id="user-menu-btn" aria-label="Account menu">
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name sr-only" id="user-menu-name">Account</span>
             </button>
             <div class="user-dropdown" id="user-dropdown">
               <a href="profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
@@ -99,14 +99,14 @@
         <!-- Success panel (hidden until the report is created) -->
         <div id="submit-success" class="dashboard-section" style="display:none;">
           <div class="card" style="max-width:720px; text-align:center; padding:var(--spacing-xl);">
-            <div style="width:64px; height:64px; border-radius:50%; background:var(--color-success); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto var(--spacing-lg);">
+            <div style="width:64px; height:64px; border-radius:50%; background:var(--color-accent); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto var(--spacing-lg);">
               <i data-lucide="check" style="width:32px; height:32px;"></i>
             </div>
             <h1 class="dashboard-section-title" style="margin-bottom:var(--spacing-sm);">Report submitted</h1>
             <p style="color:var(--color-text-secondary); margin-bottom:var(--spacing-lg);">
               Keep this reference number to track your report.
             </p>
-            <div id="success-reference" style="font-size:var(--font-size-3xl); font-weight:700; color:var(--color-primary); background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--spacing-md) var(--spacing-lg); display:inline-block; margin-bottom:var(--spacing-lg); letter-spacing:0.04em;"></div>
+            <div id="success-reference" style="font-size:var(--font-size-3xl); font-weight:700; color:var(--color-primary); background:var(--color-background); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:var(--spacing-md) var(--spacing-lg); display:inline-block; margin-bottom:var(--spacing-lg); letter-spacing:0.04em;"></div>
             <p id="success-evidence-note" class="badge badge-warning" style="display:none; margin-bottom:var(--spacing-lg);"></p>
             <div style="display:flex; gap:var(--spacing-md); justify-content:center; flex-wrap:wrap;">
               <a id="success-details-link" href="my-reports.html" class="btn btn-accent"><i data-lucide="file-text"></i> View My Reports</a>
@@ -116,113 +116,91 @@
         </div>
 
         <div id="submit-form-section" class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Submit a Content Report</h1>
-          </div>
-
-          <div class="card" style="max-width: 720px;">
+          <div class="card">
             <form id="submit-report-form" novalidate>
+              <div class="report-form-grid">
+                <!-- Left Column: Report Details -->
+                <div>
+                  <div class="form-group">
+                    <label class="form-label" for="content-type">Content Type</label>
+                    <select class="form-select" id="content-type" name="content_type" required>
+                      <option value="">Select content type</option>
+                      <option value="url">URL / Web Page</option>
+                      <option value="account">Account / Profile</option>
+                      <option value="post">Post / Comment</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
 
-              <!-- Section 1: What are you reporting? -->
-              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">1. What are you reporting?</h2>
-              <div class="form-group">
-                <div class="radio-card-group" id="content-type-group">
-                  <label class="radio-card">
-                    <input type="radio" name="content_type" value="url" checked>
-                    <span class="radio-card-title"><i data-lucide="link"></i> URL</span>
-                    <span class="radio-card-desc">A web page or link</span>
-                  </label>
-                  <label class="radio-card">
-                    <input type="radio" name="content_type" value="account">
-                    <span class="radio-card-title"><i data-lucide="user"></i> Account</span>
-                    <span class="radio-card-desc">A profile or account</span>
-                  </label>
-                  <label class="radio-card">
-                    <input type="radio" name="content_type" value="post">
-                    <span class="radio-card-title"><i data-lucide="message-square"></i> Post</span>
-                    <span class="radio-card-desc">A post or comment</span>
-                  </label>
-                  <label class="radio-card">
-                    <input type="radio" name="content_type" value="other">
-                    <span class="radio-card-title"><i data-lucide="help-circle"></i> Other</span>
-                    <span class="radio-card-desc">Something else</span>
-                  </label>
+                  <div class="form-group">
+                    <label class="form-label" for="content-url">Content URL <span style="color:var(--color-danger);">*</span></label>
+                    <input class="form-input" type="url" id="content-url" name="content_url"
+                      placeholder="https://example.com/..." required>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="category">Report Category <span style="color:var(--color-danger);">*</span></label>
+                    <select class="form-select" id="category" name="category_id" required>
+                      <option value="">Select category</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="description">Explanation <span style="color:var(--color-danger);">*</span></label>
+                    <textarea class="form-textarea" id="description" name="description" rows="4"
+                      placeholder="Please provide details about why you are reporting this..." required></textarea>
+                    <div style="display:flex; justify-content:space-between; gap:var(--spacing-md); font-size:var(--font-size-xs); margin-top:4px;">
+                      <span id="description-error" style="color:var(--color-danger);"></span>
+                      <span id="description-counter" style="color:var(--color-text-muted);">0 / 2000 characters</span>
+                    </div>
+                  </div>
+
+                  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="platform">Platform (optional)</label>
+                      <input class="form-input" type="text" id="platform" name="platform"
+                        placeholder="e.g. X, Reddit, TikTok">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="title">Summary Title (optional)</label>
+                      <input class="form-input" type="text" id="title" name="title" maxlength="100"
+                        placeholder="Short summary">
+                    </div>
+                  </div>
+                  <input type="hidden" id="additional-info" name="additional_info" value="">
+                </div>
+
+                <!-- Right Column: Supporting Evidence -->
+                <div>
+                  <label class="form-label">Supporting Evidence (Optional)</label>
+                  <div class="upload-dropzone" id="evidence-dropzone" tabindex="0" role="button"
+                    aria-label="Choose evidence files" style="min-height: 292px;">
+                    <div style="color:var(--color-royal); display:flex; align-items:center; justify-content:center; margin-bottom:2px;">
+                      <i data-lucide="upload-cloud" width="34" height="34"></i>
+                    </div>
+                    <p style="margin:0; font-size:var(--font-size-sm); color:var(--color-text-primary); line-height:1.45;">
+                      Drag and drop files here<br>
+                      <span style="color:var(--color-royal); font-weight:600;">or click to browse</span>
+                    </p>
+                    <p style="color:var(--color-text-muted); font-size:var(--font-size-xs); margin:0;">
+                      (Max 10MB)
+                    </p>
+                  </div>
+                  <input type="file" id="evidence-input" multiple
+                    accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.mp4" style="display:none;">
+                  <ul id="evidence-file-list" style="list-style:none; padding:0; margin:var(--spacing-sm) 0 0; display:flex; flex-direction:column; gap:var(--spacing-xs);"></ul>
+                  <p id="evidence-error" style="color:var(--color-danger); font-size:var(--font-size-xs); margin-top:6px;"></p>
                 </div>
               </div>
 
-              <div class="form-group">
-                <label class="form-label" for="content-url">Content URL</label>
-                <input class="form-input" type="url" id="content-url" name="content_url"
-                  placeholder="https://example.com/post/123" required>
-              </div>
+              <div class="form-error" id="submit-error" style="display:none; margin-top:var(--spacing-md);"></div>
 
-              <div class="form-group">
-                <label class="form-label" for="platform">Platform (optional)</label>
-                <input class="form-input" type="text" id="platform" name="platform"
-                  placeholder="e.g. Twitter, Facebook, TikTok">
-              </div>
-
-              <!-- Section 2: Category and details -->
-              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin:var(--spacing-xl) 0 var(--spacing-md);">2. Category and details</h2>
-
-              <div class="form-group">
-                <label class="form-label" for="category">Report Category</label>
-                <select class="form-input" id="category" name="category_id" required>
-                  <option value="">Loading categories…</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="title">Title (optional)</label>
-                <input class="form-input" type="text" id="title" name="title" maxlength="100"
-                  placeholder="Short summary of the report">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="description">Description</label>
-                <textarea class="form-input" id="description" name="description" rows="5"
-                  placeholder="Describe the content and why you believe it violates guidelines…" required></textarea>
-                <div style="display:flex; justify-content:space-between; gap:var(--spacing-md); font-size:var(--font-size-sm);">
-                  <span id="description-error" style="color:var(--color-danger);"></span>
-                  <span id="description-counter" style="color:var(--color-text-muted);">0 / 2000 characters</span>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="additional-info">Additional information (optional)</label>
-                <textarea class="form-input" id="additional-info" name="additional_info" rows="3"
-                  placeholder="Anything else that might help the reviewers…"></textarea>
-              </div>
-
-              <!-- Section 3: Evidence -->
-              <h2 style="font-size:var(--font-size-lg); font-weight:600; margin:var(--spacing-xl) 0 var(--spacing-md);">3. Evidence</h2>
-
-              <div class="form-group">
-                <div class="upload-dropzone" id="evidence-dropzone" tabindex="0" role="button"
-                  aria-label="Choose evidence files">
-                  <i data-lucide="upload-cloud" style="width:32px; height:32px;"></i>
-                  <p><strong>Drag &amp; drop files here</strong> or click to browse</p>
-                  <p style="color:var(--color-text-muted); font-size:var(--font-size-sm);">
-                    Up to 5 files, max 10 MB each — JPG, PNG, GIF, WEBP, PDF, MP4
-                  </p>
-                </div>
-                <input type="file" id="evidence-input" multiple
-                  accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.mp4" style="display:none;">
-                <ul id="evidence-file-list" style="list-style:none; padding:0; margin:var(--spacing-sm) 0 0; display:flex; flex-direction:column; gap:var(--spacing-xs);"></ul>
-                <p id="evidence-error" style="color:var(--color-danger); font-size:var(--font-size-sm);"></p>
-                <p style="color:var(--color-text-muted); font-size:var(--font-size-sm); margin-top:var(--spacing-xs);">
-                  Files are uploaded after your report is created.
-                </p>
-              </div>
-
-              <div class="form-error" id="submit-error" style="display:none; margin-bottom:var(--spacing-md);"></div>
-
-              <div class="form-group">
+              <div class="report-form-footer">
+                <a href="dashboard.html" class="btn btn-outline">Cancel</a>
                 <button type="submit" class="btn btn-accent" id="submit-btn">
-                  <i data-lucide="send"></i> <span id="submit-btn-label">Submit Report</span>
+                  <span id="submit-btn-label">Submit Report</span> &rarr;
                 </button>
               </div>
-
             </form>
           </div>
         </div>
@@ -248,7 +226,7 @@
 
     const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'mp4'];
     const MAX_FILES = 5;
-    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
+    const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
     const form = document.getElementById('submit-report-form');
     const categorySelect = document.getElementById('category');
@@ -265,11 +243,10 @@
 
     let selectedFiles = [];
 
-    /* ── Categories ── */
     async function loadCategories() {
       try {
         const categories = await fetchCategories();
-        categorySelect.innerHTML = '<option value="">Select a category…</option>';
+        categorySelect.innerHTML = '<option value="">Select category…</option>';
         categories.forEach((cat) => {
           const option = document.createElement('option');
           option.value = cat.id;
@@ -283,11 +260,10 @@
       }
     }
 
-    /* ── Description counter ── */
     function updateCounter() {
       counter.textContent = `${description.value.length} / 2000 characters`;
       if (description.value.length > 0 && description.value.length < 10) {
-        descriptionError.textContent = 'Description must be at least 10 characters.';
+        descriptionError.textContent = 'Explanation must be at least 10 characters.';
       } else {
         descriptionError.textContent = '';
       }
@@ -295,7 +271,6 @@
     description.addEventListener('input', updateCounter);
     updateCounter();
 
-    /* ── Evidence selection ── */
     function humanSize(bytes) {
       if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
       return `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -305,14 +280,15 @@
       fileList.innerHTML = '';
       selectedFiles.forEach((file, index) => {
         const li = document.createElement('li');
-        li.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:var(--spacing-sm); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-xs) var(--spacing-sm); font-size:var(--font-size-sm);';
+        li.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:var(--spacing-sm); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:6px 10px; font-size:var(--font-size-xs); background:#fff;';
 
         const name = document.createElement('span');
         name.textContent = file.name;
         name.title = file.name;
+        name.style.cssText = 'overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
 
         const right = document.createElement('span');
-        right.style.cssText = 'display:flex; align-items:center; gap:var(--spacing-sm); color:var(--color-text-muted);';
+        right.style.cssText = 'display:flex; align-items:center; gap:var(--spacing-sm); color:var(--color-text-muted); flex-shrink:0;';
 
         const size = document.createElement('span');
         size.textContent = humanSize(file.size);
@@ -320,7 +296,7 @@
         const remove = document.createElement('button');
         remove.type = 'button';
         remove.className = 'btn btn-outline';
-        remove.style.cssText = 'font-size:var(--font-size-sm); padding:2px 8px;';
+        remove.style.cssText = 'font-size:11px; padding:2px 8px;';
         remove.textContent = 'Remove';
         remove.addEventListener('click', () => {
           selectedFiles.splice(index, 1);
@@ -380,7 +356,6 @@
       fileInput.value = '';
     });
 
-    /* ── Errors ── */
     function showError(message) {
       submitError.textContent = message;
       submitError.style.display = '';
@@ -390,7 +365,6 @@
       submitError.style.display = 'none';
     }
 
-    /* ── Submit ── */
     function setSubmitting(isSubmitting) {
       submitBtn.disabled = isSubmitting;
       submitBtnLabel.textContent = isSubmitting ? 'Submitting…' : 'Submit Report';
@@ -400,16 +374,18 @@
       e.preventDefault();
       clearError();
 
+      const contentType = document.getElementById('content-type').value;
       const contentUrl = document.getElementById('content-url').value.trim();
       const descriptionValue = description.value.trim();
       const categoryId = categorySelect.value;
 
+      if (!contentType) return showError('Please select a content type.');
       if (!contentUrl) return showError('Please enter the content URL.');
       if (!categoryId) return showError('Please select a category.');
-      if (descriptionValue.length < 10) return showError('Description must be at least 10 characters.');
+      if (descriptionValue.length < 10) return showError('Explanation must be at least 10 characters.');
 
       const payload = {
-        content_type: form.querySelector('input[name="content_type"]:checked').value,
+        content_type: contentType,
         content_url: contentUrl,
         category_id: categoryId,
         platform: document.getElementById('platform').value.trim() || null,
@@ -435,7 +411,6 @@
         return;
       }
 
-      // Upload evidence after creation; a failure does not fail the report
       let evidenceWarning = '';
       if (selectedFiles.length > 0) {
         try {
@@ -445,7 +420,6 @@
         }
       }
 
-      // Success panel
       document.getElementById('submit-form-section').style.display = 'none';
       const successSection = document.getElementById('submit-success');
       successSection.style.display = '';

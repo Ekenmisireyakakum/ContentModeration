@@ -3,57 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>API Documentation | ContentModeration Platform</title>
+  <title>API Documentation | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .code-block { background:#0d1f3c; color:#e2e8f0; border-radius:var(--radius-sm); padding:14px 16px; font-family:var(--font-mono); font-size:12.5px; overflow-x:auto; margin:10px 0; line-height:1.55; }
+    .endpoint-row { display:flex; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--color-border); flex-wrap:wrap; }
+    .endpoint-row:last-child { border-bottom:none; }
+  </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid platform session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('platform');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">Platform</div>
       </div>
       <nav class="sidebar-nav">
         <ul class="sidebar-nav-list">
           <li><a href="platform-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
-          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organizations</a></li>
-          <li><a href="applications.html" class="sidebar-nav-link"><i data-lucide="app-window"></i> Applications</a></li>
-          <li><a href="api-management.html" class="sidebar-nav-link"><i data-lucide="key"></i> API Management</a></li>
-          <li><a href="api-documentation.html" class="sidebar-nav-link active"><i data-lucide="book-open"></i> API Documentation</a></li>
+          <li><a href="takedowns.html" class="sidebar-nav-link"><i data-lucide="shield-off"></i> Takedown Requests</a></li>
           <li><a href="moderation-lookup.html" class="sidebar-nav-link"><i data-lucide="search"></i> Moderation Lookup</a></li>
-          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart"></i> API Usage</a></li>
-          <li><a href="integration-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Integration History</a></li>
+          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organisation Profile</a></li>
+          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart-3"></i> Usage &amp; Metrics</a></li>
+          <li><a href="integration-history.html" class="sidebar-nav-link"><i data-lucide="history"></i> Request History</a></li>
+          <li><a href="api-documentation.html" class="sidebar-nav-link active"><i data-lucide="book-open"></i> API Documentation</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="platform-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -61,37 +59,14 @@
           </nav>
         </div>
         <div class="header-actions">
-          <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">1</span><!-- DEMO DATA -->
-            </button>
-            <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">API key expiring soon</div>
-                  <div class="notif-item-body">Your primary API key expires in 7 days.</div>
-                  <div class="notif-item-time">Today</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
-            </div>
-          </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">NG</div><!-- DEMO DATA -->
-              <span class="user-menu-name">NewsGuard Pro</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organization</a>
+              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organisation Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -100,107 +75,90 @@
       </header>
 
       <main class="dashboard-content">
-        <!-- Phase 2: Replace with live API playground -->
-        <div class="dashboard-section">
+        <div class="dashboard-section" style="max-width:880px;">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">API Documentation</h1>
+            <h1 class="dashboard-section-title">Platform API Reference</h1>
+            <span class="badge badge-success">Live v1 Endpoints</span>
           </div>
 
-          <div class="phase-banner" style="margin-bottom:var(--spacing-lg);">
-            <i data-lucide="info"></i>
-            API documentation will be fully available in Phase 3. The structure below shows the planned endpoints.
+          <div class="card mb-lg">
+            <h2 style="font-size:var(--font-size-lg); margin-bottom:8px;">Base URL &amp; Authentication</h2>
+            <p class="text-secondary" style="font-size:var(--font-size-sm);">All authenticated partner endpoints expect a valid Bearer access token in the <code>Authorization</code> header.</p>
+            <div class="code-block" id="base-url-block">Base URL: /api/v1
+Authorization: Bearer &lt;access_token&gt;</div>
           </div>
 
-          <!-- Base URL -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-sm);">Base URL</h2>
-            <pre style="background:var(--color-bg-alt); padding:var(--spacing-md); border-radius:var(--radius-sm); overflow-x:auto; font-family:monospace; font-size:var(--font-size-sm);"><code>https://YOUR-RENDER-APP.onrender.com/api</code></pre>
-            <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-top:var(--spacing-sm);">Replace <code>YOUR-RENDER-APP</code> with your actual Render service name when Phase 2 deploys.</p>
-          </div>
-
-          <!-- Authentication -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-sm);">Authentication</h2>
-            <p style="margin-bottom:var(--spacing-md); color:var(--color-text-muted); font-size:var(--font-size-sm);">Include your API key in the <code>Authorization</code> header on every request.</p>
-            <pre style="background:var(--color-bg-alt); padding:var(--spacing-md); border-radius:var(--radius-sm); overflow-x:auto; font-family:monospace; font-size:var(--font-size-sm);"><code>Authorization: Bearer cm_live_your_api_key_here</code></pre>
-          </div>
-
-          <!-- Endpoints -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Endpoints</h2>
-            <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-lg);">All endpoints are marked <strong>Phase 2: Backend implementation pending</strong> until the server is connected.</p>
-
-            <!-- GET /api/reports/{id} -->
-            <div style="border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-md); margin-bottom:var(--spacing-md);">
-              <div style="display:flex; align-items:center; gap:var(--spacing-sm); margin-bottom:var(--spacing-sm);">
-                <span class="badge badge-success">GET</span>
-                <code style="font-size:var(--font-size-sm);">/api/reports/{id}</code>
-                <span class="badge badge-warning" style="margin-left:auto;">Phase 2: Backend implementation pending</span>
-              </div>
-              <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-sm);">Retrieve a specific report by its ID. Returns report metadata, category, status, and the published decision if one exists.</p>
-              <pre style="background:var(--color-bg-alt); padding:var(--spacing-sm); border-radius:var(--radius-sm); font-family:monospace; font-size:var(--font-size-sm); overflow-x:auto;"><code>{
-  "id": "RPT-042",
-  "category": "hate_speech",
-  "status": "decided",
-  "platform": "twitter",
-  "decision": "remove_content",
-  "decided_at": "2024-01-15T11:04:22Z"
-}</code></pre>
+          <div class="card mb-lg">
+            <h2 style="font-size:var(--font-size-lg); margin-bottom:10px;">Available Endpoints</h2>
+            <div class="endpoint-row">
+              <span class="badge badge-info">GET</span>
+              <code>/api/v1/platform/lookup?url=...</code>
+              <span class="text-muted" style="font-size:var(--font-size-xs); margin-left:auto;">Check moderation outcomes by URL</span>
             </div>
-
-            <!-- GET /api/decisions/{contentUrl} -->
-            <div style="border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-md); margin-bottom:var(--spacing-md);">
-              <div style="display:flex; align-items:center; gap:var(--spacing-sm); margin-bottom:var(--spacing-sm);">
-                <span class="badge badge-success">GET</span>
-                <code style="font-size:var(--font-size-sm);">/api/decisions/{contentUrl}</code>
-                <span class="badge badge-warning" style="margin-left:auto;">Phase 2: Backend implementation pending</span>
-              </div>
-              <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-sm);">Look up all moderation decisions for a given content URL. The URL must be URL-encoded.</p>
-              <pre style="background:var(--color-bg-alt); padding:var(--spacing-sm); border-radius:var(--radius-sm); font-family:monospace; font-size:var(--font-size-sm); overflow-x:auto;"><code>{
-  "contentUrl": "https://twitter.com/example/status/123456",
-  "decisions": [
-    {
-      "reportId": "RPT-042",
-      "decision": "remove_content",
-      "decided_at": "2024-01-15T11:04:22Z"
-    }
-  ]
-}</code></pre>
+            <div class="endpoint-row">
+              <span class="badge badge-info">GET</span>
+              <code>/api/v1/platform/takedowns</code>
+              <span class="text-muted" style="font-size:var(--font-size-xs); margin-left:auto;">List partner takedown requests</span>
             </div>
-
-            <!-- POST /api/reports -->
-            <div style="border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:var(--spacing-md);">
-              <div style="display:flex; align-items:center; gap:var(--spacing-sm); margin-bottom:var(--spacing-sm);">
-                <span class="badge badge-primary">POST</span>
-                <code style="font-size:var(--font-size-sm);">/api/reports</code>
-                <span class="badge badge-warning" style="margin-left:auto;">Phase 2: Backend implementation pending</span>
-              </div>
-              <p style="font-size:var(--font-size-sm); color:var(--color-text-muted); margin-bottom:var(--spacing-sm);">Submit a new report on behalf of a platform user. Requires a valid API key with write permissions.</p>
-              <pre style="background:var(--color-bg-alt); padding:var(--spacing-sm); border-radius:var(--radius-sm); font-family:monospace; font-size:var(--font-size-sm); overflow-x:auto;"><code>{
-  "contentUrl": "https://twitter.com/example/status/123456",
-  "platform": "twitter",
-  "category": "hate_speech",
-  "description": "Post contains targeted slurs."
-}</code></pre>
+            <div class="endpoint-row">
+              <span class="badge badge-success">POST</span>
+              <code>/api/v1/platform/takedowns</code>
+              <span class="text-muted" style="font-size:var(--font-size-xs); margin-left:auto;">Submit a new takedown request</span>
+            </div>
+            <div class="endpoint-row">
+              <span class="badge badge-info">GET</span>
+              <code>/api/v1/reports?status=resolved</code>
+              <span class="text-muted" style="font-size:var(--font-size-xs); margin-left:auto;">Query published public decisions</span>
+            </div>
+            <div class="endpoint-row">
+              <span class="badge badge-info">GET</span>
+              <code>/api/v1/reports/stats</code>
+              <span class="text-muted" style="font-size:var(--font-size-xs); margin-left:auto;">Retrieve transparency statistics</span>
             </div>
           </div>
 
+          <!-- Interactive URL Lookup Tester -->
+          <div class="card">
+            <h2 style="font-size:var(--font-size-lg); margin-bottom:8px;">Interactive Endpoint Tester</h2>
+            <p class="text-secondary" style="font-size:var(--font-size-sm);">Test <code>GET /api/v1/platform/lookup</code> live using your current partner session.</p>
+            <div class="flex gap-sm mt-md" style="flex-wrap:wrap;">
+              <input type="url" id="doc-test-url" class="form-input" style="flex:1; min-width:240px;" placeholder="https://example.com/post/123">
+              <button type="button" id="doc-test-btn" class="btn btn-accent">Send Request</button>
+            </div>
+            <pre class="code-block" id="doc-test-output" style="display:none; margin-top:12px;"></pre>
+          </div>
         </div>
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
-  <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
+  <script type="module">
+    import { lookupUrl } from '../../public/js/platform.js';
+
+    document.getElementById('base-url-block').textContent = `Base URL: ${window.location.origin}/api/v1\nAuthorization: Bearer <access_token>`;
+
+    document.getElementById('doc-test-btn').addEventListener('click', async () => {
+      const url = document.getElementById('doc-test-url').value.trim();
+      const out = document.getElementById('doc-test-output');
+      if (!url) {
+        window.showToast('Enter a URL to test lookup', 'warning');
+        return;
+      }
+      out.style.display = 'block';
+      out.textContent = 'Querying /api/v1/platform/lookup...';
+      try {
+        const res = await lookupUrl(url);
+        out.textContent = JSON.stringify(res, null, 2);
+      } catch (err) {
+        out.textContent = JSON.stringify({ error: err.message || 'Lookup failed' }, null, 2);
+      }
     });
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

@@ -3,95 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>API Management | ContentModeration Platform</title>
+  <title>Integration Management | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid platform session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('platform');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">Platform</div>
       </div>
       <nav class="sidebar-nav">
         <ul class="sidebar-nav-list">
           <li><a href="platform-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
-          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organizations</a></li>
-          <li><a href="applications.html" class="sidebar-nav-link"><i data-lucide="app-window"></i> Applications</a></li>
-          <li><a href="api-management.html" class="sidebar-nav-link active"><i data-lucide="key"></i> API Management</a></li>
-          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
+          <li><a href="takedowns.html" class="sidebar-nav-link"><i data-lucide="shield-off"></i> Takedown Requests</a></li>
           <li><a href="moderation-lookup.html" class="sidebar-nav-link"><i data-lucide="search"></i> Moderation Lookup</a></li>
-          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart"></i> API Usage</a></li>
-          <li><a href="integration-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Integration History</a></li>
+          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organisation Profile</a></li>
+          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart-3"></i> Usage &amp; Metrics</a></li>
+          <li><a href="integration-history.html" class="sidebar-nav-link"><i data-lucide="history"></i> Request History</a></li>
+          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="platform-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">API Management</span>
+            <span class="breadcrumb-current">Integration Overview</span>
           </nav>
         </div>
         <div class="header-actions">
-          <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">1</span><!-- DEMO DATA -->
-            </button>
-            <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">API key expiring soon</div>
-                  <div class="notif-item-body">Your primary API key expires in 7 days.</div>
-                  <div class="notif-item-time">Today</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
-            </div>
-          </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">NG</div><!-- DEMO DATA -->
-              <span class="user-menu-name">NewsGuard Pro</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organization</a>
+              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organisation Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -100,95 +70,61 @@
       </header>
 
       <main class="dashboard-content">
-        <div class="dashboard-section">
+        <div class="dashboard-section" style="max-width:860px;">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">API Management</h1>
+            <h1 class="dashboard-section-title">Integration Management</h1>
+            <a href="organizations.html" class="btn btn-primary btn-sm">Edit Organisation Profile</a>
           </div>
 
-          <!-- Rate Limit Display -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <h2 style="font-size:var(--font-size-base); font-weight:600; margin-bottom:var(--spacing-md);">Rate Limits</h2>
-            <!-- DEMO DATA -->
-            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:var(--spacing-md);">
-              <div>
-                <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">Monthly Limit</div>
-                <div style="font-size:1.5rem; font-weight:700;">10,000<!-- DEMO DATA --></div>
-                <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">calls / month</div>
-              </div>
-              <div>
-                <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">Used This Month</div>
-                <div style="font-size:1.5rem; font-weight:700; color:var(--color-warning);">1,204<!-- DEMO DATA --></div>
-                <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">12% of limit</div>
-              </div>
-              <div>
-                <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">Per-Second Limit</div>
-                <div style="font-size:1.5rem; font-weight:700;">10<!-- DEMO DATA --></div>
-                <div style="font-size:var(--font-size-sm); color:var(--color-text-muted);">requests / second</div>
-              </div>
+          <div class="stat-cards-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="stat-card">
+              <div class="stat-label">Organisation</div>
+              <div class="stat-value" id="org-name" style="font-size:var(--font-size-xl);">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Takedowns Submitted</div>
+              <div class="stat-value" id="org-td-total">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Actioned Requests</div>
+              <div class="stat-value" id="org-td-actioned">—</div>
             </div>
           </div>
 
-          <!-- API Keys Panel -->
-          <div class="card" style="margin-bottom:var(--spacing-lg);">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--spacing-md);">
-              <h2 style="font-size:var(--font-size-base); font-weight:600; margin:0;">API Keys</h2>
-              <button class="btn btn-accent" style="font-size:var(--font-size-sm);" onclick="alert('Phase 2: Key generation will be available when the backend is connected.')">
-                <i data-lucide="plus"></i> Generate New Key
-              </button>
+          <div class="card">
+            <h2 style="font-size:var(--font-size-lg); margin-bottom:10px;">Session &amp; Integration Access</h2>
+            <p class="text-secondary" style="font-size:var(--font-size-sm);">Platform partners authenticate via Bearer access tokens issued at sign-in and manage moderation lookups and takedowns directly through the portal or v1 REST endpoints.</p>
+            <div class="flex gap-sm mt-md" style="flex-wrap:wrap;">
+              <a href="api-documentation.html" class="btn btn-outline btn-sm">Open API Reference</a>
+              <a href="moderation-lookup.html" class="btn btn-accent btn-sm">Run URL Lookup</a>
             </div>
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Prefix</th>
-                  <th>Created</th>
-                  <th>Last Used</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                <!-- DEMO DATA -->
-                <tr>
-                  <td>Primary Key<!-- DEMO DATA --></td>
-                  <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢7f3a<!-- DEMO DATA --></code></td>
-                  <td>2023-11-01<!-- DEMO DATA --></td>
-                  <td>2024-01-15<!-- DEMO DATA --></td>
-                  <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" onclick="alert('Phase 2: Key revocation will be available when the backend is connected.')">Revoke</button></td>
-                </tr>
-                <tr>
-                  <td>Staging Key<!-- DEMO DATA --></td>
-                  <td><code>cm_test_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢d41e<!-- DEMO DATA --></code></td>
-                  <td>2023-12-01<!-- DEMO DATA --></td>
-                  <td>2024-01-10<!-- DEMO DATA --></td>
-                  <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" onclick="alert('Phase 2: Key revocation will be available when the backend is connected.')">Revoke</button></td>
-                </tr>
-                <tr>
-                  <td>Mobile App Key<!-- DEMO DATA --></td>
-                  <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢88ab<!-- DEMO DATA --></code></td>
-                  <td>2024-01-08<!-- DEMO DATA --></td>
-                  <td>2024-01-14<!-- DEMO DATA --></td>
-                  <td><button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);" onclick="alert('Phase 2: Key revocation will be available when the backend is connected.')">Revoke</button></td>
-                </tr>
-              </tbody>
-            </table>
           </div>
-
         </div>
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
-  <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    });
+  <script type="module">
+    import { fetchPlatformProfile, fetchTakedownStats } from '../../public/js/platform.js';
+
+    try {
+      const pData = await fetchPlatformProfile();
+      const org = pData.profile || {};
+      document.getElementById('org-name').textContent = org.organization_name || 'Not Configured';
+    } catch {}
+
+    try {
+      const sData = await fetchTakedownStats();
+      const s = sData.stats || {};
+      document.getElementById('org-td-total').textContent = (s.total || 0).toLocaleString();
+      document.getElementById('org-td-actioned').textContent = (s.actioned || 0).toLocaleString();
+    } catch {}
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

@@ -4,27 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Appeals Management | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.5); display:none; align-items:center; justify-content:center; z-index:400; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:#fff; border-radius:14px; padding:var(--spacing-lg); width:min(540px,100%); max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-lg); border:1px solid var(--color-border); }
+  </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid moderator session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('moderator');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">Moderator</div>
       </div>
@@ -40,19 +44,14 @@
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="moderator-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -61,36 +60,23 @@
         </div>
         <div class="header-actions">
           <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            <button class="notif-bell" aria-label="Notifications"><i data-lucide="bell"></i>
+              <span class="notif-badge" style="display:none;">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Appeal assigned</div>
-                  <div class="notif-item-body">An appeal for RPT-040 has been assigned to you.</div>
-                  <div class="notif-item-time">1 hour ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
+              <div class="notif-dropdown-header"><h3>Notifications</h3><button class="notif-mark-read">Mark all read</button></div>
+              <div class="notif-list"></div>
+              <div class="notif-dropdown-footer"><a href="notifications.html">View all notifications</a></div>
             </div>
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">MJ</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Morgan Jensen</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="stats.html" class="user-dropdown-item"><i data-lucide="bar-chart-3"></i> My Stats</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -102,88 +88,169 @@
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Appeals Management</h1>
-            <span style="color:var(--color-text-muted); font-size:var(--font-size-sm);">3 open appeals<!-- DEMO DATA --></span>
+            <span id="appeal-count" class="text-muted" style="font-size:var(--font-size-sm);">Loading…</span>
           </div>
 
-          <!-- Filter Bar -->
-          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap;">
-            <select class="form-input" style="width:auto;">
+          <div class="filter-bar">
+            <select id="filter-status" class="form-select">
               <option value="">All Statuses</option>
-              <option>Pending Review</option>
-              <option>Under Review</option>
-              <option>Resolved Ã¢â‚¬â€ Upheld</option>
-              <option>Resolved Ã¢â‚¬â€ Overturned</option>
+              <option value="pending">Pending</option>
+              <option value="under_review">Under Review</option>
+              <option value="upheld">Upheld</option>
+              <option value="denied">Denied</option>
+              <option value="withdrawn">Withdrawn</option>
             </select>
           </div>
 
           <div class="table-card">
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="a-loading" style="padding:var(--spacing-lg);" class="text-muted">Loading appeals…</div>
+              <table class="data-table" id="a-table" style="display:none;">
                 <thead>
                   <tr>
-                    <th>Appeal ID</th>
-                    <th>Original Report</th>
-                    <th>Appellant</th>
-                    <th>Submitted</th>
+                    <th>Appeal Ref</th>
+                    <th>Report</th>
+                    <th>Grounds</th>
                     <th>Status</th>
+                    <th>Filed</th>
                     <th>Action</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>#APL-007</td>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-040</a></td>
-                    <td>User #U-1023<!-- DEMO DATA --></td>
-                    <td>2024-01-16<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-warning">Pending Review</span></td>
-                    <td><a href="moderation-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 12px;">Review</a></td>
-                  </tr>
-                  <tr>
-                    <td>#APL-006</td>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-033</a></td>
-                    <td>User #U-0582<!-- DEMO DATA --></td>
-                    <td>2024-01-14<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-primary">Under Review</span></td>
-                    <td><a href="moderation-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 12px;">Review</a></td>
-                  </tr>
-                  <tr>
-                    <td>#APL-005</td>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-029</a></td>
-                    <td>User #U-0349<!-- DEMO DATA --></td>
-                    <td>2024-01-12<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-primary">Under Review</span></td>
-                    <td><a href="moderation-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 12px;">Review</a></td>
-                  </tr>
-                  <tr>
-                    <td>#APL-004</td>
-                    <td><a href="moderation-details.html" style="color:var(--color-accent);">#RPT-021</a></td>
-                    <td>User #U-0117<!-- DEMO DATA --></td>
-                    <td>2024-01-08<!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Resolved Ã¢â‚¬â€ Upheld</span></td>
-                    <td><a href="moderation-details.html" class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 12px;">View</a></td>
-                  </tr>
-                </tbody>
+                <tbody id="a-tbody"></tbody>
               </table>
+              <div id="a-empty" class="empty-state" style="display:none;">
+                <i data-lucide="inbox" width="32" height="32"></i>
+                <p>No appeals found for this filter.</p>
+              </div>
             </div>
           </div>
-
         </div>
       </main>
     </div>
   </div>
 
+  <!-- Review / Resolve Modal -->
+  <div class="modal-backdrop" id="appeal-modal">
+    <div class="modal-card">
+      <h3 id="modal-ref" style="margin-bottom:8px;">Appeal Details</h3>
+      <div id="modal-body" style="margin-bottom:16px; font-size:var(--font-size-sm);"></div>
+
+      <div id="resolve-section" style="display:none; border-top:1px solid var(--color-border); padding-top:14px;">
+        <div class="form-group">
+          <label class="form-label" for="resolve-outcome">Outcome</label>
+          <select id="resolve-outcome" class="form-select">
+            <option value="upheld">Upheld — Overturn original decision</option>
+            <option value="denied">Denied — Maintain original decision</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="resolve-notes">Reviewer Rationale</label>
+          <textarea id="resolve-notes" class="form-textarea" rows="3" placeholder="Explain your decision…"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-between gap-sm mt-md">
+        <button type="button" id="modal-close" class="btn btn-outline btn-sm">Close</button>
+        <div class="flex gap-sm">
+          <button type="button" id="modal-assign" class="btn btn-outline btn-sm" style="display:none;">Assign to Me</button>
+          <button type="button" id="modal-resolve" class="btn btn-accent btn-sm" style="display:none;">Submit Ruling</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
+  <script type="module">
+    import { fetchAppeals, assignAppeal, resolveAppeal } from '../../public/js/appeals.js';
+
+    let appeals = [];
+    let currentAppeal = null;
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    async function loadAppeals() {
+      const status = document.getElementById('filter-status').value;
+      document.getElementById('a-loading').style.display = '';
+      document.getElementById('a-table').style.display = 'none';
+      document.getElementById('a-empty').style.display = 'none';
+      try {
+        const data = await fetchAppeals({ status: status || undefined, limit: 30 });
+        appeals = data.appeals || [];
+        const total = data.total ?? appeals.length;
+        document.getElementById('appeal-count').textContent = `${total} appeal${total === 1 ? '' : 's'}`;
+        document.getElementById('a-loading').style.display = 'none';
+
+        if (appeals.length === 0) {
+          document.getElementById('a-empty').style.display = '';
+          return;
+        }
+        const badgeMap = { pending:'badge-warning', under_review:'badge-info', upheld:'badge-success', denied:'badge-danger', withdrawn:'badge-neutral' };
+        document.getElementById('a-tbody').innerHTML = appeals.map((a, i) => `<tr>
+          <td><code>${esc(a.reference_number || a.id.slice(0, 8))}</code></td>
+          <td><code>${esc((a.reports && a.reports.reference_number) || '—')}</code></td>
+          <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(a.grounds || '—')}</td>
+          <td><span class="badge ${badgeMap[a.status] || 'badge-neutral'}">${esc(String(a.status).replace(/_/g, ' '))}</span></td>
+          <td>${new Date(a.created_at).toLocaleDateString()}</td>
+          <td><button type="button" class="btn btn-outline btn-sm" data-app-idx="${i}">Inspect</button></td>
+        </tr>`).join('');
+        document.getElementById('a-table').style.display = '';
+      } catch (e) {
+        document.getElementById('a-loading').textContent = e.message || 'Failed to load appeals.';
+      }
+    }
+
+    document.getElementById('a-tbody').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-app-idx]');
+      if (!btn) return;
+      currentAppeal = appeals[Number(btn.dataset.appIdx)];
+      if (!currentAppeal) return;
+
+      document.getElementById('modal-ref').textContent = `Appeal ${currentAppeal.reference_number || currentAppeal.id.slice(0, 8)}`;
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>Status:</strong> ${esc(currentAppeal.status)}</p>
+        <p><strong>Grounds:</strong> ${esc(currentAppeal.grounds || '—')}</p>
+        ${currentAppeal.additional_evidence ? `<p><strong>Additional Context:</strong> ${esc(currentAppeal.additional_evidence)}</p>` : ''}`;
+
+      const isPending = currentAppeal.status === 'pending';
+      const isReview = currentAppeal.status === 'under_review';
+      document.getElementById('modal-assign').style.display = isPending ? '' : 'none';
+      document.getElementById('resolve-section').style.display = (isPending || isReview) ? '' : 'none';
+      document.getElementById('modal-resolve').style.display = (isPending || isReview) ? '' : 'none';
+      document.getElementById('resolve-notes').value = '';
+      document.getElementById('appeal-modal').classList.add('open');
     });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
+
+    document.getElementById('modal-close').addEventListener('click', () => document.getElementById('appeal-modal').classList.remove('open'));
+    document.getElementById('modal-assign').addEventListener('click', async () => {
+      if (!currentAppeal) return;
+      try {
+        await assignAppeal(currentAppeal.id);
+        window.showToast('Appeal assigned to you', 'success');
+        document.getElementById('appeal-modal').classList.remove('open');
+        loadAppeals();
+      } catch (err) {
+        window.showToast(err.message || 'Failed to assign appeal', 'error');
+      }
     });
+    document.getElementById('modal-resolve').addEventListener('click', async () => {
+      if (!currentAppeal) return;
+      try {
+        await resolveAppeal(currentAppeal.id, document.getElementById('resolve-outcome').value, document.getElementById('resolve-notes').value.trim());
+        window.showToast('Appeal ruling saved', 'success');
+        document.getElementById('appeal-modal').classList.remove('open');
+        loadAppeals();
+      } catch (err) {
+        window.showToast(err.message || 'Failed to resolve appeal', 'error');
+      }
+    });
+
+    document.getElementById('filter-status').addEventListener('change', loadAppeals);
+    loadAppeals();
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

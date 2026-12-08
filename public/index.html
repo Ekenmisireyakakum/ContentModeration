@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home | ContentModeration</title>
+  <title>ContentModeration — A Shared and Transparent Content Moderation System</title>
+  <meta name="description" content="Together, we can make online content safer, fairer and more transparent with community peer review, published decision rationales, and verifiable appeals.">
+  <link rel="icon" type="image/png" href="assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/public.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
@@ -14,11 +17,11 @@
 
   <!-- NAV -->
   <nav class="public-nav" id="main-nav">
-    <a href="index.html" class="nav-brand">
-      <img src="assets/logo.svg" alt="ContentModeration" height="36">
+    <a href="index.html" class="brand-lockup">
+      <span class="brand-mark"><img src="assets/shield-mark.svg" alt="ContentModeration"></span>
+      <span class="brand-wordmark">ContentModeration</span>
     </a>
     <ul class="nav-links">
-      <li><a href="index.html" class="nav-link active">Home</a></li>
       <li><a href="about.html" class="nav-link">About</a></li>
       <li><a href="how-it-works.html" class="nav-link">How It Works</a></li>
       <li><a href="guidelines.html" class="nav-link">Guidelines</a></li>
@@ -26,198 +29,260 @@
       <li><a href="transparency.html" class="nav-link">Transparency</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="login.html" class="btn btn-outline" style="color: var(--color-text-secondary); border-color: var(--color-border);">Login</a>
-      <a href="register.html" class="btn btn-primary">Register</a>
+      <a href="login.html" class="nav-login-link">Login</a>
+      <a href="register.html" class="btn btn-accent">Register</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <i data-lucide="menu"></i>
     </button>
   </nav>
 
-  <!-- HERO -->
+  <!-- HERO (Matching Showcase Layout) -->
   <section class="hero">
+    <svg class="hero-waves" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M560 0 C760 120, 920 80, 1440 240 L1440 640 L380 640 C620 460, 740 240, 560 0 Z" fill="rgba(186, 218, 250, 0.34)"/>
+      <path d="M840 0 C1020 150, 1180 260, 1440 420 L1440 0 Z" fill="rgba(147, 197, 253, 0.2)"/>
+      <path d="M0 490 C380 410, 840 560, 1440 330 L1440 640 L0 640 Z" fill="rgba(255, 255, 255, 0.42)"/>
+    </svg>
+
     <div class="container">
-      <h1>A Shared and Transparent Content Moderation System</h1>
-      <p class="hero-subtitle">ContentModeration brings accountability to online content decisions — open process, verifiable outcomes, community oversight.</p>
-      <div class="hero-actions">
-        <a href="login.html" class="btn btn-accent">Report Content</a>
-        <a href="how-it-works.html" class="btn" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.4);">Learn How It Works</a>
+      <div class="hero-split">
+        <div>
+          <h1>A Shared and Transparent Content Moderation System.</h1>
+          <p class="hero-subtitle">Together, we can make online content safer, fairer and more transparent.</p>
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-accent">
+              Get Started &rarr;
+            </a>
+            <a href="how-it-works.html" class="btn hero-secondary-btn">
+              Learn More
+            </a>
+          </div>
+        </div>
+
+        <!-- Connected Community Shield Hub (5 Navy User Nodes + Glowing Shield Center) -->
+        <div class="hero-hub" aria-label="Connected community moderation hub">
+          <svg class="hero-hub-lines" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+            <g stroke="rgba(59, 130, 246, 0.34)" stroke-width="1.6">
+              <line x1="200" y1="200" x2="200" y2="54"/>
+              <line x1="200" y1="200" x2="342" y2="158"/>
+              <line x1="200" y1="200" x2="298" y2="326"/>
+              <line x1="200" y1="200" x2="102" y2="326"/>
+              <line x1="200" y1="200" x2="58"  y2="158"/>
+              <line x1="200" y1="54"  x2="342" y2="158" stroke-opacity="0.45"/>
+              <line x1="342" y1="158" x2="298" y2="326" stroke-opacity="0.45"/>
+              <line x1="298" y1="326" x2="102" y2="326" stroke-opacity="0.45"/>
+              <line x1="102" y1="326" x2="58"  y2="158" stroke-opacity="0.45"/>
+              <line x1="58"  y1="158" x2="200" y2="54"  stroke-opacity="0.45"/>
+            </g>
+          </svg>
+          <div class="hero-hub-ring"></div>
+          <div class="hero-hub-ring hero-hub-ring--inner"></div>
+          <div class="hero-hub-center">
+            <img src="assets/shield-mark.svg" alt="ContentModeration shield">
+          </div>
+          <button type="button" class="hero-hub-node hero-hub-node--n1" title="Community Reporters" aria-label="Community Reporters"><i data-lucide="user" width="20" height="20"></i></button>
+          <button type="button" class="hero-hub-node hero-hub-node--n2" title="Independent Reviewers" aria-label="Independent Reviewers"><i data-lucide="user" width="20" height="20"></i></button>
+          <button type="button" class="hero-hub-node hero-hub-node--n3" title="Senior Moderators" aria-label="Senior Moderators"><i data-lucide="user" width="20" height="20"></i></button>
+          <button type="button" class="hero-hub-node hero-hub-node--n4" title="Platform Partners" aria-label="Platform Partners"><i data-lucide="user" width="20" height="20"></i></button>
+          <button type="button" class="hero-hub-node hero-hub-node--n5" title="Public Oversight" aria-label="Public Oversight"><i data-lucide="user" width="20" height="20"></i></button>
+        </div>
+      </div>
+
+      <!-- 4-Pillar Horizontal Strip -->
+      <div class="hero-pillars">
+        <a href="register.html" class="hero-pillar">
+          <div class="hero-pillar-icon"><i data-lucide="search" width="22" height="22"></i></div>
+          <div class="hero-pillar-title">Report Suspicious Content</div>
+        </a>
+        <a href="how-it-works.html" class="hero-pillar">
+          <div class="hero-pillar-icon"><i data-lucide="users" width="22" height="22"></i></div>
+          <div class="hero-pillar-title">Get Community Reviews</div>
+        </a>
+        <a href="public-reports.html" class="hero-pillar">
+          <div class="hero-pillar-icon"><i data-lucide="shield-check" width="22" height="22"></i></div>
+          <div class="hero-pillar-title">See Transparent Decisions</div>
+        </a>
+        <a href="guidelines.html" class="hero-pillar">
+          <div class="hero-pillar-icon"><i data-lucide="heart-handshake" width="22" height="22"></i></div>
+          <div class="hero-pillar-title">Build a Safer Online Community</div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM SECTION -->
+  <!-- LIVE PLATFORM METRICS (100% REAL API DATA) -->
+  <section class="live-metrics-strip" aria-label="Live platform totals">
+    <div class="live-metrics-grid">
+      <div class="metric-cell">
+        <div class="metric-value" id="home-total-reports">—</div>
+        <div class="metric-label">Total Reports Submitted</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-value" id="home-resolved-reports">—</div>
+        <div class="metric-label">Published Decisions</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-value" id="home-total-reviews">—</div>
+        <div class="metric-label">Community Reviews Logged</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-value" id="home-total-appeals">—</div>
+        <div class="metric-label">Appeals Processed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM VS SOLUTION INTERACTIVE SWITCHER -->
   <section class="section">
     <div class="container">
-      <h2 class="section-title">The Problem With Content Moderation Today</h2>
-      <p class="section-subtitle">Billions of content decisions are made every day with no meaningful public oversight.</p>
-      <div class="problem-grid">
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="eye-off" width="24" height="24"></i>
-          </div>
+      <div class="section-header">
+        <div class="section-eyebrow">Why This Matters</div>
+        <h2 class="section-title">Replacing black-box moderation with verifiable trust</h2>
+        <p class="section-subtitle">Switch between what fails in fragmented moderation systems today and how ContentModeration resolves each gap.</p>
+      </div>
+
+      <div class="segment-control" role="tablist" aria-label="Compare legacy moderation vs ContentModeration">
+        <button type="button" class="segment-btn active" data-compare="solution" aria-selected="true">How We Fix It</button>
+        <button type="button" class="segment-btn" data-compare="problem" aria-selected="false">Current Industry Gaps</button>
+      </div>
+
+      <div class="bento-grid" id="compare-grid-solution">
+        <div class="bento-card bento-span-6">
+          <div class="icon-square icon-square--teal"><i data-lucide="eye" width="20" height="20"></i></div>
+          <h3 class="card-title">Open Audit Trail</h3>
+          <p class="card-body">Every report, reviewer assessment, and final decision is permanently logged with timestamps and published reasoning — never buried in silent takedowns.</p>
+        </div>
+        <div class="bento-card bento-span-6">
+          <div class="icon-square icon-square--navy"><i data-lucide="users" width="20" height="20"></i></div>
+          <h3 class="card-title">Blind Community Consensus</h3>
+          <p class="card-body">Approved reviewers evaluate cases independently before seeing peers' votes, eliminating groupthink before moderators finalize an outcome.</p>
+        </div>
+        <div class="bento-card bento-span-4">
+          <div class="icon-square icon-square--green"><i data-lucide="book-open" width="20" height="20"></i></div>
+          <h3 class="card-title">Versioned Rules</h3>
+          <p class="card-body">Guidelines are archived by version so every past ruling can always be checked against the exact rule text active at the time.</p>
+        </div>
+        <div class="bento-card bento-span-8">
+          <div class="icon-square icon-square--amber"><i data-lucide="rotate-ccw" width="20" height="20"></i></div>
+          <h3 class="card-title">Independent 30-Day Appeals</h3>
+          <p class="card-body">Affected parties can challenge factual errors, procedural mistakes, or guideline misapplication within 30 days. Appeals always route to a separate moderator.</p>
+        </div>
+      </div>
+
+      <div class="bento-grid hidden" id="compare-grid-problem">
+        <div class="bento-card bento-span-4">
+          <div class="icon-square icon-square--red"><i data-lucide="eye-off" width="20" height="20"></i></div>
           <h3 class="card-title">Opaque Decisions</h3>
-          <p class="card-body">Platforms remove or suppress content without explaining why. Users have no way to verify whether policies were applied consistently or fairly.</p>
+          <p class="card-body">Platforms remove or suppress content without citing the specific rule or evidence considered, leaving users unable to verify consistency.</p>
         </div>
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="shield-off" width="24" height="24"></i>
-          </div>
-          <h3 class="card-title">No Accountability</h3>
-          <p class="card-body">When enforcement is arbitrary, there is no meaningful recourse. Appeals go unanswered and outcomes shift based on undisclosed factors.</p>
+        <div class="bento-card bento-span-4">
+          <div class="icon-square icon-square--amber"><i data-lucide="shield-off" width="20" height="20"></i></div>
+          <h3 class="card-title">No Meaningful Recourse</h3>
+          <p class="card-body">Automated rejections and silent appeal queues leave reporters and creators without an impartial review path when errors occur.</p>
         </div>
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="git-branch" width="24" height="24"></i>
-          </div>
-          <h3 class="card-title">Fragmented Systems</h3>
-          <p class="card-body">Every platform invents its own rules and processes. The same piece of content is handled differently across platforms with no shared standard.</p>
+        <div class="bento-card bento-span-4">
+          <div class="icon-square icon-square--navy"><i data-lucide="git-branch" width="20" height="20"></i></div>
+          <h3 class="card-title">Fragmented Standards</h3>
+          <p class="card-body">Every platform defines policies differently from scratch, resulting in inconsistent outcomes for identical harm across the open web.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SOLUTION SECTION -->
+  <!-- INTERACTIVE ROLE EXPLORER -->
   <section class="section-alt">
     <div class="container">
-      <h2 class="section-title">How ContentModeration Is Different</h2>
-      <p class="section-subtitle">We built the infrastructure for moderation that the web can actually trust.</p>
-      <div class="solution-grid">
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="check-circle" width="24" height="24"></i>
-          </div>
-          <h3 class="card-title">Transparent Process</h3>
-          <p class="card-body">Every report, review, and decision is logged and publicly accessible. No decision is made in a black box — the full audit trail is open to anyone.</p>
+      <div class="section-header">
+        <div class="section-eyebrow">Participate</div>
+        <h2 class="section-title">Choose how you take part</h2>
+        <p class="section-subtitle">Select a participant role to preview workspace capabilities and join directly.</p>
+      </div>
+
+      <div class="role-explorer">
+        <div class="role-selector-list" role="tablist">
+          <button type="button" class="role-tab-btn active" data-role="user" aria-selected="true">
+            <div class="icon-square icon-square--teal" style="margin-bottom:0;"><i data-lucide="user" width="18" height="18"></i></div>
+            <div><strong>Registered User</strong><span>Submit reports &amp; appeal outcomes</span></div>
+          </button>
+          <button type="button" class="role-tab-btn" data-role="reviewer" aria-selected="false">
+            <div class="icon-square icon-square--navy" style="margin-bottom:0;"><i data-lucide="users" width="18" height="18"></i></div>
+            <div><strong>Community Reviewer</strong><span>Evaluate cases &amp; build reputation</span></div>
+          </button>
+          <button type="button" class="role-tab-btn" data-role="moderator" aria-selected="false">
+            <div class="icon-square icon-square--green" style="margin-bottom:0;"><i data-lucide="shield-check" width="18" height="18"></i></div>
+            <div><strong>Moderator</strong><span>Issue &amp; publish final decisions</span></div>
+          </button>
+          <button type="button" class="role-tab-btn" data-role="platform" aria-selected="false">
+            <div class="icon-square icon-square--amber" style="margin-bottom:0;"><i data-lucide="building-2" width="18" height="18"></i></div>
+            <div><strong>Platform Partner</strong><span>Lookup verdicts &amp; coordinate takedowns</span></div>
+          </button>
         </div>
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="check-circle" width="24" height="24"></i>
+
+        <div class="role-detail-panel" id="role-detail-panel">
+          <div>
+            <span class="badge badge-info mb-sm" id="role-badge">Open Registration</span>
+            <h3 id="role-title" style="margin-bottom: 8px;">Registered User Workspace</h3>
+            <p id="role-desc">Track every report you submit in real time, attach supplemental evidence when requested, contribute community notes, and file structured appeals within 30 days.</p>
+            <div class="checklist-grid" id="role-features">
+              <div class="checklist-item"><i data-lucide="check" width="16" height="16"></i><span>Submit URL &amp; category reports</span></div>
+              <div class="checklist-item"><i data-lucide="check" width="16" height="16"></i><span>Track case lifecycle status</span></div>
+              <div class="checklist-item"><i data-lucide="check" width="16" height="16"></i><span>Contribute context community notes</span></div>
+              <div class="checklist-item"><i data-lucide="check" width="16" height="16"></i><span>File &amp; track formal appeals</span></div>
+            </div>
           </div>
-          <h3 class="card-title">Community Oversight</h3>
-          <p class="card-body">Trained community reviewers evaluate reports before moderators act. Consensus from multiple reviewers reduces single-point bias and error rates.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="check-circle" width="24" height="24"></i>
+          <div class="flex items-center justify-between gap-md" style="flex-wrap:wrap; padding-top: 16px; border-top: 1px solid var(--color-border);">
+            <span class="text-muted" style="font-size: var(--font-size-sm);" id="role-footnote">Instant access after creating an account.</span>
+            <a href="register.html?role=user" class="btn btn-accent" id="role-cta">Register as User &rarr;</a>
           </div>
-          <h3 class="card-title">Clear Guidelines</h3>
-          <p class="card-body">Published, versioned community guidelines define exactly what qualifies as a violation. Changes to guidelines are announced and recorded.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS SECTION -->
+  <!-- FOUR-STEP SUMMARY -->
   <section class="section">
     <div class="container">
-      <h2 class="section-title">How It Works</h2>
-      <p class="section-subtitle">A four-step process from submission to public record.</p>
+      <div class="section-header section-header--center">
+        <div class="section-eyebrow">Accountability Cycle</div>
+        <h2 class="section-title">From report to public record in four steps</h2>
+        <p class="section-subtitle">Explore live case outcomes in the <a href="public-reports.html">Public Reports</a> directory or inspect real-time metrics on <a href="transparency.html">Transparency</a>.</p>
+      </div>
       <div class="steps-timeline">
         <div class="step-item">
-          <div class="step-number">
-            <i data-lucide="file-plus" width="22" height="22"></i>
-          </div>
-          <div class="step-title">1. Submit</div>
-          <p class="step-desc">Any registered user can submit a content report with a URL, category, and description of the alleged violation.</p>
+          <div class="step-num-tag">STEP 01</div>
+          <div class="step-title">Submit</div>
+          <p class="step-desc">Submit a URL, category, and factual description. Evidence files and context can be added at intake or on request.</p>
         </div>
         <div class="step-item">
-          <div class="step-number">
-            <i data-lucide="users" width="22" height="22"></i>
-          </div>
-          <div class="step-title">2. Review</div>
-          <p class="step-desc">Community reviewers independently evaluate the report against published guidelines and submit their assessment.</p>
+          <div class="step-num-tag">STEP 02</div>
+          <div class="step-title">Review</div>
+          <p class="step-desc">Independent community reviewers assess content against active guidelines and submit written rationales.</p>
         </div>
         <div class="step-item">
-          <div class="step-number">
-            <i data-lucide="scale" width="22" height="22"></i>
-          </div>
-          <div class="step-title">3. Decide</div>
-          <p class="step-desc">A trained moderator reviews the community consensus and issues a final decision: remove, keep, or label the content.</p>
+          <div class="step-num-tag">STEP 03</div>
+          <div class="step-title">Decide</div>
+          <p class="step-desc">A moderator weighs community consensus, issues a clear decision, and records the guideline rationale.</p>
         </div>
         <div class="step-item">
-          <div class="step-number">
-            <i data-lucide="database" width="22" height="22"></i>
-          </div>
-          <div class="step-title">4. Record</div>
-          <p class="step-desc">The full decision — including reasoning and reviewer votes — is published to the public record and remains available for appeal.</p>
+          <div class="step-num-tag">STEP 04</div>
+          <div class="step-title">Publish</div>
+          <p class="step-desc">Redacted case summaries appear in the public record with a 30-day appeal window and API access for partners.</p>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- COMMUNITY SECTION -->
-  <section class="section-alt">
-    <div class="container">
-      <h2 class="section-title">Built for the Community</h2>
-      <p class="section-subtitle">ContentModeration works because real people participate in every decision.</p>
-      <div class="solution-grid">
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="user" width="24" height="24"></i>
-          </div>
-          <h3 class="card-title">Registered Users</h3>
-          <p class="card-body">Anyone can create an account to submit reports, follow cases, write community notes, and appeal decisions they believe were wrong.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="users" width="24" height="24"></i>
-          </div>
-          <h3 class="card-title">Community Reviewers</h3>
-          <p class="card-body">Approved reviewers receive cases from the queue, evaluate them against guidelines, and submit their vote and reasoning before a moderator decides.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">
-            <i data-lucide="shield-check" width="24" height="24"></i>
-          </div>
-          <h3 class="card-title">Moderators</h3>
-          <p class="card-body">Experienced moderators make final decisions informed by reviewer consensus. Their decisions are published with the reasoning that led to the outcome.</p>
-        </div>
-      </div>
-      <div class="text-center mt-lg">
-        <a href="register.html" class="btn btn-primary">Join as a Reviewer</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PLATFORM INTEGRATION SECTION -->
-  <section class="section">
-    <div class="container" style="max-width: 720px; text-align: center;">
-      <h2 class="section-title">Platform Integration</h2>
-      <p class="section-subtitle">ContentModeration offers a REST API that platforms can use to submit reports, query decisions, and integrate moderation outcomes directly into their own systems.</p>
-      <p style="color: var(--color-text-secondary); margin-bottom: var(--spacing-xl);">API access and platform partnership enrollment will be available in Phase 3. If you represent a platform and want early access, <a href="register.html">register as a Platform Partner</a>.</p>
-      <a href="how-it-works.html" class="btn btn-outline" style="color: var(--color-primary); border-color: var(--color-border);">See Full Documentation</a>
-    </div>
-  </section>
-
-  <!-- STATS BAR -->
-  <!-- DEMO DATA: These numbers are illustrative only. Replace with live API data in Phase 3. -->
-  <div class="stats-bar">
-    <div class="stat-item">
-      <span class="stat-value">10,000+</span>
-      <span class="stat-label">Reports Reviewed</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">500+</span>
-      <span class="stat-label">Community Reviewers</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">98%</span>
-      <span class="stat-label">Decision Transparency</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">50+</span>
-      <span class="stat-label">Platform Partners</span>
-    </div>
-  </div>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo.svg" alt="ContentModeration" height="32">
-          <p>A shared, transparent content moderation system for the open web.</p>
+          <a href="index.html" class="brand-lockup brand-lockup--inverse">
+            <span class="brand-mark"><img src="assets/shield-mark.svg" alt=""></span>
+            <span class="brand-wordmark">ContentModeration</span>
+          </a>
+          <p>A shared, transparent content moderation system built for clarity, fairness, and public accountability.</p>
         </div>
         <div class="footer-col">
           <h4>Platform</h4>
@@ -226,6 +291,7 @@
             <li><a href="how-it-works.html">How It Works</a></li>
             <li><a href="guidelines.html">Guidelines</a></li>
             <li><a href="public-reports.html">Public Reports</a></li>
+            <li><a href="transparency.html">Transparency</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -233,23 +299,123 @@
           <ul>
             <li><a href="login.html">Login</a></li>
             <li><a href="register.html">Register</a></li>
+            <li><a href="register.html?role=reviewer">Become a Reviewer</a></li>
+            <li><a href="register.html?role=platform">Platform Partners</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Legal</h4>
+          <h4>Resources</h4>
           <ul>
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">Terms of Service</a></li>
+            <li><a href="guidelines.html#conduct">Reviewer Standards</a></li>
+            <li><a href="how-it-works.html#appeals">Appeals Process</a></li>
+            <li><a href="transparency.html">Live Metrics</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2025 ContentModeration. All rights reserved.</p>
+        <p>&copy; 2025 ContentModeration. Open moderation infrastructure.</p>
       </div>
     </div>
   </footer>
 
   <script type="module" src="js/main.js"></script>
-  <script>if (typeof lucide !== 'undefined') lucide.createIcons();</script>
+  <script>
+    // Solution vs Problem toggle
+    document.querySelectorAll('[data-compare]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.compare;
+        document.querySelectorAll('[data-compare]').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        document.getElementById('compare-grid-solution').classList.toggle('hidden', mode !== 'solution');
+        document.getElementById('compare-grid-problem').classList.toggle('hidden', mode !== 'problem');
+      });
+    });
+
+    // Interactive Role Explorer
+    const ROLES = {
+      user: {
+        badge: 'Open Registration',
+        badgeClass: 'badge-info',
+        title: 'Registered User Workspace',
+        desc: 'Track every report you submit in real time, attach supplemental evidence when requested, contribute community notes, and file structured appeals within 30 days.',
+        features: ['Submit URL & category reports', 'Track case lifecycle status', 'Contribute context community notes', 'File & track formal appeals'],
+        footnote: 'Instant access after creating an account.',
+        cta: 'Register as User →',
+        href: 'register.html?role=user'
+      },
+      reviewer: {
+        badge: 'Approval Required',
+        badgeClass: 'badge-primary',
+        title: 'Community Reviewer Workspace',
+        desc: 'Evaluate queued reports against active community guidelines, cast independent assessments with written rationale, and build a verifiable reputation record.',
+        features: ['Guided review queue & case briefs', 'Blind peer-vote integrity', 'Track review accuracy & history', 'Build contributor reputation score'],
+        footnote: 'Reviewer applications are verified by an administrator.',
+        cta: 'Apply as Reviewer →',
+        href: 'register.html?role=reviewer'
+      },
+      moderator: {
+        badge: 'Senior Oversight',
+        badgeClass: 'badge-success',
+        title: 'Moderator Workspace',
+        desc: 'Synthesize community consensus and evidence requests to publish fair, consistent decisions and adjudicate incoming user appeals.',
+        features: ['Review aggregated peer votes', 'Request clarifying evidence', 'Issue documented final rulings', 'Adjudicate independent appeals'],
+        footnote: 'Assigned by governance administrators.',
+        cta: 'Sign In as Moderator →',
+        href: 'login.html'
+      },
+      platform: {
+        badge: 'Partner Integration',
+        badgeClass: 'badge-warning',
+        title: 'Platform Partner Workspace',
+        desc: 'Connect your trust and safety pipeline to shared moderation records, look up content status in real time, and manage coordinated takedowns.',
+        features: ['URL moderation status lookup', 'Coordinated takedown queue', 'Organization & compliance tracking', 'Live API documentation & tester'],
+        footnote: 'Register a partner account to start integrating.',
+        cta: 'Register as Partner →',
+        href: 'register.html?role=platform'
+      }
+    };
+
+    document.querySelectorAll('.role-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.role;
+        const r = ROLES[key];
+        document.querySelectorAll('.role-tab-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+          b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+        });
+        const badgeEl = document.getElementById('role-badge');
+        badgeEl.className = `badge ${r.badgeClass} mb-sm`;
+        badgeEl.textContent = r.badge;
+        document.getElementById('role-title').textContent = r.title;
+        document.getElementById('role-desc').textContent = r.desc;
+        document.getElementById('role-footnote').textContent = r.footnote;
+        const ctaEl = document.getElementById('role-cta');
+        ctaEl.textContent = r.cta;
+        ctaEl.href = r.href;
+        document.getElementById('role-features').innerHTML = r.features
+          .map((f) => `<div class="checklist-item"><i data-lucide="check" width="16" height="16"></i><span>${f}</span></div>`)
+          .join('');
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      });
+    });
+
+    // Hydrate live metrics strip from real /api/v1/reports/stats
+    fetch('/api/v1/reports/stats')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        const s = body && body.data && body.data.stats;
+        if (!s) return;
+        const fmt = (n) => Number(n || 0).toLocaleString();
+        document.getElementById('home-total-reports').textContent = fmt(s.total_reports);
+        document.getElementById('home-resolved-reports').textContent = fmt(s.resolved);
+        document.getElementById('home-total-reviews').textContent = fmt(s.total_reviews);
+        document.getElementById('home-total-appeals').textContent = fmt(s.total_appeals);
+      })
+      .catch(() => {});
+
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reviewer Dashboard | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
@@ -21,41 +23,44 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">Reviewer</div>
       </div>
       <nav class="sidebar-nav">
         <ul class="sidebar-nav-list">
-          <li><a href="reviewer-dashboard.html" class="sidebar-nav-link active"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
+          <li><a href="reviewer-dashboard.html" class="sidebar-nav-link active"><i data-lucide="layout-dashboard"></i> Reviewer Dashboard</a></li>
           <li><a href="review-queue.html" class="sidebar-nav-link"><i data-lucide="list"></i> Review Queue</a></li>
-          <li><a href="review-details.html" class="sidebar-nav-link"><i data-lucide="file-search"></i> Review Details</a></li>
           <li><a href="review-history.html" class="sidebar-nav-link"><i data-lucide="clock"></i> Review History</a></li>
-          <li><a href="reviewer-profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> My Profile</a></li>
+          <li><a href="review-details.html" class="sidebar-nav-link"><i data-lucide="file-search"></i> Review Details</a></li>
+          <li class="sidebar-divider" aria-hidden="true"></li>
+          <li><a href="reviewer-profile.html" class="sidebar-nav-link"><i data-lucide="user"></i> Profile</a></li>
+          <li><a href="notifications.html" class="sidebar-nav-link"><i data-lucide="bell"></i> Notifications</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
         <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
+          <i data-lucide="log-out"></i> Log Out
         </a>
       </div>
     </aside>
 
     <!-- MAIN -->
     <div class="dashboard-main">
-      <header class="dashboard-header">
+      <header class="dashboard-header dashboard-header--minimal">
         <div class="dashboard-header-left">
           <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
             <i data-lucide="menu"></i>
           </button>
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <span class="breadcrumb-item"><a href="reviewer-dashboard.html">Home</a></span>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">Dashboard</span>
-          </nav>
+          <div>
+            <h1 class="dashboard-section-title">Reviewer Dashboard</h1>
+            <p class="dashboard-section-subtitle">Review suspicious content and help our community.</p>
+          </div>
         </div>
         <div class="header-actions">
+          <a href="review-queue.html" class="btn btn-primary">View Queue &rarr;</a>
           <div class="notification-bell">
             <button class="notif-bell" aria-label="Notifications">
               <i data-lucide="bell"></i>
@@ -75,10 +80,9 @@
             </div>
           </div>
           <div class="user-menu">
-            <button class="user-menu-btn" id="user-menu-btn">
+            <button class="user-menu-btn user-menu-btn--circle" id="user-menu-btn" aria-label="Account menu">
               <div class="user-avatar" id="user-avatar">--</div>
-              <span class="user-menu-name" id="user-menu-name">Loading...</span>
-              <i data-lucide="chevron-down"></i>
+              <span class="user-menu-name sr-only" id="user-menu-name">Account</span>
             </button>
             <div class="user-dropdown" id="user-dropdown">
               <a href="reviewer-profile.html" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
@@ -91,47 +95,67 @@
 
       <main class="dashboard-content">
         <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Reviewer Dashboard</h1>
-          </div>
-
-          <!-- Stat Cards -->
-          <div class="stat-cards-grid">
-            <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon warning"><i data-lucide="list"></i></div>
+          <!-- 3 Horizontal KPI Cards -->
+          <div class="stat-cards-grid stat-cards-grid--3">
+            <div class="stat-card stat-card--row">
+              <div class="stat-card-icon"><i data-lucide="inbox" width="20" height="20"></i></div>
+              <div>
+                <div class="stat-value" id="stat-queue">—</div>
+                <div class="stat-label">Pending Reviews</div>
               </div>
-              <div class="stat-value" id="stat-queue">—</div>
-              <div class="stat-label">Items in Queue</div>
             </div>
-            <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon success"><i data-lucide="check-circle"></i></div>
+            <div class="stat-card stat-card--row">
+              <div class="stat-card-icon success"><i data-lucide="check-circle" width="20" height="20"></i></div>
+              <div>
+                <div class="stat-value" id="stat-total">—</div>
+                <div class="stat-label">Completed</div>
               </div>
-              <div class="stat-value" id="stat-total">—</div>
-              <div class="stat-label">Total Reviews</div>
             </div>
-            <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon accent"><i data-lucide="target"></i></div>
+            <div class="stat-card stat-card--row">
+              <div class="stat-card-icon accent"><i data-lucide="star" width="20" height="20"></i></div>
+              <div>
+                <div class="stat-value" id="stat-accuracy">—</div>
+                <div class="stat-label">Accuracy Rate</div>
               </div>
-              <div class="stat-value" id="stat-accuracy">—</div>
-              <div class="stat-label">Accuracy Score</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon"><i data-lucide="bar-chart-2"></i></div>
-              </div>
-              <div class="stat-value" id="stat-escalated">—</div>
-              <div class="stat-label">Escalated</div>
             </div>
           </div>
 
-          <!-- Recent Queue Items -->
+          <!-- Your Impact Donut + Recent Reviews -->
+          <div class="dash-split-grid dash-split-grid--equal">
+            <div class="card">
+              <h2 style="font-size:var(--font-size-lg); margin-bottom: var(--spacing-md);">Your Impact</h2>
+              <div class="donut-card-body">
+                <div class="donut-wrap">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#e2e8f2" stroke-width="11"></circle>
+                    <circle id="impact-ring-arc" cx="60" cy="60" r="48" fill="none" stroke="#0a9b75" stroke-width="11" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59"></circle>
+                  </svg>
+                  <div class="donut-center" id="impact-ring-pct">—</div>
+                </div>
+                <div>
+                  <h3 id="impact-headline" style="font-size:var(--font-size-lg); margin-bottom:4px;">Loading…</h3>
+                  <p id="impact-subline" class="text-secondary" style="font-size:var(--font-size-sm); margin:0;">Your reviews help keep the community safe.</p>
+                  <p id="stat-escalated-note" class="text-muted" style="font-size:var(--font-size-xs); margin-top:8px;">Escalated: <strong id="stat-escalated">—</strong></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="flex items-center justify-between mb-md">
+                <h2 style="font-size:var(--font-size-lg); margin:0;">Recent Reviews</h2>
+                <a href="review-history.html" class="text-royal font-semibold" style="font-size:var(--font-size-xs);">View All &rarr;</a>
+              </div>
+              <div id="recent-rev-loading" class="text-muted" style="font-size:var(--font-size-sm); padding: 12px 0;">Loading recent reviews…</div>
+              <div id="recent-rev-list" class="activity-list" style="display:none;"></div>
+              <div id="recent-rev-empty" class="text-muted" style="display:none; font-size:var(--font-size-sm); padding: 12px 0;">No completed reviews yet. Open the queue to review your first report.</div>
+            </div>
+          </div>
+
+          <!-- Recent Queue Items Table -->
           <div class="table-card">
             <div class="table-card-header">
               <span class="table-card-title">Recent Queue Items</span>
-              <a href="review-queue.html" class="btn btn-outline" style="font-size:var(--font-size-sm);">View Queue</a>
+              <a href="review-queue.html" class="btn btn-outline btn-sm">Open Queue</a>
             </div>
             <div class="table-card-body">
               <div id="queue-loading" style="padding:var(--spacing-lg); color:var(--color-text-muted);">Loading...</div>
@@ -160,26 +184,27 @@
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
   <script type="module">
-    import { fetchReviewerStats, fetchReviewQueue } from '../../public/js/reviews.js';
+    import { fetchReviewerStats, fetchReviewQueue, fetchMyReviews } from '../../public/js/reviews.js';
     import { getStoredSession } from '../../public/js/auth.js';
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
     function relativeTime(dateStr) {
       const diff = Date.now() - new Date(dateStr).getTime();
-      const mins = Math.floor(diff / 60000);
-      if (mins < 60) return `${mins}m`;
+      const mins = Math.max(1, Math.floor(diff / 60000));
+      if (mins < 60) return `${mins}m ago`;
       const hrs = Math.floor(mins / 60);
-      if (hrs < 24) return `${hrs}h`;
-      return `${Math.floor(hrs / 24)}d`;
+      if (hrs < 24) return `${hrs} hour${hrs === 1 ? '' : 's'} ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
     }
 
     function priorityBadge(priority) {
       if (!priority) return '<span class="badge badge-neutral">—</span>';
       const map = { high: 'badge-danger', medium: 'badge-warning', low: 'badge-info', critical: 'badge-danger' };
       const cls = map[priority.toLowerCase()] || 'badge-neutral';
-      return `<span class="badge ${cls}">${priority}</span>`;
+      return `<span class="badge ${cls}">${esc(priority)}</span>`;
     }
 
-    // Set user display name from session
     const session = getStoredSession();
     if (session && session.user) {
       const name = session.user.full_name || session.user.email || 'Reviewer';
@@ -188,25 +213,66 @@
       document.getElementById('user-menu-name').textContent = name;
     }
 
-    // Load stats
     try {
       const stats = await fetchReviewerStats();
       const s = stats.stats || stats;
-      document.getElementById('stat-total').textContent = s.total_reviews ?? 0;
-      const acc = s.accuracy_score;
-      document.getElementById('stat-accuracy').textContent = acc != null ? `${Number(acc).toFixed(0)}%` : '0%';
+      const total = Number(s.total_reviews ?? 0);
+      const acc = s.accuracy_score != null ? Math.round(Number(s.accuracy_score)) : 0;
+      document.getElementById('stat-total').textContent = total.toLocaleString();
+      document.getElementById('stat-accuracy').textContent = `${acc}%`;
       document.getElementById('stat-escalated').textContent = s.escalate_count ?? 0;
-    } catch (e) {
+
+      const circ = 2 * Math.PI * 48;
+      const clamped = Math.max(0, Math.min(100, acc));
+      document.getElementById('impact-ring-arc').style.strokeDashoffset = String(circ * (1 - clamped / 100));
+      document.getElementById('impact-ring-pct').textContent = `${clamped}%`;
+      document.getElementById('impact-headline').textContent =
+        total === 0 ? 'Ready to Start' : clamped >= 85 ? 'Excellent!' : clamped >= 65 ? 'Strong Progress' : 'Building Accuracy';
+    } catch {
       document.getElementById('stat-total').textContent = '0';
       document.getElementById('stat-accuracy').textContent = '0%';
       document.getElementById('stat-escalated').textContent = '0';
+      document.getElementById('impact-ring-pct').textContent = '0%';
+      document.getElementById('impact-headline').textContent = 'Ready to Start';
     }
 
-    // Load queue
+    try {
+      const myRev = await fetchMyReviews({ limit: 4, page: 1 });
+      const items = myRev.reviews || [];
+      document.getElementById('recent-rev-loading').style.display = 'none';
+      if (items.length === 0) {
+        document.getElementById('recent-rev-empty').style.display = '';
+      } else {
+        const decStyle = {
+          violation: { cls: 'activity-icon--success', icon: 'check', label: 'Supported', color: 'var(--color-accent)' },
+          no_violation: { cls: 'activity-icon--danger', icon: 'star', label: 'Not Supported', color: 'var(--color-danger)' },
+          needs_more_info: { cls: 'activity-icon--warning', icon: 'star', label: 'Needs More Evidence', color: 'var(--color-warning)' },
+          escalate: { cls: 'activity-icon--info', icon: 'arrow-up-right', label: 'Escalated', color: 'var(--color-royal)' }
+        };
+        const host = document.getElementById('recent-rev-list');
+        host.innerHTML = items.map((rv) => {
+          const ref = (rv.reports && rv.reports.reference_number) || rv.reference_number || rv.report_id || 'Report';
+          const dec = String(rv.decision || '').toLowerCase();
+          const st = decStyle[dec] || { cls: 'activity-icon--info', icon: 'check', label: rv.decision || 'Reviewed', color: 'var(--color-royal)' };
+          return `<a href="review-details.html?id=${encodeURIComponent(rv.report_id || rv.id || '')}" class="activity-row" style="text-decoration:none;">
+            <div class="activity-icon ${st.cls}"><i data-lucide="${st.icon}" width="15" height="15"></i></div>
+            <div>
+              <div class="activity-title">#${esc(ref)}</div>
+              <div class="activity-meta"><span style="color:${st.color}; font-weight:600;">${esc(st.label)}</span> · ${relativeTime(rv.created_at)}</div>
+            </div>
+          </a>`;
+        }).join('');
+        host.style.display = '';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+    } catch {
+      document.getElementById('recent-rev-loading').style.display = 'none';
+      document.getElementById('recent-rev-empty').style.display = '';
+    }
+
     try {
       const data = await fetchReviewQueue({ limit: 5, page: 1 });
       const reviews = data.reports || data.reviews || data.queue || [];
-
       document.getElementById('stat-queue').textContent = data.total ?? reviews.length;
       document.getElementById('queue-loading').style.display = 'none';
 
@@ -223,17 +289,17 @@
           const age = report.created_at ? relativeTime(report.created_at) : '—';
           const id = report.id || r.report_id || '';
           return `<tr>
-            <td>${refNum}</td>
-            <td>${category}</td>
-            <td>${platform}</td>
+            <td>${esc(refNum)}</td>
+            <td>${esc(category)}</td>
+            <td>${esc(platform)}</td>
             <td>${priorityBadge(priority)}</td>
             <td>${age}</td>
-            <td><a href="review-details.html?id=${encodeURIComponent(id)}" class="btn btn-accent" style="font-size:var(--font-size-sm); padding:4px 10px;">Review</a></td>
+            <td><a href="review-details.html?id=${encodeURIComponent(id)}" class="btn btn-accent btn-sm">Review</a></td>
           </tr>`;
         }).join('');
         document.getElementById('queue-table').style.display = '';
       }
-    } catch (e) {
+    } catch {
       document.getElementById('queue-loading').style.display = 'none';
       document.getElementById('queue-error').style.display = '';
       document.getElementById('stat-queue').textContent = '0';

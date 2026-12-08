@@ -4,27 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reputation | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid user session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('user');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">User</div>
       </div>
@@ -42,19 +41,14 @@
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -63,32 +57,19 @@
         </div>
         <div class="header-actions">
           <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">3</span><!-- DEMO DATA -->
+            <button class="notif-bell" aria-label="Notifications"><i data-lucide="bell"></i>
+              <span class="notif-badge" style="display:none;">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Reputation increased</div>
-                  <div class="notif-item-body">Your reputation score went up by 10 points.</div>
-                  <div class="notif-item-time">3 days ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="notifications.html">View all notifications</a>
-              </div>
+              <div class="notif-dropdown-header"><h3>Notifications</h3><button class="notif-mark-read">Mark all read</button></div>
+              <div class="notif-list"></div>
+              <div class="notif-dropdown-footer"><a href="notifications.html">View all notifications</a></div>
             </div>
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div><!-- DEMO DATA -->
-              <span class="user-menu-name">Jane Doe</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -102,87 +83,125 @@
       </header>
 
       <main class="dashboard-content">
-
         <div class="dashboard-section">
           <div class="dashboard-section-header">
             <h1 class="dashboard-section-title">Reputation</h1>
           </div>
 
           <!-- Score Hero -->
-          <div class="card" style="text-align:center; padding:var(--spacing-2xl); margin-bottom:var(--spacing-xl);">
-            <!-- DEMO DATA -->
-            <div style="font-size:80px; font-weight:700; color:var(--color-primary); line-height:1;">820</div><!-- DEMO DATA -->
-            <div style="font-size:var(--font-size-lg); color:var(--color-text-secondary); margin-top:var(--spacing-sm);">Reputation Score</div>
-            <div style="margin-top:var(--spacing-md);">
-              <span class="badge badge-success" style="font-size:var(--font-size-base); padding:6px 16px;">
-                Ã¢Â­Â Trusted Contributor <!-- DEMO DATA -->
-              </span>
+          <div class="card mb-lg" style="text-align:center; padding:var(--spacing-2xl);">
+            <div id="rep-score" style="font-family:var(--font-display); font-size:4.25rem; font-weight:800; color:var(--color-primary); line-height:1; font-variant-numeric:tabular-nums;">—</div>
+            <div class="text-secondary mt-sm" style="font-size:var(--font-size-base);">Current Reputation Score</div>
+            <div class="mt-md">
+              <span id="rep-tier" class="badge badge-neutral">Loading tier…</span>
             </div>
           </div>
 
-          <!-- Score History Chart -->
-          <div class="card" style="margin-bottom:var(--spacing-xl);">
-            <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Score History</h2>
-            <div style="height:200px; background:var(--color-background); border:1px dashed var(--color-border); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; color:var(--color-text-muted);">
-              Chart will render here Ã¢â‚¬â€ Phase 2
+          <!-- Live Contribution Breakdown -->
+          <div class="card mb-lg">
+            <h2 style="font-size:var(--font-size-lg); margin-bottom:16px;">Submission Outcomes Breakdown</h2>
+            <div class="mini-bar-list" id="rep-bars">
+              <p class="text-muted" style="font-size:var(--font-size-sm);">Loading submission activity…</p>
             </div>
           </div>
 
-          <!-- Reputation Factors -->
-          <h2 style="font-size:var(--font-size-lg); font-weight:600; margin-bottom:var(--spacing-md);">Reputation Factors</h2>
+          <!-- Live Stats -->
           <div class="stat-cards-grid">
-            <!-- DEMO DATA -->
             <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon success"><i data-lucide="target"></i></div>
-              </div>
-              <div class="stat-value">91%</div><!-- DEMO DATA -->
-              <div class="stat-label">Accuracy</div>
-              <div class="stat-trend up"><i data-lucide="trending-up" style="width:14px;height:14px;"></i> +3% this month</div><!-- DEMO DATA -->
+              <div class="stat-card-header"><div class="stat-card-icon success"><i data-lucide="check-circle"></i></div></div>
+              <div class="stat-value" id="rep-resolved">—</div>
+              <div class="stat-label">Resolved Reports</div>
             </div>
             <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon accent"><i data-lucide="activity"></i></div>
-              </div>
-              <div class="stat-value">High</div><!-- DEMO DATA -->
-              <div class="stat-label">Activity Level</div>
-              <div class="stat-trend neutral">24 actions this month</div><!-- DEMO DATA -->
+              <div class="stat-card-header"><div class="stat-card-icon accent"><i data-lucide="file-text"></i></div></div>
+              <div class="stat-value" id="rep-submitted">—</div>
+              <div class="stat-label">Total Submitted</div>
             </div>
             <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon warning"><i data-lucide="users"></i></div>
-              </div>
-              <div class="stat-value">Good</div><!-- DEMO DATA -->
-              <div class="stat-label">Community Standing</div>
-              <div class="stat-trend up">No violations</div><!-- DEMO DATA -->
+              <div class="stat-card-header"><div class="stat-card-icon warning"><i data-lucide="clock"></i></div></div>
+              <div class="stat-value" id="rep-active">—</div>
+              <div class="stat-label">In Active Review</div>
             </div>
             <div class="stat-card">
-              <div class="stat-card-header">
-                <div class="stat-card-icon danger"><i data-lucide="flag"></i></div>
-              </div>
-              <div class="stat-value">0</div><!-- DEMO DATA -->
-              <div class="stat-label">Flags Received</div>
-              <div class="stat-trend neutral">None in 6 months</div><!-- DEMO DATA -->
+              <div class="stat-card-header"><div class="stat-card-icon"><i data-lucide="award"></i></div></div>
+              <div class="stat-value" id="rep-rate">—</div>
+              <div class="stat-label">Resolution Rate</div>
             </div>
           </div>
-
         </div>
-
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    });
+  <script type="module">
+    import { getCurrentUser } from '../../public/js/auth.js';
+    import { apiFetch } from '../../public/js/config.js';
+    import { fetchMyReports } from '../../public/js/reports.js';
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    const user = getCurrentUser();
+    if (user) {
+      try {
+        const res = await apiFetch('/api/v1/profile/' + user.id);
+        const body = await res.json();
+        const profile = res.ok && body.success ? body.data.profile : null;
+        const score = Number((profile && profile.reputation_score) || 0);
+        document.getElementById('rep-score').textContent = score.toLocaleString();
+        const tierEl = document.getElementById('rep-tier');
+        if (score >= 750) {
+          tierEl.className = 'badge badge-success';
+          tierEl.textContent = 'Trusted Contributor';
+        } else if (score >= 250) {
+          tierEl.className = 'badge badge-info';
+          tierEl.textContent = 'Active Contributor';
+        } else {
+          tierEl.className = 'badge badge-primary';
+          tierEl.textContent = 'Community Member';
+        }
+      } catch {}
+    }
+
+    try {
+      const data = await fetchMyReports({ page: 1, limit: 100 });
+      const reports = data.reports || [];
+      const total = data.total ?? reports.length;
+      const resolved = reports.filter((r) => r.status === 'resolved').length;
+      const active = reports.filter((r) => !['resolved', 'rejected'].includes(r.status)).length;
+      const rate = total > 0 ? Math.round((resolved / total) * 100) : 0;
+
+      document.getElementById('rep-submitted').textContent = total.toLocaleString();
+      document.getElementById('rep-resolved').textContent = resolved.toLocaleString();
+      document.getElementById('rep-active').textContent = active.toLocaleString();
+      document.getElementById('rep-rate').textContent = total > 0 ? `${rate}%` : '—';
+
+      const barsHost = document.getElementById('rep-bars');
+      if (reports.length === 0) {
+        barsHost.innerHTML = '<p class="text-muted" style="font-size:var(--font-size-sm);">Submit reports to see live activity breakdowns here.</p>';
+      } else {
+        const counts = {};
+        reports.forEach((r) => { counts[r.status] = (counts[r.status] || 0) + 1; });
+        const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+        const maxVal = Math.max(...entries.map(([, v]) => v), 1);
+        barsHost.innerHTML = entries.map(([st, cnt]) => {
+          const pct = Math.round((cnt / maxVal) * 100);
+          return `<div class="mini-bar-row">
+            <span class="mini-bar-label">${esc(st.replace(/_/g, ' '))}</span>
+            <div class="mini-bar-track"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+            <span class="mini-bar-val">${cnt}</span>
+          </div>`;
+        }).join('');
+      }
+    } catch {
+      document.getElementById('rep-bars').innerHTML = '<p class="text-muted" style="font-size:var(--font-size-sm);">Unable to load breakdown.</p>';
+    }
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

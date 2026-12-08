@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Report Details | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
@@ -23,8 +25,9 @@
     <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">User</div>
       </div>
@@ -82,8 +85,8 @@
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">JD</div>
-              <span class="user-menu-name">Jane Doe</span>
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
@@ -506,24 +509,24 @@
         list.querySelectorAll('[data-ereq-fulfill]').forEach(btn => btn.addEventListener('click', async () => {
           const id = btn.dataset.ereqFulfill;
           const ta = list.querySelector(`[data-ereq-response="${id}"]`);
-          if (!ta || ta.value.trim().length < 5) { alert('Please write a response of at least 5 characters.'); return; }
+          if (!ta || ta.value.trim().length < 5) { window.showToast?.("Please write a response of at least 5 characters.", "error"); return; }
           btn.disabled = true;
           try {
             await respondToEvidenceRequest(id, ta.value.trim(), 'fulfilled');
             await loadReport();
             await loadEvidenceRequests();
-          } catch (e) { alert(e.message || 'Failed to submit response.'); btn.disabled = false; }
+          } catch (e) { window.showToast?.(e.message || "Failed to submit response.", "error"); btn.disabled = false; }
         }));
         list.querySelectorAll('[data-ereq-decline]').forEach(btn => btn.addEventListener('click', async () => {
           const id = btn.dataset.ereqDecline;
-          const reason = prompt('Optional: why are you declining? (min 5 characters)', 'I cannot provide this information.');
-          if (!reason || reason.trim().length < 5) return;
+          const ta = list.querySelector(`[data-ereq-response="${id}"]`);
+          const reason = (ta && ta.value.trim().length >= 5) ? ta.value.trim() : "Unable to provide the requested additional information.";
           btn.disabled = true;
           try {
             await respondToEvidenceRequest(id, reason.trim(), 'declined');
             await loadReport();
             await loadEvidenceRequests();
-          } catch (e) { alert(e.message || 'Failed to decline request.'); btn.disabled = false; }
+          } catch (e) { window.showToast?.(e.message || "Failed to decline request.", "error"); btn.disabled = false; }
         }));
       } catch (e) {
         card.style.display = 'none';

@@ -3,34 +3,25 @@
  *
  * Responsibilities:
  *  - Import API config
- *  - Mobile nav toggle
+ *  - Mobile nav toggle & sidebar toggle
  *  - Active link highlighting
+ *  - Hydrate dashboard user menu & logout links from session
  *  - Lucide icon initialisation
- *  - Toast notifications
+ *  - Toast notifications (available both as named export and window.showToast)
  *  - Global error handler
- *
- * Exported utilities: formatDate, truncateText, showToast
  */
 
-import { API_BASE_URL } from './config.js';
+import { API_BASE_URL, readSession } from './config.js';
+import { clearSession } from './auth.js';
 
-// Make API_BASE_URL available globally for inline scripts that can't import
 window.API_BASE_URL = API_BASE_URL;
 
-/* ─────────────────────────────────────────────────────
-   Utility: formatDate
-───────────────────────────────────────────────────── */
-/**
- * Format an ISO date string into a human-readable locale date.
- * @param {string} isoString  e.g. "2024-03-15T10:30:00Z"
- * @returns {string}          e.g. "March 15, 2024"
- */
 export function formatDate(isoString) {
   if (!isoString) return '—';
   try {
     return new Date(isoString).toLocaleDateString(undefined, {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric',
     });
   } catch {
@@ -38,53 +29,34 @@ export function formatDate(isoString) {
   }
 }
 
-/* ─────────────────────────────────────────────────────
-   Utility: truncateText
-───────────────────────────────────────────────────── */
-/**
- * Truncate a string to maxLen characters, appending "…" if truncated.
- * @param {string} str
- * @param {number} maxLen
- * @returns {string}
- */
 export function truncateText(str, maxLen) {
   if (!str) return '';
   if (str.length <= maxLen) return str;
   return str.slice(0, maxLen) + '…';
 }
 
-/* ─────────────────────────────────────────────────────
-   Utility: showToast
-───────────────────────────────────────────────────── */
-/**
- * Display a dismissible toast notification at the bottom-right of the screen.
- * @param {string} message
- * @param {'info'|'success'|'warning'|'error'} type
- * @param {number} duration  milliseconds before auto-remove (default 3000)
- */
-export function showToast(message, type = 'info', duration = 3000) {
+export function showToast(message, type = 'info', duration = 3400) {
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
   toast.setAttribute('role', 'alert');
   toast.textContent = message;
 
-  // Stack toasts if multiple exist
   const existing = document.querySelectorAll('.toast');
-  const offset = existing.length * (52 + 8);
+  const offset = existing.length * (54 + 8);
   toast.style.bottom = `${24 + offset}px`;
 
   document.body.appendChild(toast);
 
   setTimeout(() => {
-    toast.style.transition = 'opacity 0.3s ease';
+    toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
     toast.style.opacity = '0';
-    setTimeout(() => toast.remove(), 320);
+    toast.style.transform = 'translateY(8px)';
+    setTimeout(() => toast.remove(), 280);
   }, duration);
 }
 
-/* ─────────────────────────────────────────────────────
-   Mobile Nav Toggle
-───────────────────────────────────────────────────── */
+window.showToast = showToast;
+
 function initMobileNav() {
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('.public-nav');
@@ -96,7 +68,6 @@ function initMobileNav() {
     toggle.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Close nav when a link is clicked
   nav.querySelectorAll('.nav-links a').forEach((link) => {
     link.addEventListener('click', () => {
       nav.classList.remove('nav-open');
@@ -105,15 +76,11 @@ function initMobileNav() {
   });
 }
 
-/* ─────────────────────────────────────────────────────
-   Active Link Highlighting
-───────────────────────────────────────────────────── */
 function initActiveLinks() {
   const path = window.location.pathname;
   const filename = path.split('/').pop() || 'index.html';
 
-  const navLinks = document.querySelectorAll('.public-nav .nav-links a');
-  navLinks.forEach((link) => {
+  document.querySelectorAll('.public-nav .nav-links a').forEach((link) => {
     const href = link.getAttribute('href') || '';
     const hrefFilename = href.split('/').pop();
     if (
@@ -126,15 +93,11 @@ function initActiveLinks() {
   });
 }
 
-/* ─────────────────────────────────────────────────────
-   Sidebar Toggle (dashboard pages)
-───────────────────────────────────────────────────── */
 function initSidebarToggle() {
   const toggle = document.querySelector('.sidebar-toggle');
   const layout = document.querySelector('.dashboard-layout');
   if (!toggle || !layout) return;
 
-  // Create overlay if it doesn't exist
   let overlay = layout.querySelector('.sidebar-overlay');
   if (!overlay) {
     overlay = document.createElement('div');
@@ -151,24 +114,53 @@ function initSidebarToggle() {
   });
 }
 
-/* ─────────────────────────────────────────────────────
-   Global Error Handler
-───────────────────────────────────────────────────── */
+function hydrateDashboardShell() {
+  const session = readSession();
+  if (session && session.user) {
+    const u = session.user;
+    const name = u.full_name || u.email || 'Account';
+    const initials = name
+      .split(/\s+/)
+      .map((p) => p[0] || '')
+      .join('')
+      .toUpperCase()
+      .slice(0, 2) || 'U';
+
+    const avatarEl = document.querySelector('.user-avatar');
+    if (avatarEl && (!avatarEl.textContent.trim() || ['--', 'U'].includes(avatarEl.textContent.trim()))) {
+      avatarEl.textContent = initials;
+    }
+
+    const nameEl = document.querySelector('.user-menu-name');
+    if (nameEl && (!nameEl.textContent.trim() || ['Loading...', 'Account'].includes(nameEl.textContent.trim()))) {
+      nameEl.textContent = name;
+    }
+  }
+
+  // Ensure logout links always clear session cleanly
+  document.querySelectorAll('.sidebar-footer a[href*="login.html"], .user-dropdown a.danger[href*="login.html"]').forEach((link) => {
+    if (link.dataset.logoutWired) return;
+    link.dataset.logoutWired = '1';
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      fetch(`${API_BASE_URL}/api/v1/auth/logout`, { method: 'POST' }).catch(() => {});
+      clearSession();
+      window.location.href = '/public/login.html';
+    });
+  });
+}
+
 window.onerror = function (message, source, lineno, colno, error) {
   console.error('[GlobalError]', { message, source, lineno, colno, error });
-  showToast('An unexpected error occurred', 'error');
-  return false; // let the browser also log it
+  return false;
 };
 
-/* ─────────────────────────────────────────────────────
-   DOMContentLoaded Init
-───────────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initActiveLinks();
   initSidebarToggle();
+  hydrateDashboardShell();
 
-  // Initialise Lucide icons if the library is loaded
   if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
     lucide.createIcons();
   }

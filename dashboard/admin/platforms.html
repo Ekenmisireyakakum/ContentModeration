@@ -3,28 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Platforms | ContentModeration Admin</title>
+  <title>Platforms &amp; Takedowns | ContentModeration Admin</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.5); display:none; align-items:center; justify-content:center; z-index:400; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .modal-card { background:#fff; border-radius:14px; padding:var(--spacing-lg); width:min(520px,100%); box-shadow:var(--shadow-lg); border:1px solid var(--color-border); }
+  </style>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid admin session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('admin');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">Admin</div>
       </div>
@@ -42,19 +46,14 @@
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="admin-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
@@ -63,36 +62,23 @@
         </div>
         <div class="header-actions">
           <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">5</span><!-- DEMO DATA -->
+            <button class="notif-bell" aria-label="Notifications"><i data-lucide="bell"></i>
+              <span class="notif-badge" style="display:none;">0</span>
             </button>
             <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">Platform partner joined</div>
-                  <div class="notif-item-body">NewsGuard Pro has completed onboarding.</div>
-                  <div class="notif-item-time">3 hours ago</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
+              <div class="notif-dropdown-header"><h3>Notifications</h3><button class="notif-mark-read">Mark all read</button></div>
+              <div class="notif-list"></div>
+              <div class="notif-dropdown-footer"><a href="notifications.html">View all notifications</a></div>
             </div>
           </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">SA</div><!-- DEMO DATA -->
-              <span class="user-menu-name">System Admin</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="#" class="user-dropdown-item"><i data-lucide="user"></i> Profile</a>
+              <a href="system-settings.html" class="user-dropdown-item"><i data-lucide="settings"></i> Settings</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -103,90 +89,181 @@
       <main class="dashboard-content">
         <div class="dashboard-section">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Platform Partner Management</h1>
-            <button class="btn btn-accent"><i data-lucide="plus"></i> Add Platform</button>
+            <h1 class="dashboard-section-title">Platform Partners &amp; Takedowns</h1>
+            <a href="users.html" class="btn btn-outline btn-sm">Manage User Roles</a>
           </div>
 
-          <div class="table-card">
+          <!-- Platform Accounts Table -->
+          <div class="table-card mb-lg">
+            <div class="table-card-header">
+              <span class="table-card-title">Registered Platform Accounts</span>
+              <span id="p-count" class="text-muted" style="font-size:var(--font-size-xs);">Loading…</span>
+            </div>
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="p-loading" style="padding:var(--spacing-lg);" class="text-muted">Loading partner accounts…</div>
+              <table class="data-table" id="p-table" style="display:none;">
                 <thead>
-                  <tr>
-                    <th>Platform Name</th>
-                    <th>API Key</th>
-                    <th>Status</th>
-                    <th>Reports Queried</th>
-                    <th>Joined</th>
-                    <th>Actions</th>
-                  </tr>
+                  <tr><th>Partner Name</th><th>Email</th><th>Status</th><th>Joined</th></tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>NewsGuard Pro<!-- DEMO DATA --></td>
-                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢7f3a</code><!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>1,204<!-- DEMO DATA --></td>
-                    <td>2023-11-01<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>SafeStream<!-- DEMO DATA --></td>
-                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢2b9c</code><!-- DEMO DATA --></td>
-                    <td><span class="badge badge-success">Active</span></td>
-                    <td>876<!-- DEMO DATA --></td>
-                    <td>2023-12-15<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-warning);">Suspend</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>TrustCheck API<!-- DEMO DATA --></td>
-                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢d41e</code><!-- DEMO DATA --></td>
-                    <td><span class="badge badge-warning">Suspended</span></td>
-                    <td>342<!-- DEMO DATA --></td>
-                    <td>2024-01-03<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px;">View</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);">Reinstate</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td>VerifyNet<!-- DEMO DATA --></td>
-                    <td><code>cm_live_Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢88ab</code><!-- DEMO DATA --></td>
-                    <td><span class="badge badge-info">Pending</span></td>
-                    <td>0<!-- DEMO DATA --></td>
-                    <td>2024-01-14<!-- DEMO DATA --></td>
-                    <td style="display:flex; gap:var(--spacing-xs);">
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-success);">Approve</button>
-                      <button class="btn btn-outline" style="font-size:var(--font-size-sm); padding:4px 10px; color:var(--color-danger);">Reject</button>
-                    </td>
-                  </tr>
-                </tbody>
+                <tbody id="p-tbody"></tbody>
               </table>
+              <div id="p-empty" class="empty-state" style="display:none;">
+                <i data-lucide="globe" width="32" height="32"></i>
+                <p>No platform partner accounts registered yet.</p>
+              </div>
             </div>
           </div>
 
+          <!-- Takedown Requests Queue -->
+          <div class="table-card">
+            <div class="table-card-header">
+              <span class="table-card-title">Platform Takedown Requests</span>
+              <select id="td-status-filter" class="form-select" style="width:auto; padding:6px 30px 6px 10px; font-size:var(--font-size-xs);">
+                <option value="">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="under_review">Under Review</option>
+                <option value="actioned">Actioned</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="table-card-body">
+              <div id="td-loading" style="padding:var(--spacing-lg);" class="text-muted">Loading takedown requests…</div>
+              <table class="data-table" id="td-table" style="display:none;">
+                <thead>
+                  <tr><th>Reference</th><th>Platform</th><th>Content URL</th><th>Priority</th><th>Status</th><th>Submitted</th><th>Action</th></tr>
+                </thead>
+                <tbody id="td-tbody"></tbody>
+              </table>
+              <div id="td-empty" class="empty-state" style="display:none;">
+                <i data-lucide="shield-off" width="32" height="32"></i>
+                <p>No takedown requests matching the filter.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
   </div>
 
+  <!-- Review Takedown Modal -->
+  <div class="modal-backdrop" id="td-modal">
+    <div class="modal-card">
+      <h3 id="td-modal-ref" style="margin-bottom:8px;">Review Takedown Request</h3>
+      <p id="td-modal-meta" class="text-muted" style="font-size:var(--font-size-sm); margin-bottom:14px;"></p>
+      <div class="form-group">
+        <label class="form-label" for="td-outcome">Decision</label>
+        <select id="td-outcome" class="form-select">
+          <option value="actioned">Actioned — Approved</option>
+          <option value="rejected">Rejected — Declined</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="td-notes">Admin Notes</label>
+        <textarea id="td-notes" class="form-textarea" rows="3" placeholder="Document enforcement notes…"></textarea>
+      </div>
+      <div class="flex justify-between gap-sm">
+        <button type="button" id="td-cancel" class="btn btn-outline btn-sm">Cancel</button>
+        <button type="button" id="td-submit" class="btn btn-accent btn-sm">Submit Review</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module" src="../../public/js/main.js"></script>
   <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
+  <script type="module">
+    import { fetchUsers } from '../../public/js/admin.js';
+    import { fetchTakedowns, assignTakedown, reviewTakedown } from '../../public/js/platform.js';
+
+    let takedowns = [];
+    let activeTd = null;
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    async function loadPlatforms() {
+      try {
+        const data = await fetchUsers({ role: 'platform', limit: 50 });
+        const list = data.users || [];
+        document.getElementById('p-count').textContent = `${data.total ?? list.length} registered`;
+        document.getElementById('p-loading').style.display = 'none';
+        if (list.length === 0) {
+          document.getElementById('p-empty').style.display = '';
+          return;
+        }
+        document.getElementById('p-tbody').innerHTML = list.map((u) => `<tr>
+          <td><strong>${esc(u.full_name || 'Platform Partner')}</strong></td>
+          <td>${esc(u.email || '—')}</td>
+          <td><span class="badge badge-success">Active</span></td>
+          <td>${new Date(u.created_at).toLocaleDateString()}</td>
+        </tr>`).join('');
+        document.getElementById('p-table').style.display = '';
+      } catch {
+        document.getElementById('p-loading').textContent = 'Failed to load platform accounts.';
+      }
+    }
+
+    async function loadTakedowns() {
+      const status = document.getElementById('td-status-filter').value;
+      document.getElementById('td-loading').style.display = '';
+      document.getElementById('td-table').style.display = 'none';
+      document.getElementById('td-empty').style.display = 'none';
+      try {
+        const data = await fetchTakedowns({ status: status || undefined, limit: 30 });
+        takedowns = data.requests || [];
+        document.getElementById('td-loading').style.display = 'none';
+        if (takedowns.length === 0) {
+          document.getElementById('td-empty').style.display = '';
+          return;
+        }
+        const badgeMap = { pending:'badge-warning', under_review:'badge-info', actioned:'badge-success', rejected:'badge-danger', withdrawn:'badge-neutral' };
+        document.getElementById('td-tbody').innerHTML = takedowns.map((r, i) => `<tr>
+          <td><code>${esc(r.reference_number)}</code></td>
+          <td>${esc(r.platform_name || '—')}</td>
+          <td style="max-width:220px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(r.content_url)}</td>
+          <td><span class="badge ${r.priority==='urgent'||r.priority==='high'?'badge-danger':'badge-info'}">${esc(r.priority || 'normal')}</span></td>
+          <td><span class="badge ${badgeMap[r.status] || 'badge-neutral'}">${esc(String(r.status).replace(/_/g, ' '))}</span></td>
+          <td>${new Date(r.created_at).toLocaleDateString()}</td>
+          <td>${r.status === 'pending' || r.status === 'under_review' ? `<button type="button" class="btn btn-accent btn-sm" data-td-idx="${i}">Review</button>` : '—'}</td>
+        </tr>`).join('');
+        document.getElementById('td-table').style.display = '';
+      } catch {
+        document.getElementById('td-loading').textContent = 'Failed to load takedown requests.';
+      }
+    }
+
+    document.getElementById('td-tbody').addEventListener('click', async (e) => {
+      const btn = e.target.closest('[data-td-idx]');
+      if (!btn) return;
+      activeTd = takedowns[Number(btn.dataset.tdIdx)];
+      if (!activeTd) return;
+      if (activeTd.status === 'pending') {
+        try { await assignTakedown(activeTd.id); } catch {}
+      }
+      document.getElementById('td-modal-ref').textContent = `Review ${activeTd.reference_number}`;
+      document.getElementById('td-modal-meta').textContent = `${activeTd.platform_name || ''} • ${activeTd.content_url}`;
+      document.getElementById('td-notes').value = '';
+      document.getElementById('td-modal').classList.add('open');
     });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
+
+    document.getElementById('td-cancel').addEventListener('click', () => document.getElementById('td-modal').classList.remove('open'));
+    document.getElementById('td-submit').addEventListener('click', async () => {
+      if (!activeTd) return;
+      try {
+        await reviewTakedown(activeTd.id, document.getElementById('td-outcome').value, document.getElementById('td-notes').value.trim());
+        document.getElementById('td-modal').classList.remove('open');
+        window.showToast('Takedown request updated', 'success');
+        loadTakedowns();
+      } catch (err) {
+        window.showToast(err.message || 'Review failed', 'error');
+      }
     });
+
+    document.getElementById('td-status-filter').addEventListener('change', loadTakedowns);
+    loadPlatforms();
+    loadTakedowns();
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>

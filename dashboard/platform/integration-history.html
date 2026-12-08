@@ -3,95 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Integration History | ContentModeration Platform</title>
+  <title>Request History | ContentModeration</title>
+  <link rel="icon" type="image/png" href="../../public/assets/shield-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../public/styles/main.css">
   <link rel="stylesheet" href="../../public/styles/dashboard.css">
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body class="dashboard-body">
-  <!-- Route protection: requires a valid platform session -->
   <script type="module">
     import { checkAuth } from '../../public/js/auth.js';
     checkAuth('platform');
   </script>
 
-
   <div class="dashboard-layout">
-
-    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <a href="../../public/index.html" class="logo">
-          <img src="../../public/assets/logo.svg" alt="ContentModeration" height="32">
+        <a href="../../public/index.html" class="brand-lockup brand-lockup--inverse">
+          <span class="brand-mark"><img src="../../public/assets/shield-mark.svg" alt=""></span>
+          <span class="brand-wordmark">ContentModeration</span>
         </a>
         <div class="sidebar-role-label">Platform</div>
       </div>
       <nav class="sidebar-nav">
         <ul class="sidebar-nav-list">
           <li><a href="platform-dashboard.html" class="sidebar-nav-link"><i data-lucide="layout-dashboard"></i> Dashboard</a></li>
-          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organizations</a></li>
-          <li><a href="applications.html" class="sidebar-nav-link"><i data-lucide="app-window"></i> Applications</a></li>
-          <li><a href="api-management.html" class="sidebar-nav-link"><i data-lucide="key"></i> API Management</a></li>
-          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
+          <li><a href="takedowns.html" class="sidebar-nav-link"><i data-lucide="shield-off"></i> Takedown Requests</a></li>
           <li><a href="moderation-lookup.html" class="sidebar-nav-link"><i data-lucide="search"></i> Moderation Lookup</a></li>
-          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart"></i> API Usage</a></li>
-          <li><a href="integration-history.html" class="sidebar-nav-link active"><i data-lucide="clock"></i> Integration History</a></li>
+          <li><a href="organizations.html" class="sidebar-nav-link"><i data-lucide="building"></i> Organisation Profile</a></li>
+          <li><a href="api-usage.html" class="sidebar-nav-link"><i data-lucide="bar-chart-3"></i> Usage &amp; Metrics</a></li>
+          <li><a href="integration-history.html" class="sidebar-nav-link active"><i data-lucide="history"></i> Request History</a></li>
+          <li><a href="api-documentation.html" class="sidebar-nav-link"><i data-lucide="book-open"></i> API Documentation</a></li>
         </ul>
       </nav>
       <div class="sidebar-footer">
-        <a href="../../public/login.html" class="sidebar-nav-link">
-          <i data-lucide="log-out"></i> Logout
-        </a>
+        <a href="../../public/login.html" class="sidebar-nav-link"><i data-lucide="log-out"></i> Logout</a>
       </div>
     </aside>
 
-    <!-- MAIN -->
     <div class="dashboard-main">
       <header class="dashboard-header">
         <div class="dashboard-header-left">
-          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-            <i data-lucide="menu"></i>
-          </button>
+          <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar"><i data-lucide="menu"></i></button>
           <nav class="breadcrumb" aria-label="Breadcrumb">
             <span class="breadcrumb-item"><a href="platform-dashboard.html">Home</a></span>
             <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">Integration History</span>
+            <span class="breadcrumb-current">Request History</span>
           </nav>
         </div>
         <div class="header-actions">
-          <div class="notification-bell">
-            <button class="notif-bell" aria-label="Notifications">
-              <i data-lucide="bell"></i>
-              <span class="notif-badge">1</span><!-- DEMO DATA -->
-            </button>
-            <div class="notif-dropdown" id="notif-dropdown">
-              <div class="notif-dropdown-header">
-                <h3>Notifications</h3>
-                <button class="notif-mark-read">Mark all read</button>
-              </div>
-              <div class="notif-list">
-                <!-- DEMO DATA -->
-                <div class="notif-item" data-notif-id="1">
-                  <div class="notif-item-title">API key expiring soon</div>
-                  <div class="notif-item-body">Your primary API key expires in 7 days.</div>
-                  <div class="notif-item-time">Today</div>
-                </div>
-              </div>
-              <div class="notif-dropdown-footer">
-                <a href="#">View all notifications</a>
-              </div>
-            </div>
-          </div>
           <div class="user-menu">
             <button class="user-menu-btn" id="user-menu-btn">
-              <div class="user-avatar">NG</div><!-- DEMO DATA -->
-              <span class="user-menu-name">NewsGuard Pro</span><!-- DEMO DATA -->
+              <div class="user-avatar" id="user-avatar">--</div>
+              <span class="user-menu-name" id="user-menu-name">Account</span>
               <i data-lucide="chevron-down"></i>
             </button>
             <div class="user-dropdown" id="user-dropdown">
-              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organization</a>
+              <a href="organizations.html" class="user-dropdown-item"><i data-lucide="building"></i> Organisation Profile</a>
               <div class="user-dropdown-divider"></div>
               <a href="../../public/login.html" class="user-dropdown-item danger"><i data-lucide="log-out"></i> Logout</a>
             </div>
@@ -102,113 +72,110 @@
       <main class="dashboard-content">
         <div class="dashboard-section">
           <div class="dashboard-section-header">
-            <h1 class="dashboard-section-title">Integration History</h1>
+            <h1 class="dashboard-section-title">Takedown Request History</h1>
+            <a href="takedowns.html" class="btn btn-accent btn-sm">New Request</a>
           </div>
 
-          <!-- Filter Bar -->
-          <div class="filter-bar" style="display:flex; gap:var(--spacing-md); margin-bottom:var(--spacing-lg); flex-wrap:wrap; align-items:center;">
-            <select class="form-input" style="width:auto;">
-              <option value="">All Event Types</option>
-              <option>Lookup</option>
-              <option>Report Submitted</option>
-              <option>Key Generated</option>
-              <option>Key Revoked</option>
-            </select>
-            <select class="form-input" style="width:auto;">
+          <div class="filter-bar">
+            <select id="hist-status" class="form-select">
               <option value="">All Statuses</option>
-              <option>200 OK</option>
-              <option>201 Created</option>
-              <option>400 Bad Request</option>
-              <option>401 Unauthorized</option>
-              <option>501 Not Implemented</option>
-            </select>
-            <select class="form-input" style="width:auto;">
-              <option value="">All Time</option>
-              <option>Today</option>
-              <option>This Week</option>
-              <option>This Month</option>
+              <option value="pending">Pending</option>
+              <option value="under_review">Under Review</option>
+              <option value="actioned">Actioned</option>
+              <option value="rejected">Rejected</option>
+              <option value="withdrawn">Withdrawn</option>
             </select>
           </div>
 
           <div class="table-card">
             <div class="table-card-body">
-              <table class="data-table">
+              <div id="h-loading" style="padding:var(--spacing-lg);" class="text-muted">Loading request history…</div>
+              <table class="data-table" id="h-table" style="display:none;">
                 <thead>
                   <tr>
-                    <th>Timestamp</th>
-                    <th>Endpoint</th>
-                    <th>Status Code</th>
-                    <th>Response Time</th>
-                    <th>App</th>
+                    <th>Reference</th>
+                    <th>Content URL</th>
+                    <th>Reason</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Submitted</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <!-- DEMO DATA -->
-                  <tr>
-                    <td>2024-01-15 11:04:22<!-- DEMO DATA --></td>
-                    <td><code>GET /api/decisions/{url}</code></td>
-                    <td><span class="badge badge-success">200 OK</span></td>
-                    <td>121ms<!-- DEMO DATA --></td>
-                    <td>NG Browser Extension<!-- DEMO DATA --></td>
-                  </tr>
-                  <tr>
-                    <td>2024-01-15 10:52:08<!-- DEMO DATA --></td>
-                    <td><code>GET /api/reports/{id}</code></td>
-                    <td><span class="badge badge-success">200 OK</span></td>
-                    <td>98ms<!-- DEMO DATA --></td>
-                    <td>NG Backend Service<!-- DEMO DATA --></td>
-                  </tr>
-                  <tr>
-                    <td>2024-01-15 10:31:44<!-- DEMO DATA --></td>
-                    <td><code>POST /api/reports</code></td>
-                    <td><span class="badge badge-warning">501 Not Implemented</span></td>
-                    <td>44ms<!-- DEMO DATA --></td>
-                    <td>NG Backend Service<!-- DEMO DATA --></td>
-                  </tr>
-                  <tr>
-                    <td>2024-01-15 09:17:55<!-- DEMO DATA --></td>
-                    <td><code>GET /api/decisions/{url}</code></td>
-                    <td><span class="badge badge-success">200 OK</span></td>
-                    <td>135ms<!-- DEMO DATA --></td>
-                    <td>NG Mobile App<!-- DEMO DATA --></td>
-                  </tr>
-                  <tr>
-                    <td>2024-01-15 08:44:12<!-- DEMO DATA --></td>
-                    <td><code>GET /api/decisions/{url}</code></td>
-                    <td><span class="badge badge-danger">401 Unauthorized</span></td>
-                    <td>22ms<!-- DEMO DATA --></td>
-                    <td>NG Staging<!-- DEMO DATA --></td>
-                  </tr>
-                </tbody>
+                <tbody id="h-tbody"></tbody>
               </table>
+              <div id="h-empty" class="empty-state" style="display:none;">
+                <i data-lucide="history" width="32" height="32"></i>
+                <p>No takedown requests recorded yet.</p>
+              </div>
             </div>
           </div>
 
-          <!-- Pagination Placeholder -->
-          <div style="display:flex; justify-content:center; gap:var(--spacing-sm); margin-top:var(--spacing-lg);">
-            <button class="btn btn-outline" disabled>Previous</button>
-            <span style="padding:var(--spacing-sm) var(--spacing-md); background:var(--color-accent); color:#fff; border-radius:var(--radius-sm);">1</span><!-- DEMO DATA -->
-            <button class="btn btn-outline">2</button>
-            <button class="btn btn-outline">3</button>
-            <button class="btn btn-outline">Next</button>
+          <div class="pagination">
+            <button id="h-prev" class="btn btn-outline btn-sm" disabled>Previous</button>
+            <span id="h-page-info" class="text-muted" style="font-size:var(--font-size-sm);">Page 1 of 1</span>
+            <button id="h-next" class="btn btn-outline btn-sm" disabled>Next</button>
           </div>
-
         </div>
       </main>
     </div>
   </div>
 
   <script type="module" src="../../public/js/main.js"></script>
-  <script type="module" src="../../public/js/notifications.js"></script>
-  <script>
-    document.getElementById('user-menu-btn').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('user-dropdown').classList.toggle('open');
-    });
-    document.addEventListener('click', function() {
-      document.getElementById('user-dropdown').classList.remove('open');
-    });
+  <script type="module">
+    import { fetchTakedowns } from '../../public/js/platform.js';
+
+    const LIMIT = 20;
+    let currentPage = 1;
+    let totalCount = 0;
+
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    async function loadHistory(page = 1) {
+      currentPage = page;
+      const status = document.getElementById('hist-status').value;
+      document.getElementById('h-loading').style.display = '';
+      document.getElementById('h-table').style.display = 'none';
+      document.getElementById('h-empty').style.display = 'none';
+
+      try {
+        const data = await fetchTakedowns({ page: currentPage, limit: LIMIT, status: status || undefined });
+        const list = data.requests || [];
+        totalCount = data.total ?? list.length;
+        document.getElementById('h-loading').style.display = 'none';
+
+        if (list.length === 0) {
+          document.getElementById('h-empty').style.display = '';
+        } else {
+          const badgeMap = { pending:'badge-warning', under_review:'badge-info', actioned:'badge-success', rejected:'badge-danger', withdrawn:'badge-neutral' };
+          document.getElementById('h-tbody').innerHTML = list.map((r) => `<tr>
+            <td><code>${esc(r.reference_number)}</code></td>
+            <td style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${esc(r.content_url)}</td>
+            <td>${esc(String(r.reason || '—').replace(/_/g, ' '))}</td>
+            <td><span class="badge ${r.priority==='urgent'||r.priority==='high'?'badge-danger':'badge-info'}">${esc(r.priority || 'normal')}</span></td>
+            <td><span class="badge ${badgeMap[r.status] || 'badge-neutral'}">${esc(String(r.status).replace(/_/g, ' '))}</span></td>
+            <td>${new Date(r.created_at).toLocaleDateString()}</td>
+          </tr>`).join('');
+          document.getElementById('h-table').style.display = '';
+        }
+
+        const pages = Math.max(1, Math.ceil(totalCount / LIMIT));
+        document.getElementById('h-page-info').textContent = `Page ${currentPage} of ${pages}`;
+        document.getElementById('h-prev').disabled = currentPage <= 1;
+        document.getElementById('h-next').disabled = currentPage >= pages;
+      } catch {
+        document.getElementById('h-loading').textContent = 'Failed to load request history.';
+      }
+    }
+
+    document.getElementById('hist-status').addEventListener('change', () => loadHistory(1));
+    document.getElementById('h-prev').addEventListener('click', () => loadHistory(currentPage - 1));
+    document.getElementById('h-next').addEventListener('click', () => loadHistory(currentPage + 1));
+    loadHistory(1);
   </script>
-  <script>lucide.createIcons();</script>
+  <script>
+    document.getElementById('user-menu-btn').addEventListener('click', function(e) { e.stopPropagation(); document.getElementById('user-dropdown').classList.toggle('open'); });
+    document.addEventListener('click', function() { document.getElementById('user-dropdown').classList.remove('open'); });
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+  </script>
 </body>
 </html>
