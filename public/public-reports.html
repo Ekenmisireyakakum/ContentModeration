@@ -223,6 +223,7 @@
 
   <script type="module" src="js/main.js"></script>
   <script type="module">
+    import { API_BASE_URL } from './js/config.js';
     const tbody = document.getElementById('reports-body');
     const tableWrapper = document.getElementById('table-wrapper');
     const emptyState = document.getElementById('reports-empty');
@@ -349,7 +350,7 @@
 
     async function loadCategories() {
       try {
-        const res = await fetch('/api/v1/reports/categories');
+        const res = await fetch(`${API_BASE_URL}/api/v1/reports/categories`);
         const body = await res.json().catch(() => null);
         const cats = (body && body.data && (body.data.categories || body.data)) || [];
         if (Array.isArray(cats)) {
@@ -371,7 +372,7 @@
 
       const params = new URLSearchParams({ status: 'resolved', page: String(currentPage), limit: String(PAGE_LIMIT) });
       try {
-        const res = await fetch(`/api/v1/reports?${params.toString()}`);
+        const res = await fetch(`${API_BASE_URL}/api/v1/reports?${params.toString()}`);
         const body = await res.json().catch(() => null);
         if (!res.ok) throw new Error((body && body.message) || `Request failed (${res.status})`);
 

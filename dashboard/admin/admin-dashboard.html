@@ -364,7 +364,7 @@
   <script type="module">
     import { fetchAdminStats, fetchAuditLogs, fetchUsers } from '../../public/js/admin.js';
     import { getStoredSession } from '../../public/js/auth.js';
-    import { apiFetch } from '../../public/js/config.js';
+    import { API_BASE_URL, apiFetch } from '../../public/js/config.js';
 
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -777,7 +777,7 @@
     async function runHealthChecks(dbOk, queueCount, auditOk) {
       let apiOk = false;
       try {
-        const res = await fetch('/health');
+        const res = await fetch(`${API_BASE_URL}/health`);
         apiOk = res.ok;
       } catch {
         apiOk = false;
@@ -937,8 +937,8 @@
 
       const [adminRes, tStatsRes, reportsRes, usersRes, logsRes] = await Promise.allSettled([
         fetchAdminStats(),
-        apiFetch('/api/v1/reports/stats').then((r) => r.json()),
-        apiFetch('/api/v1/reports?limit=100').then((r) => r.json()),
+        apiFetch('/api/v1/reports/stats').then((r) => (r.ok ? r.json().catch(() => null) : null)),
+        apiFetch('/api/v1/reports?limit=100').then((r) => (r.ok ? r.json().catch(() => null) : null)),
         fetchUsers({ limit: 100 }),
         fetchAuditLogs({ limit: 15 })
       ]);

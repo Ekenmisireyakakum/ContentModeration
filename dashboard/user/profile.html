@@ -175,8 +175,8 @@
     if (user) {
       try {
         const res = await apiFetch('/api/v1/profile/' + user.id);
-        const body = await res.json();
-        if (res.ok && body.success) renderProfile(body.data.profile);
+        const body = await res.json().catch(() => null);
+        if (res.ok && body && body.success) renderProfile(body.data.profile);
       } catch {}
     }
 
@@ -186,8 +186,8 @@
           method: 'PATCH',
           body: JSON.stringify({ fullName: fullNameInput.value.trim(), bio: bioInput.value })
         });
-        const body = await res.json();
-        if (res.ok && body.success) {
+        const body = await res.json().catch(() => null);
+        if (res.ok && body && body.success) {
           renderProfile(body.data.profile);
           showToast('Profile saved successfully', 'success');
           setEditMode(false);

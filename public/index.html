@@ -319,7 +319,8 @@
   </footer>
 
   <script type="module" src="js/main.js"></script>
-  <script>
+  <script type="module">
+    import { API_BASE_URL } from './js/config.js';
     // Solution vs Problem toggle
     document.querySelectorAll('[data-compare]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -402,8 +403,8 @@
     });
 
     // Hydrate live metrics strip from real /api/v1/reports/stats
-    fetch('/api/v1/reports/stats')
-      .then((res) => (res.ok ? res.json() : null))
+    fetch(`${API_BASE_URL}/api/v1/reports/stats`)
+      .then((res) => (res.ok ? res.json().catch(() => null) : null))
       .then((body) => {
         const s = body && body.data && body.data.stats;
         if (!s) return;

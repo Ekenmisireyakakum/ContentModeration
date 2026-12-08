@@ -15,11 +15,11 @@ import { API_BASE_URL, apiFetch, readSession, refreshAccessToken } from './confi
  */
 export async function fetchCategories() {
   const response = await apiFetch('/api/v1/reports/categories');
-  const body = await response.json();
+  const body = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error((body && body.message) || 'Failed to load categories');
+    throw new Error((body && body.message) || `Failed to load categories (${response.status})`);
   }
-  return body.data.categories;
+  return (body && body.data && body.data.categories) || [];
 }
 
 /**
@@ -67,11 +67,11 @@ function buildQuery(filters = {}) {
  */
 export async function fetchMyReports(filters = {}) {
   const response = await apiFetch(`/api/v1/reports${buildQuery(filters)}`);
-  const body = await response.json();
+  const body = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error((body && body.message) || 'Failed to load reports');
+    throw new Error((body && body.message) || `Failed to load reports (${response.status})`);
   }
-  return body.data;
+  return (body && body.data) || { reports: [], total: 0 };
 }
 
 /**
@@ -97,11 +97,11 @@ export async function fetchReportById(id) {
  */
 export async function fetchPublicReports(filters = {}) {
   const response = await apiFetch(`/api/v1/reports${buildQuery({ scope: 'public', ...filters })}`);
-  const body = await response.json();
+  const body = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error((body && body.message) || 'Failed to load public reports');
+    throw new Error((body && body.message) || `Failed to load public reports (${response.status})`);
   }
-  return body.data;
+  return (body && body.data) || { reports: [], total: 0 };
 }
 
 /**

@@ -257,23 +257,7 @@
   </script>
 
   <script type="module">
-    const API_BASE = '';
-
-    function getToken() {
-      try {
-        const session = JSON.parse(localStorage.getItem('cm_session'));
-        return (session && session.access_token) || null;
-      } catch {
-        return null;
-      }
-    }
-
-    function authHeaders() {
-      const token = getToken();
-      const h = { 'Content-Type': 'application/json' };
-      if (token) h['Authorization'] = `Bearer ${token}`;
-      return h;
-    }
+    import { apiFetch } from '../../public/js/config.js';
 
     const STATUS_LABELS = {
       submitted: 'Submitted',
@@ -484,9 +468,7 @@
       }
       showState('loading');
       try {
-        const res = await fetch(`${API_BASE}/api/v1/reports/${encodeURIComponent(reportId)}`, {
-          headers: authHeaders()
-        });
+        const res = await apiFetch(`/api/v1/reports/${encodeURIComponent(reportId)}`);
         const body = await res.json().catch(() => null);
         if (!res.ok) {
           throw new Error((body && body.message) || `Failed to load report (${res.status})`);
@@ -537,9 +519,8 @@
         const payload = { status: newStatus };
         if (notes) payload.notes = notes;
 
-        const res = await fetch(`${API_BASE}/api/v1/reports/${encodeURIComponent(reportId)}/status`, {
+        const res = await apiFetch(`/api/v1/reports/${encodeURIComponent(reportId)}/status`, {
           method: 'PATCH',
-          headers: authHeaders(),
           body: JSON.stringify(payload)
         });
         const body = await res.json().catch(() => null);

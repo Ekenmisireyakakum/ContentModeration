@@ -146,8 +146,8 @@
     if (user) {
       try {
         const res = await apiFetch('/api/v1/profile/' + user.id);
-        const body = await res.json();
-        const profile = res.ok && body.success ? body.data.profile : null;
+        const body = await res.json().catch(() => null);
+        const profile = res.ok && body && body.success ? body.data.profile : null;
         const score = Number((profile && profile.reputation_score) || 0);
         document.getElementById('rep-score').textContent = score.toLocaleString();
         const tierEl = document.getElementById('rep-tier');

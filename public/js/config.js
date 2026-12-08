@@ -8,7 +8,36 @@
 
 const SESSION_KEY = 'cm_session';
 
-const API_BASE_URL = '';
+function resolveApiBaseUrl() {
+  if (typeof window !== 'undefined') {
+    const winUrl = typeof window.CM_API_BASE_URL === 'string' ? window.CM_API_BASE_URL.trim() : '';
+    if (winUrl) return winUrl.replace(/\/+$/, '');
+
+    const meta = typeof document !== 'undefined'
+      ? document.querySelector('meta[name="api-base-url"]')
+      : null;
+    const metaUrl = meta && typeof meta.content === 'string' ? meta.content.trim() : '';
+    if (metaUrl) return metaUrl.replace(/\/+$/, '');
+  }
+  return '';
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
+
+/**
+ * Safely parse a Response body as JSON without throwing on empty or HTML bodies.
+ * @param {Response} response
+ * @returns {Promise<any|null>}
+ */
+async function parseJsonSafe(response) {
+  try {
+    const text = await response.text();
+    if (!text) return null;
+    return JSON.parse(text);
+  } catch (e) {
+    return null;
+  }
+}
 
 /**
  * Read the stored session (if any) from localStorage.
@@ -45,8 +74,8 @@ async function refreshAccessToken() {
       body: JSON.stringify({ refresh_token: session.refresh_token })
     });
     if (!res.ok) return null;
-    const body = await res.json();
-    if (!body.success || !body.data || !body.data.session) return null;
+    const body = await parseJsonSafe(res);
+    if (!body || !body.success || !body.data || !body.data.session) return null;
 
     const s = body.data.session;
     const newSession = {

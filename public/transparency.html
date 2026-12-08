@@ -269,6 +269,7 @@
 
   <script type="module" src="js/main.js"></script>
   <script type="module">
+    import { API_BASE_URL } from './js/config.js';
     function fmt(n) { return Number(n || 0).toLocaleString(); }
 
     function renderBarChart(containerId, data, maxVal) {
@@ -328,9 +329,9 @@
 
     async function load() {
       try {
-        const res = await fetch('/api/v1/reports/stats');
+        const res = await fetch(`${API_BASE_URL}/api/v1/reports/stats`);
         const body = await res.json().catch(() => null);
-        if (!res.ok) throw new Error((body && body.message) || 'Failed to load stats');
+        if (!res.ok) throw new Error((body && body.message) || `Failed to load stats (${res.status})`);
         const stats = body.data && body.data.stats;
         if (!stats) throw new Error('No stats data returned');
 

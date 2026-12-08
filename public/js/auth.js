@@ -55,9 +55,17 @@ export async function register({ fullName, email, password, role }) {
     method: 'POST',
     body: JSON.stringify({ fullName, email, password, role })
   });
-  const data = await response.json();
+  const data = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error((data && data.message) || 'Registration failed');
+    if (response.status === 405) {
+      throw new Error(
+        'API request returned HTTP 405 (Method Not Allowed). Your frontend host is not forwarding /api/* requests to your backend server.'
+      );
+    }
+    throw new Error((data && data.message) || `Registration failed (${response.status})`);
+  }
+  if (!data) {
+    throw new Error('Unexpected empty or non-JSON response from authentication server.');
   }
   return data;
 }
@@ -73,9 +81,17 @@ export async function login(email, password) {
     method: 'POST',
     body: JSON.stringify({ email, password })
   });
-  const data = await response.json();
+  const data = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new Error((data && data.message) || 'Login failed');
+    if (response.status === 405) {
+      throw new Error(
+        'API request returned HTTP 405 (Method Not Allowed). Your frontend host is not forwarding /api/* requests to your backend server.'
+      );
+    }
+    throw new Error((data && data.message) || `Login failed (${response.status})`);
+  }
+  if (!data || !data.data || !data.data.session || !data.data.user) {
+    throw new Error('Unexpected response from authentication server. Verify your API backend configuration.');
   }
 
   const { user, session } = data.data;
@@ -114,8 +130,8 @@ export async function refreshSession() {
     method: 'POST',
     body: JSON.stringify({ refresh_token: current.refresh_token })
   });
-  const data = await response.json();
-  if (!response.ok || !data.success || !data.data || !data.data.session) return null;
+  const data = await response.json().catch(() => null);
+  if (!response.ok || !data || !data.success || !data.data || !data.data.session) return null;
 
   const s = data.data.session;
   const newSession = {
